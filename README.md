@@ -6,7 +6,7 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 
 ## Status
 
-**Kit version 0.1.0** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
+**Kit version 0.1.1** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
 
 | Item | State |
 |---|---|
