@@ -4,6 +4,10 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 ## [Unreleased]
 
+### Roadmap
+
+- Dev is now wave 3 (was an unnumbered wave after QA). QA moves to wave 4, Design and support to wave 5, Release and DevOps to wave 6.
+
 ### Repository
 
 - `kits/design/README.md` lists the external design companions (Design Master, `no-slop-ui`, `unslop`) with upstream links, licenses, install steps and when to use which. Nothing is vendored. REFERENCES.md has a "Design companions" section.

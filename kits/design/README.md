@@ -4,8 +4,8 @@ Kit skills for UI specification and prototyping, plus the external design skills
 
 | Skill | Status | Notes |
 |---|---|---|
-| `product-ui-spec` | Planned (wave 4) | UI specification from user stories |
-| `prototype` | Planned (wave 4) | Clickable prototype |
+| `product-ui-spec` | Planned (wave 5) | UI specification from user stories |
+| `prototype` | Planned (wave 5) | Clickable prototype |
 
 ## External design skills (companions)
 
