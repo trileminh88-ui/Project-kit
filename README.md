@@ -4,6 +4,32 @@ A set of Claude skills for running software delivery in a shared Git repository:
 
 The kit is built in waves. Only the skills marked **Ready** in the catalog below are in this repository today. The rest are planned and will be added to their sub-kit folders as they are finished.
 
+## Status
+
+**Kit version 0.1.0** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
+
+| Item | State |
+|---|---|
+| Architecture, repository layout, marker format | Agreed |
+| Wave 1 | In progress: `project-kit` 0.8.0 and `write-user-story` 1.0.0 are ready; the other wave 1 skills are not started |
+| Waves 2 to 5 | Not started |
+| Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
+
+## Roadmap
+
+Each skill is reviewed and approved before the next one is built.
+
+| Wave | Skills | Notes |
+|---|---|---|
+| 1. Core and BA | `project-kit`, `project-context`, `system-analysis`, `prd-writer`, `epic-writer`, `write-user-story` 2.0 | Ends with a test on one real project. `write-user-story` 2.0 adds a short discovery step, explicit entry points, state tables and tracker updates from a document and ticket ID |
+| 2. Governance | `raid-log`, `raci`, `cr-assessment` | |
+| 3. QA | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | Test automation is handed over to Playwright Test Agents, not written as a kit skill |
+| Dev | `dev-plan`, `dev-review` | Placed after QA by default; may move |
+| 4. Design and support | `flow-diagram`, `product-ui-spec`, `prototype`, `glossary-builder` | |
+| 5. Release and DevOps | `release-dashboard`, `release-note`, `tracker-migration`, `cicd-pipeline` | Tested on sample data before any skill writes to a real tracker |
+
+Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), and which real project runs the wave 1 test.
+
 ## How it works
 
 - `project-kit` is the entry point. `/project-kit init` creates a `.project-kit.yml` marker, the repository layout (`docs/context`, `docs/requirements`, `docs/qa`, ...) and the first project documents, then routes each request to the right kit skill.
@@ -24,6 +50,9 @@ kits/
   devops/      cicd-pipeline
   dev/         dev-plan, dev-review
 install.sh     copies sub-kits or single skills into a Claude Code skills folder
+VERSION        kit version
+CHANGELOG.md   kit and skill version history
+REFERENCES.md  sources of each skill
 ```
 
 Each skill is a self-contained folder with one `SKILL.md`.
@@ -72,34 +101,34 @@ Every skill is an independent folder, so you can install one sub-kit or one skil
 
 ## Catalog
 
-| Sub-kit | Skill | Purpose | Use without core | Status |
-|---|---|---|---|---|
-| core | `project-kit` | Init, update, plan, index, verify and route the kit | n/a (this is core) | **Ready** |
-| core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned |
-| ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** |
-| ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned |
-| ba | `prd-writer` | Product requirements document | Standalone | Planned |
-| ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned |
-| ba | `flow-diagram` | Business and swimlane flows | Standalone | Planned |
-| ba | `glossary-builder` | Project and business glossary | Standalone | Planned |
-| governance | `raid-log` | Risks, assumptions, issues, decisions | Needs core | Planned |
-| governance | `raci` | RACI matrix, flags missing or duplicate A | Needs core | Planned |
-| governance | `cr-assessment` | Change request scope, impact, effort, timeline | Needs core | Planned |
-| qa | `qa-strategy` | Test strategy, depth by risk | Needs core | Planned |
-| qa | `qa-test-design` | Test cases and traceability by AC ID | Standalone | Planned |
-| qa | `qa-execute` | Bugs, retest, regression | Needs core | Planned |
-| qa | `qa-uat` | Client UAT sheet and sign-off | Standalone | Planned |
-| qa | `qa-report` | Coverage, known issues, go/no-go | Needs core | Planned |
-| design | `product-ui-spec` | UI specification from user stories | Standalone | Planned |
-| design | `prototype` | Clickable prototype | Standalone | Planned |
-| release | `release-dashboard` | Release and sprint dashboard from your tracker | Needs core | Planned |
-| release | `release-note` | Release notes | Standalone | Planned |
-| release | `tracker-migration` | Move items between trackers | Standalone | Planned |
-| devops | `cicd-pipeline` | CI/CD pipeline for the project's CI system and environments | Needs core | Planned |
-| dev | `dev-plan` | Approved US/AC to engineering tasks tagged with AC IDs | Needs core | Planned |
-| dev | `dev-review` | Code review plus AC coverage and Definition of Done | Needs core | Planned |
+| Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
+|---|---|---|---|---|---|---|
+| core | `project-kit` | Init, update, plan, index, verify and route the kit | n/a (this is core) | **Ready** | 0.8.0 | New |
+| core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned | - | New |
+| ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** | 1.0.0 | 4 legacy US/AC skills |
+| ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
+| ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
+| ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |
+| ba | `flow-diagram` | Business and swimlane flows | Standalone | Planned | - | 2 legacy flow skills |
+| ba | `glossary-builder` | Project and business glossary | Standalone | Planned | - | Legacy `glossary-builder` |
+| governance | `raid-log` | Risks, assumptions, issues, decisions | Needs core | Planned | - | New |
+| governance | `raci` | RACI matrix, flags missing or duplicate A | Needs core | Planned | - | New |
+| governance | `cr-assessment` | Change request scope, impact, effort, timeline | Needs core | Planned | - | New |
+| qa | `qa-strategy` | Test strategy, depth by risk | Needs core | Planned | - | New |
+| qa | `qa-test-design` | Test cases and traceability by AC ID | Standalone | Planned | - | New |
+| qa | `qa-execute` | Bugs, retest, regression | Needs core | Planned | - | New |
+| qa | `qa-uat` | Client UAT sheet and sign-off | Standalone | Planned | - | New |
+| qa | `qa-report` | Coverage, known issues, go/no-go | Needs core | Planned | - | New |
+| design | `product-ui-spec` | UI specification from user stories | Standalone | Planned | - | Legacy `product-ui-spec` |
+| design | `prototype` | Clickable prototype | Standalone | Planned | - | Legacy `prototype` |
+| release | `release-dashboard` | Release and sprint dashboard from your tracker | Needs core | Planned | - | 4 legacy dashboard skills |
+| release | `release-note` | Release notes | Standalone | Planned | - | Legacy `create-release-note` |
+| release | `tracker-migration` | Move items between trackers | Standalone | Planned | - | Legacy `taiga-to-enpai-migration` |
+| devops | `cicd-pipeline` | CI/CD pipeline for the project's CI system and environments | Needs core | Planned | - | New, refs `addyosmani/agent-skills` |
+| dev | `dev-plan` | Approved US/AC to engineering tasks tagged with AC IDs | Needs core | Planned | - | New |
+| dev | `dev-review` | Code review plus AC coverage and Definition of Done | Needs core | Planned | - | New |
 
-"Use without core" for planned skills is the intended design and may change when the skill is built.
+"Use without core" for planned skills is the intended design and may change when the skill is built. "Based on" is the short form; [REFERENCES.md](REFERENCES.md) lists every source and what was kept from it.
 
 ## Flow
 
@@ -131,9 +160,29 @@ Some sub-kits use other installed skills when they are present (for example desi
 - Acceptance criteria use stable IDs (`AC-01`, `AC-01.1`) that trace to test cases, in the form `- [ ] AC-01.1 [Trigger/condition] → [observable result]`.
 - Skills never hardcode a project name, project ID, tracker or machine path. These come from the project marker or are asked at run time.
 
+## Versioning
+
+The kit and each skill use [Semantic Versioning](https://semver.org/).
+
+- **Kit version**: in [VERSION](VERSION), released as a Git tag `vX.Y.Z` on `main` and described in [CHANGELOG.md](CHANGELOG.md). The kit stays below 1.0.0 until wave 1 has been tested on a real project.
+- **Skill version**: in the `SKILL.md` frontmatter, under `metadata.version`. Each skill is versioned on its own; a skill below 1.0.0 is ready for review but not yet proven on a real project.
+- **MAJOR**: a change that breaks existing projects or documents, such as a renamed marker key, a changed document layout, or changed or reused IDs.
+- **MINOR**: a new mode, step, option or routing target that existing projects can ignore.
+- **PATCH**: wording, examples and fixes that do not change behavior.
+- Every change to a skill bumps its version and adds a line to the CHANGELOG. A kit release bumps the kit version and lists the skill versions it contains.
+
+## References
+
+[REFERENCES.md](REFERENCES.md) lists, for every skill, the legacy skills it was generalized from and the external projects it uses or was shaped by, with their licenses. Legacy skills are internal working material and are not published here.
+
 ## Contributing
 
-Each skill lives in `kits/<sub-kit>/<skill>/SKILL.md`. Keep a skill self-contained in its folder, and update the catalog above when a skill is added or its status changes.
+Each skill lives in `kits/<sub-kit>/<skill>/SKILL.md`. Keep a skill self-contained in its folder. When a skill is added or changed:
+
+1. Bump `metadata.version` in its frontmatter.
+2. Update the catalog above (status, version, source).
+3. Add its sources to [REFERENCES.md](REFERENCES.md).
+4. Add an entry to [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

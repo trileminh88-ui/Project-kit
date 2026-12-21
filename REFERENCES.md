@@ -1,0 +1,59 @@
+# References
+
+Where each kit skill comes from. Two kinds of source are listed:
+
+- **Legacy skills**: older, project-specific skills that were reviewed and generalized into kit skills. They are internal working material and are not published in this repository. Project names, project IDs, tracker IDs and machine paths from them were removed during the rewrite.
+- **External projects**: public projects that a kit skill uses as an optional dependency or companion, or that shaped its design. Nothing from them is copied into this repository unless stated.
+
+When a skill is added or rewritten from a new source, add it here in the same pull request.
+
+## Ready skills
+
+### core / `project-kit` (0.8.0)
+
+New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
+
+| Source | Type | How it is used |
+|---|---|---|
+| [HKUDS/RAG-Anything](https://github.com/HKUDS/RAG-Anything) (MIT), PyPI package [`raganything`](https://pypi.org/project/raganything/) | External, optional dependency | Backend for the optional knowledge index (`/project-kit index`). Installed with pip by the user; nothing is vendored. The skill tells Claude to check the current `raganything` README for its API before writing scripts. |
+| [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) (MIT) | External, indirect dependency | Retrieval engine that `raganything` is built on. |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | External, optional companion | Build, test, debugging and review skills that the `dev` sub-kit routes to when they are installed. Its spec, plan, interview and router skills are deliberately not used inside kit projects, because their `SPEC.md` and `tasks/` files conflict with `docs/requirements` and `docs/delivery/tasks`. Its CI/CD, shipping and ADR skills are reference material for the planned `cicd-pipeline`, release and `raid-log` skills. |
+| Claude built-in skills `code-review`, `simplify`, `security-review` | Optional companion | Used by the `dev` sub-kit for review when present. |
+| Design and diagram skills (`design-master-full`, `no-slop-ui`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. |
+
+### ba / `write-user-story` (1.0.0)
+
+Merged from four legacy user story and acceptance criteria skills, then generalized (no project-specific roles, devices, phases, sheet columns or tracker).
+
+| Source | Type | What was kept |
+|---|---|---|
+| `write-user-story` (legacy) | Legacy skill | Full user story document structure and English writing rules. |
+| `write-acceptance-criteria` (legacy) | Legacy skill | AC section writing and client-facing UAT acceptance rows. |
+| `us-template` (legacy) | Legacy skill | AC-owned rules (a rule lives under the AC group that owns it) and UI specification fields. |
+| `user-story-ac` (legacy) | Legacy skill | Testable story under an approved PRD: fields, validations, state changes, errors, development readiness. Its hardcoded phase and device scope were removed. |
+| US template refinement notes (legacy) | Legacy notes | Template refinements folded into the section list. |
+| `update-userstory` (legacy) | Legacy skill | Not used in 1.0.0. Reference for the planned 2.0.0 step that updates a tracker story from a document and ticket ID. |
+
+## Planned skills
+
+Sources already identified for skills that are not built yet. This list is updated when each skill is built.
+
+| Sub-kit | Skill | Source |
+|---|---|---|
+| core | `project-context` | New |
+| ba | `system-analysis` | New |
+| ba | `prd-writer` | Legacy `prd-spec-writer`, without its hardcoded phase and device scope |
+| ba | `epic-writer` | Rewritten; the legacy `epic-spec-writer` only redirected to the PRD skill |
+| ba | `flow-diagram` | Merge of legacy `swimlane-flow-skill` (with its Mermaid swimlane reference) and `business-flow-diagram` |
+| ba | `glossary-builder` | Legacy `glossary-builder`, extended with business terms; code graph lookup optional |
+| governance | `raid-log` | New. Reference: ADR skill in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
+| governance | `raci` | New |
+| governance | `cr-assessment` | New |
+| qa | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | New. Test automation is handed over to Playwright Test Agents (planner, generator, healer) rather than written as a kit skill |
+| design | `product-ui-spec` | Legacy `product-ui-spec` (folder `feature-ui-designer`), input changed to US/AC |
+| design | `prototype` | Legacy `prototype`, without its note-app dependency and local paths |
+| release | `release-dashboard` | Merge of three legacy dashboard skills (`project-dashboard-builder` with its playbook, release operations and source adapter references; `taiga-project-dashboard`; `taiga-release-dashboard-builder`) and the generic parts of a client-specific release dashboard |
+| release | `release-note` | Legacy `create-release-note`, without its hardcoded project IDs and sample tab |
+| release | `tracker-migration` | Legacy `taiga-to-enpai-migration` (runbook and manifest validator); source and destination trackers become parameters |
+| devops | `cicd-pipeline` | New. Reference: CI/CD and shipping skills in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
+| dev | `dev-plan`, `dev-review` | New bridge skills between kit US/AC and the `addyosmani/agent-skills` build and review companions |
