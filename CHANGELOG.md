@@ -2,6 +2,42 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [0.2.0] - 2026-12-21
+
+Orchestration layer for running the kit as agents across the project lifecycle. Breaking for projects on kit 0.1.x (marker schema 2); no project uses the kit yet.
+
+### Skills
+
+| Skill | Version | Change |
+|---|---|---|
+| core / `project-kit` | 0.9.0 | Orchestration layer (below). Reference material moved to `references/` |
+| ba / `write-user-story` | 1.1.0 | In a kit project: reads the marker, checks parent approval, uses `US-xx` IDs with parent links, writes only story files, ends with a handoff block |
+
+### `project-kit` 0.9.0
+
+- **Skill contracts** (`references/skill-contracts.md`): rules for every kit skill, ID prefixes, and for each of the 27 skills what it consumes, its precondition, what it writes and whom it hands off to. Every skill ends with a handoff block.
+- **Lifecycle gates** (`references/lifecycle-gates.md`): gates G1 to G5 between phases with checkable criteria and approvers. A phase changes only through its gate.
+- **Next action**: route computes the next step from the first unmet criterion of the current gate.
+- **Traceability**: new `/project-kit trace` builds `docs/delivery/traceability.md` (requirement → epic → story → AC → task → test → bug → release) and lists gaps. Verify reports the same gaps.
+- **State log**: approvals, history, configuration proposals and phase changes move out of the marker into `.project-kit/log/`, one file per event, so parallel work does not conflict in Git. Marker `schema_version` 2 (migration described for schema 1).
+- **Config owners**: new marker key `config_owners`. Only they change configuration; others create a `config-proposal` event. Init offers a `CODEOWNERS` entry.
+- **Organization registry** (`references/registry.yml`): the single list of sub-kits, skills, roles and agents. Projects enable a subset; marker key `kit_version`.
+- **Agents**: `kit-lead` (read-only coordinator) and `kit-ba` (business analysis, writes only in requirements and design) for Claude Code, with a `PreToolUse` write-scope hook.
+- **Automation** (`references/automation.md`): init asks where work is managed (Jira, GitHub, GitLab, Azure DevOps, Trello, Git only) and proposes triggers: session-start status, verify on pull or merge request, weekly status, Jira or GitHub issue events, Trello polling. Read-only by default. Marker keys `management` and `automation`.
+- **Knowledge capture for handover**: items K1 to K8 that earlier phases must leave for maintenance; verify checks them from delivery on; gates G3 and G4 require them.
+- Verify grows from 12 to 16 checks (configuration ownership, gates and phase, knowledge capture, traceability, agents).
+
+### Roadmap
+
+- New wave 7, Maintenance and handover: `knowledge-transfer`, `support-triage`, `project-closure`, sub-kit `maintenance`, role `support`, agent `kit-support`.
+- Each wave adds its role agent.
+
+### Repository
+
+- `install.sh --agents` installs the agents of the named sub-kits and the kit hooks into the current project's `.claude/`.
+- `kits/core/agents/`, `kits/ba/agents/`, `kits/core/hooks/` (`kit-write-scope.sh`, `kit-status.sh`), `kits/maintenance/README.md`.
+- README: how the orchestration works, agents install, wave 7, catalog totals (27 skills, 9 agents), contributing steps include the registry and contracts.
+
 ## [0.1.1] - 2026-12-21
 
 Install tooling, design and dev companion docs and roadmap order. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.

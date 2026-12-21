@@ -6,13 +6,14 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 
 ## Status
 
-**Kit version 0.1.1** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
+**Kit version 0.2.0** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
 
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.8.0 and `write-user-story` 1.0.0 are ready; the other wave 1 skills are not started |
-| Waves 2 to 6 | Not started. Design and dev companions are documented (linked, not copied) |
+| Wave 1 | In progress: `project-kit` 0.9.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
+| Waves 2 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
 
 ## Roadmap
@@ -27,12 +28,21 @@ Each skill is reviewed and approved before the next one is built.
 | 4. QA | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | Test automation is handed over to Playwright Test Agents, not written as a kit skill |
 | 5. Design and support | `flow-diagram`, `product-ui-spec`, `prototype`, `glossary-builder` | Uses the design companions (Design Master, `no-slop-ui`, `unslop`) when installed |
 | 6. Release and DevOps | `release-dashboard`, `release-note`, `tracker-migration`, `cicd-pipeline` | Tested on sample data before any skill writes to a real tracker |
+| 7. Maintenance and handover | `knowledge-transfer`, `support-triage`, `project-closure` | Separate wave. Starts from the knowledge that earlier skills capture during delivery (K1 to K8) |
 
-Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), and which real project runs the wave 1 test.
+Each wave also adds its role agent (`kit-governance`, `kit-dev`, `kit-qa`, ...) next to `kit-lead` and `kit-ba`.
+
+Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), which real project runs the wave 1 test, and whether an organization may add private sub-kits outside the registry.
 
 ## How it works
 
-- `project-kit` is the entry point. `/project-kit init` creates a `.project-kit.yml` marker, the repository layout (`docs/context`, `docs/requirements`, `docs/qa`, ...) and the first project documents, then routes each request to the right kit skill.
+- `project-kit` is the entry point and orchestrator. `/project-kit init` creates a `.project-kit.yml` marker, the repository layout (`docs/context`, `docs/requirements`, `docs/qa`, ...) and the first project documents.
+- The project moves through phases (discovery, delivery, UAT, release, maintenance). Each phase ends at a **gate** with criteria checked from the repository; the first unmet criterion is the **next action** that `/project-kit` suggests.
+- Every skill follows a **contract**: what it reads, what it writes, when it may run, and a handoff block for the next skill. `/project-kit trace` builds the chain from requirement to release from the IDs in each document.
+- The marker holds configuration only, and only its **config owners** change it. Approvals and history are one small file per event in `.project-kit/log/`, so parallel work does not conflict in Git.
+- The organization defines sub-kits, skills, roles and agents once, in [`registry.yml`](kits/core/project-kit/references/registry.yml). Projects enable a subset.
+- On Claude Code, the `kit-lead` agent coordinates and delegates to role agents (`kit-ba` today), each limited to its own folders by a hook.
+- Automation (verify on pull request, weekly status, Jira or GitHub issue events) is optional and chosen at init from the team's management system.
 - Skills are grouped into **sub-kits** by domain. Each team member installs `core` plus the sub-kits for their roles, and everyone works in the same Git repository.
 - The kit is silent where there is no marker. A personal folder or a code repository that was never initialized is left alone.
 - Nothing is pushed, sent to a client or written to an external tracker without the user's confirmation.
@@ -49,13 +59,16 @@ kits/
   design/      product-ui-spec, prototype (+ README: design companions)
   release/     release-dashboard, release-note, tracker-migration
   devops/      cicd-pipeline
-install.sh     copies sub-kits or single skills into a Claude Code skills folder
+  maintenance/ knowledge-transfer, support-triage, project-closure (wave 7)
+  core/agents/, ba/agents/   Claude Code agents (kit-lead, kit-ba)
+  core/hooks/  write-scope and status hooks used by the agents and automation
+install.sh     copies sub-kits or single skills into a Claude Code skills folder; --agents adds agents and hooks to a project
 VERSION        kit version
 CHANGELOG.md   kit and skill version history
 REFERENCES.md  sources of each skill
 ```
 
-Each skill is a self-contained folder with one `SKILL.md`.
+Each skill is a self-contained folder with a `SKILL.md` and, when it needs them, `references/` files that it reads on demand. Install the whole folder.
 
 ## Install
 
@@ -88,7 +101,17 @@ New skills added to a sub-kit after you installed it are not linked automaticall
 
 ### Claude apps (claude.ai, desktop)
 
-Zip a skill folder (the folder containing `SKILL.md`) and upload it under Settings > Capabilities > Skills.
+Zip a skill folder (the folder containing `SKILL.md`, with its `references/` folder) and upload it under Settings > Capabilities > Skills. Agents and hooks are Claude Code only.
+
+### Agents (Claude Code)
+
+Run in the project repository, then commit `.claude/agents` and `.claude/hooks` so every member gets the same agents:
+
+```bash
+/path/to/project-kit/install.sh --agents core ba
+```
+
+This installs the skills plus `kit-lead` (read-only coordinator) and `kit-ba` (writes only in `docs/requirements/` and `docs/design/`). Accept Claude Code's workspace trust prompt so the write-scope hooks run. If the project's marker uses other paths, update the hook arguments in `.claude/agents/kit-ba.md`.
 
 ### Install by role
 
@@ -103,6 +126,7 @@ Zip a skill folder (the folder containing `SKILL.md`) and upload it under Settin
 | DevOps / platform engineer | `core devops` |
 | UI/UX designer | `core design` |
 | Release manager | `core release` |
+| Support / maintenance engineer | `core maintenance` (wave 7) |
 
 ## Using a sub-kit or a single skill on its own
 
@@ -119,12 +143,12 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, index, verify and route the kit | n/a (this is core) | **Ready** | 0.8.0 | New |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.9.0 | New |
 | 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned | - | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |
-| 1 | ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** (1.0.0); 2.0.0 planned | 1.0.0 | 4 legacy US/AC skills |
+| 1 | ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** (1.1.0); 2.0.0 planned | 1.1.0 | 4 legacy US/AC skills |
 | 2 | governance | `raid-log` | Risks, assumptions, issues, decisions | Needs core | Planned | - | New, refs `addyosmani/agent-skills` (ADRs) |
 | 2 | governance | `raci` | RACI matrix, flags missing or duplicate A | Needs core | Planned | - | New |
 | 2 | governance | `cr-assessment` | Change request scope, impact, effort, timeline | Needs core | Planned | - | New |
@@ -143,10 +167,15 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 | 6 | release | `release-note` | Release notes | Standalone | Planned | - | Legacy `create-release-note` |
 | 6 | release | `tracker-migration` | Move items between trackers | Standalone | Planned | - | Legacy `taiga-to-enpai-migration` |
 | 6 | devops | `cicd-pipeline` | CI/CD pipeline for the project's CI system and environments | Needs core | Planned | - | New, refs `addyosmani/agent-skills` (CI/CD, shipping) |
+| 7 | maintenance | `knowledge-transfer` | Handover pack for the support or maintenance team | Needs core | Planned | - | New |
+| 7 | maintenance | `support-triage` | Triage of tickets after go-live | Needs core | Planned | - | New |
+| 7 | maintenance | `project-closure` | Closure report and handover of open items | Needs core | Planned | - | New |
 
 "Use without core" for planned skills is the intended design and may change when the skill is built. "Based on" is the short form; [REFERENCES.md](REFERENCES.md) lists every source and what was kept from it.
 
-Totals: 2 of 24 skills ready, 22 planned.
+Totals: 2 of 27 skills ready, 25 planned. Agents: 2 of 9 ready (`kit-lead`, `kit-ba`).
+
+The catalog mirrors [`registry.yml`](kits/core/project-kit/references/registry.yml), which is the source of truth for sub-kits, skills, roles and agents.
 
 ### Companions (external, not in this repository)
 
@@ -175,11 +204,15 @@ QA          strategy -> test design -> execute -> UAT -> report
 RELEASE                         release dashboard -> release note
                                                      |
 DEVOPS                                          cicd-pipeline
+                                                     |
+MAINTENANCE              knowledge-transfer -> support-triage -> project-closure
 
 GOVERNANCE  RAID, RACI, change requests (alongside every stage)
+GATES       G1 discovery->delivery, G2 delivery->uat, G3 uat->release,
+            G4 release->maintenance (handover pack), G5 closure
 ```
 
-Small features may skip the Epic step (PRD to user story).
+Small features may skip the Epic step (PRD to user story). Gates and the knowledge each phase must leave for the handover are in [lifecycle-gates.md](kits/core/project-kit/references/lifecycle-gates.md).
 
 ## Companion skills
 
@@ -213,9 +246,10 @@ The kit and each skill use [Semantic Versioning](https://semver.org/).
 Each skill lives in `kits/<sub-kit>/<skill>/SKILL.md`. Keep a skill self-contained in its folder. When a skill is added or changed:
 
 1. Bump `metadata.version` in its frontmatter.
-2. Update the catalog above (status, version, source, totals) and the table in the sub-kit's `README.md`.
-3. Add its sources to [REFERENCES.md](REFERENCES.md).
-4. Add an entry to [CHANGELOG.md](CHANGELOG.md).
+2. Update `kits/core/project-kit/references/registry.yml`, the catalog above (status, version, source, totals) and the table in the sub-kit's `README.md`.
+3. Confirm or amend the skill's row in `kits/core/project-kit/references/skill-contracts.md`.
+4. Add its sources to [REFERENCES.md](REFERENCES.md).
+5. Add an entry to [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
