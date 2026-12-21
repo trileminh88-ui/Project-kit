@@ -74,6 +74,18 @@ cd /path/to/your/project
 
 Or copy a skill folder by hand, for example `kits/ba/write-user-story/` to `.claude/skills/write-user-story/`.
 
+### Stay up to date with `git pull`
+
+Install with `--link` to symlink the skills to your clone instead of copying them. A later `git pull` in the clone then updates every installed skill, with nothing to reinstall:
+
+```bash
+git clone <this-repo-url> ~/project-kit
+~/project-kit/install.sh --global --link core ba   # once
+cd ~/project-kit && git pull                       # whenever the kit changes
+```
+
+New skills added to a sub-kit after you installed it are not linked automatically: run the same `install.sh --link` command again after a pull that adds skills (the CHANGELOG lists them). Without `--link`, skills are copied, and you rerun `install.sh` after each pull.
+
 ### Claude apps (claude.ai, desktop)
 
 Zip a skill folder (the folder containing `SKILL.md`) and upload it under Settings > Capabilities > Skills.

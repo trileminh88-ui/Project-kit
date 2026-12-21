@@ -2,6 +2,13 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [Unreleased]
+
+### Repository
+
+- `install.sh --link` symlinks skills to the clone, so `git pull` updates installed skills without reinstalling. README has a "Stay up to date with `git pull`" section.
+- `install.sh` no longer exits with status 1 after a successful sub-kit install.
+
 ## [0.1.0] - 2026-12-21
 
 First versioned release of the kit. Wave 1 is in progress.
