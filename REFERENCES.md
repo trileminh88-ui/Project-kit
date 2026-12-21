@@ -68,7 +68,7 @@ Sources already identified for skills that are not built yet. This list is updat
 | governance | `raid-log` | New. Reference: ADR skill in [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
 | governance | `raci` | New |
 | governance | `cr-assessment` | New |
-| qa | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | New. Test automation is handed over to Playwright Test Agents (planner, generator, healer) rather than written as a kit skill |
+| qa | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | New. Test automation is handed over to Playwright Test Agents ([microsoft/playwright](https://github.com/microsoft/playwright), Apache-2.0: planner, generator, healer) rather than written as a kit skill |
 | design | `product-ui-spec` | Legacy `product-ui-spec` (folder `feature-ui-designer`), input changed to US/AC |
 | design | `prototype` | Legacy `prototype`, without its note-app dependency and local paths |
 | release | `release-dashboard` | Merge of three legacy dashboard skills (`project-dashboard-builder` with its playbook, release operations and source adapter references; `taiga-project-dashboard`; `taiga-release-dashboard-builder`) and the generic parts of a client-specific release dashboard |

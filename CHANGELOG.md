@@ -12,6 +12,7 @@ Install tooling, design and dev companion docs and roadmap order. Skill versions
 - `install.sh` no longer exits with status 1 after a successful sub-kit install.
 - `kits/design/README.md` lists the external design companions (Design Master, `no-slop-ui`, `unslop`) with upstream links, licenses, install steps and when to use which. Nothing is vendored. REFERENCES.md has a "Design companions" section.
 - `kits/dev/README.md` lists Agent Skills (`addyosmani/agent-skills`, lifecycle at skills.addy.ie) as the dev companion: install steps, and for each of its 26 skills, commands and personas whether a kit project uses it, keeps it as reference, or leaves it out. Nothing is vendored. REFERENCES.md has a "Dev companions" section.
+- README catalog reviewed: rows in roadmap order with a Wave column, `write-user-story` 2.0.0 shown as planned, Agent Skills references noted for `raid-log`, `dev-plan` and `dev-review`, ready/planned totals, and a new "Companions" table (Design Master, `no-slop-ui`, `unslop`, Agent Skills, Claude review built-ins, Playwright Test Agents). The governance, qa, release and devops sub-kit READMEs now list their planned skills and waves.
 
 ### Roadmap
 
