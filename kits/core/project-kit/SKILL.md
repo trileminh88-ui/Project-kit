@@ -1,6 +1,8 @@
 ---
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
+metadata:
+  version: "0.8.0"
 ---
 
 # Project Kit

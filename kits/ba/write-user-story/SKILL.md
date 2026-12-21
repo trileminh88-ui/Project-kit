@@ -1,6 +1,8 @@
 ---
 name: "write-user-story"
 description: "Write, refine or review English user stories and acceptance criteria. Use for a full user story document, only the AC section, client-facing UAT acceptance items, or a US/AC review."
+metadata:
+  version: "1.0.0"
 ---
 
 # Write User Story
