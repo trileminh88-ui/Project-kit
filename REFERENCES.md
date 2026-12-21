@@ -19,7 +19,7 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 | [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) (MIT) | External, indirect dependency | Retrieval engine that `raganything` is built on. |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | External, optional companion | Build, test, debugging and review skills that the `dev` sub-kit routes to when they are installed. Its spec, plan, interview and router skills are deliberately not used inside kit projects, because their `SPEC.md` and `tasks/` files conflict with `docs/requirements` and `docs/delivery/tasks`. Its CI/CD, shipping and ADR skills are reference material for the planned `cicd-pipeline`, release and `raid-log` skills. |
 | Claude built-in skills `code-review`, `simplify`, `security-review` | Optional companion | Used by the `dev` sub-kit for review when present. |
-| Design and diagram skills (`design-master-full`, `no-slop-ui`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. |
+| Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
 
 ### ba / `write-user-story` (1.0.0)
 
@@ -33,6 +33,16 @@ Merged from four legacy user story and acceptance criteria skills, then generali
 | `user-story-ac` (legacy) | Legacy skill | Testable story under an approved PRD: fields, validations, state changes, errors, development readiness. Its hardcoded phase and device scope were removed. |
 | US template refinement notes (legacy) | Legacy notes | Template refinements folded into the section list. |
 | `update-userstory` (legacy) | Legacy skill | Not used in 1.0.0. Reference for the planned 2.0.0 step that updates a tracker story from a document and ticket ID. |
+
+## Design companions
+
+External design skills used by the `design` sub-kit when installed. None of them is copied into this repository. Install steps: [kits/design/README.md](kits/design/README.md).
+
+| Source | License | How it is used |
+|---|---|---|
+| [landie3310-bot/Design-master](https://github.com/landie3310-bot/Design-master) (`design-master-full`) | Orchestrator MIT; each bundled collection keeps its own license (MIT, Apache-2.0, CC-BY-4.0), listed in its `SOURCES.lock.md` | Optional companion for design system, tokens, UI build, motion, data viz and platform guidelines. |
+| [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | MIT | Optional companion for UI quality review. |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | Optional companion for de-slopping an existing screen. Also bundled in Design Master as route R4. |
 
 ## Planned skills
 

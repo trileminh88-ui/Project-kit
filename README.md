@@ -12,7 +12,7 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
 | Wave 1 | In progress: `project-kit` 0.8.0 and `write-user-story` 1.0.0 are ready; the other wave 1 skills are not started |
-| Waves 2 to 5 | Not started |
+| Waves 2 to 6 | Not started |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
 
 ## Roadmap
@@ -23,10 +23,10 @@ Each skill is reviewed and approved before the next one is built.
 |---|---|---|
 | 1. Core and BA | `project-kit`, `project-context`, `system-analysis`, `prd-writer`, `epic-writer`, `write-user-story` 2.0 | Ends with a test on one real project. `write-user-story` 2.0 adds a short discovery step, explicit entry points, state tables and tracker updates from a document and ticket ID |
 | 2. Governance | `raid-log`, `raci`, `cr-assessment` | |
-| 3. QA | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | Test automation is handed over to Playwright Test Agents, not written as a kit skill |
-| Dev | `dev-plan`, `dev-review` | Placed after QA by default; may move |
-| 4. Design and support | `flow-diagram`, `product-ui-spec`, `prototype`, `glossary-builder` | |
-| 5. Release and DevOps | `release-dashboard`, `release-note`, `tracker-migration`, `cicd-pipeline` | Tested on sample data before any skill writes to a real tracker |
+| 3. Dev | `dev-plan`, `dev-review` | Bridge skills between kit US/AC and the dev companions |
+| 4. QA | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | Test automation is handed over to Playwright Test Agents, not written as a kit skill |
+| 5. Design and support | `flow-diagram`, `product-ui-spec`, `prototype`, `glossary-builder` | |
+| 6. Release and DevOps | `release-dashboard`, `release-note`, `tracker-migration`, `cicd-pipeline` | Tested on sample data before any skill writes to a real tracker |
 
 Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), and which real project runs the wave 1 test.
 
@@ -44,11 +44,11 @@ kits/
   core/        project-kit, project-context
   ba/          write-user-story, prd-writer, epic-writer, ...
   governance/  raid-log, raci, cr-assessment
+  dev/         dev-plan, dev-review
   qa/          qa-strategy, qa-test-design, qa-execute, qa-uat, qa-report
   design/      product-ui-spec, prototype
   release/     release-dashboard, release-note, tracker-migration
   devops/      cicd-pipeline
-  dev/         dev-plan, dev-review
 install.sh     copies sub-kits or single skills into a Claude Code skills folder
 VERSION        kit version
 CHANGELOG.md   kit and skill version history
@@ -165,6 +165,8 @@ Small features may skip the Epic step (PRD to user story).
 ## Companion skills
 
 Some sub-kits use other installed skills when they are present (for example design-system, diagram, dashboard or code-review skills). They are optional: a kit skill matches them by capability and works without them.
+
+The design companions (Design Master, `no-slop-ui`, `unslop`) are not copied into this repository. Links, licenses and install steps are in [kits/design/README.md](kits/design/README.md).
 
 ## Conventions
 

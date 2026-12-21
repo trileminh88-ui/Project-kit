@@ -4,12 +4,17 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 ## [0.1.1] - 2026-12-21
 
-Install tooling only. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.
+Install tooling, design companion docs and roadmap order. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.
 
 ### Repository
 
 - `install.sh --link` symlinks skills to the clone, so `git pull` updates installed skills without reinstalling. README has a "Stay up to date with `git pull`" section.
 - `install.sh` no longer exits with status 1 after a successful sub-kit install.
+- `kits/design/README.md` lists the external design companions (Design Master, `no-slop-ui`, `unslop`) with upstream links, licenses, install steps and when to use which. Nothing is vendored. REFERENCES.md has a "Design companions" section.
+
+### Roadmap
+
+- Dev is now wave 3 (was an unnumbered wave after QA). QA moves to wave 4, Design and support to wave 5, Release and DevOps to wave 6.
 
 ## [0.1.0] - 2026-12-21
 
