@@ -6,12 +6,12 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 
 ## Status
 
-**Kit version 0.2.0** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
+**Kit version 0.2.1** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
 
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.9.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Wave 1 | In progress: `project-kit` 0.10.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
 | Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
 | Waves 2 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
@@ -32,7 +32,7 @@ Each skill is reviewed and approved before the next one is built.
 
 Each wave also adds its role agent (`kit-governance`, `kit-dev`, `kit-qa`, ...) next to `kit-lead` and `kit-ba`.
 
-Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), which real project runs the wave 1 test, and whether an organization may add private sub-kits outside the registry.
+Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), which real project runs the wave 1 test.
 
 ## How it works
 
@@ -40,7 +40,7 @@ Open items: where teams keep test cases and bugs (until chosen, QA output is a p
 - The project moves through phases (discovery, delivery, UAT, release, maintenance). Each phase ends at a **gate** with criteria checked from the repository; the first unmet criterion is the **next action** that `/project-kit` suggests.
 - Every skill follows a **contract**: what it reads, what it writes, when it may run, and a handoff block for the next skill. `/project-kit trace` builds the chain from requirement to release from the IDs in each document.
 - The marker holds configuration only, and only its **config owners** change it. Approvals and history are one small file per event in `.project-kit/log/`, so parallel work does not conflict in Git.
-- The organization defines sub-kits, skills, roles and agents once, in [`registry.yml`](kits/core/project-kit/references/registry.yml). Projects enable a subset.
+- The organization defines sub-kits, skills, roles and agents once, in [`registry.yml`](kits/core/project-kit/references/registry.yml). Projects enable a subset. Anything outside the registry goes through [tailoring](kits/core/project-kit/references/tailoring.md): analyzed first, then added beside the kit as an `x-` extension without changing the common structure.
 - On Claude Code, the `kit-lead` agent coordinates and delegates to role agents (`kit-ba` today), each limited to its own folders by a hook.
 - Automation (verify on pull request, weekly status, Jira or GitHub issue events) is optional and chosen at init from the team's management system.
 - Skills are grouped into **sub-kits** by domain. Each team member installs `core` plus the sub-kits for their roles, and everyone works in the same Git repository.
@@ -143,7 +143,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.9.0 | New |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.10.0 | New |
 | 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned | - | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |

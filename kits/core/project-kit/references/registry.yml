@@ -4,6 +4,10 @@
 # own sub-kits or skills: a project's .project-kit.yml may enable only sub-kits
 # listed here, and project-kit routes only to skills listed here.
 #
+# A need outside this list goes through tailoring (references/tailoring.md):
+# analyzed and approved first, then built as an x- extension beside the kit,
+# without changing the common structure. Promotion into this file is a kit change.
+#
 # Change this file through a pull request to the kit repository. Every change
 # follows the versioning rules in the kit README and is listed in CHANGELOG.md.
 #
@@ -11,13 +15,13 @@
 # write_paths: marker `paths` keys that the skill or agent may write. Everything
 #              else is read-only for it.
 
-kit_version: 0.2.0
+kit_version: 0.2.1
 registry_version: 1
 
 sub_kits:
   core:
     skills:
-      project-kit:       { wave: 1, status: ready, version: 0.9.0 }
+      project-kit:       { wave: 1, status: ready, version: 0.10.0 }
       project-context:   { wave: 1, status: planned }
   ba:
     skills:

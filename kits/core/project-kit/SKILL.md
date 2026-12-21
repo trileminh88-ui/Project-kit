@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Project Kit
@@ -22,6 +22,7 @@ Reference files, read when the step needs them:
 | `references/templates.md` | Templates for context, RAID, RACI, delivery plan, open questions |
 | `references/knowledge-index.md` | Optional RAG knowledge index |
 | `references/automation.md` | Triggers by management system (Jira, GitHub, GitLab, Trello, ...) |
+| `references/tailoring.md` | Adding private sub-kits, skills or documents beside the kit without changing its structure |
 
 ## 1. Pick the command
 
@@ -54,7 +55,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 - **Roles select skills. They never grant permission.** Whatever the role, these always wait for an explicit confirmation from the user in the current conversation: sending anything to a client or external party, writing to a tracker, any release or tag action, `git push`, merging, deploying to any environment, changing CI secrets or settings, overwriting an approved section, changing the phase, deleting anything.
 - **Decision rights come from RACI.** The person holding `A` for an activity is the expected approver of the sections tied to it. The kit records who approved; it does not authenticate anyone. An approval by someone else is a verify warning, not a block.
 - **Configuration belongs to its owners.** Only people listed in `config_owners` change configuration keys (`references/marker-schema.md`): enabled sub-kits, people and roles, paths, tools, environments, management and automation. The person who runs init is the first config owner. When anyone else asks for a configuration change, record a `config-proposal` event and name the owners; do not edit the marker. Where the repository host supports it, init offers a `CODEOWNERS` entry so that the host enforces this rule on `.project-kit.yml`.
-- **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset; it cannot add its own.
+- **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset. Anything outside the registry is added only through tailoring (`references/tailoring.md`): analyzed and approved first, then built as an `x-` extension beside the kit. Tailoring never changes marker keys, layout, ID prefixes, gates, contracts or guardrails.
 - **Agents work inside a write scope.** A role agent writes only to the paths of its registry entry and returns everything else as a handoff (section 14).
 - No hardcoded project data in this skill. Project name, IDs, tracker keys, people, folders and statuses live in the marker or kit documents.
 - The marker never stores secrets: no tokens, passwords, API keys or URLs with credentials. Connectors and CI secret stores handle authentication.
@@ -319,7 +320,8 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 13. **Environments and CI** (when `devops` is enabled): every environment has a `hosting` value and an `approver_role` that holds `A` for release go/no-go or deployment in RACI; CI system is not `tbd` in `delivery` or later phases; no secret values in the marker.
 14. **Delivery plan** (when it exists): every release has a target date, owner and gates; every in-scope PRD requirement is mapped or deferred; linked `DEP`, `ASM`, `RSK` IDs exist; no milestone past contract dates or `schedule.go_live` without a CR.
 15. **Confidentiality**: contract, SOW or pricing files committed to the repository without approval from the commercial `A` (Warning).
-16. **Knowledge index** (when enabled): checks in `references/knowledge-index.md` (index path in `.gitignore`, no key values, confidential opt-in complete, staleness).
+16. **Extensions** (when the marker lists any): checks in `references/tailoring.md` (approved decision, writes only in its folder, own ID prefix, no fixed item changed).
+17. **Knowledge index** (when enabled): checks in `references/knowledge-index.md` (index path in `.gitignore`, no key values, confidential opt-in complete, staleness).
 
 End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, followed by the next action.
 
@@ -363,6 +365,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | Release status dashboard | `release-dashboard` |
 | Release note | `release-note` |
 | Moving data between trackers | `tracker-migration` |
+| A skill, role or document type the registry does not have | Tailoring analysis (`references/tailoring.md`) |
 | Handover to a support or maintenance team, knowledge transfer | `knowledge-transfer` |
 | Support ticket, incident, hotfix triage after go-live | `support-triage` |
 | Close the project | `project-closure` |

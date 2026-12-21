@@ -2,6 +2,12 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [0.2.1] - 2026-12-21
+
+### `project-kit` 0.10.0
+
+- **Tailoring** (`references/tailoring.md`): a need outside the registry is first analyzed (need, coverage, lightest option, impact, owner) and approved as a `DEC`, then met by configuration, a companion, an `x-` extension sub-kit beside the kit, or a kit change. Extensions write only under `docs/extensions/<x-name>/`, use their own `X` ID prefix, read kit documents read-only and never change marker keys, layout, ID prefixes, gates, contracts or guardrails. New marker key `extensions` (config owners only). Verify adds an extensions check (17 checks). Route sends such requests to the tailoring analysis.
+
 ## [0.2.0] - 2026-12-21
 
 Orchestration layer for running the kit as agents across the project lifecycle. Breaking for projects on kit 0.1.x (marker schema 2); no project uses the kit yet.
