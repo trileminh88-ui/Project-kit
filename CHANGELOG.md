@@ -4,13 +4,14 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 ## [0.1.1] - 2026-12-21
 
-Install tooling, design companion docs and roadmap order. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.
+Install tooling, design and dev companion docs and roadmap order. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.
 
 ### Repository
 
 - `install.sh --link` symlinks skills to the clone, so `git pull` updates installed skills without reinstalling. README has a "Stay up to date with `git pull`" section.
 - `install.sh` no longer exits with status 1 after a successful sub-kit install.
 - `kits/design/README.md` lists the external design companions (Design Master, `no-slop-ui`, `unslop`) with upstream links, licenses, install steps and when to use which. Nothing is vendored. REFERENCES.md has a "Design companions" section.
+- `kits/dev/README.md` lists Agent Skills (`addyosmani/agent-skills`, lifecycle at skills.addy.ie) as the dev companion: install steps, and for each of its 26 skills, commands and personas whether a kit project uses it, keeps it as reference, or leaves it out. Nothing is vendored. REFERENCES.md has a "Dev companions" section.
 
 ### Roadmap
 
