@@ -1,0 +1,77 @@
+# Skill contracts
+
+Reference for `project-kit`. Each kit skill has a contract: what it reads, what it writes, when it may run and what it hands off. Route and agents use the contracts to chain skills without asking the user again for context; verify uses them to check that each skill wrote only where it may.
+
+Contracts of planned skills are the target interface. A skill confirms or amends its row when it is built, in the same pull request.
+
+## Rules for every kit skill
+
+1. **Find the marker** (`project-kit` section 2). Without it, a standalone skill asks for what it needs; a "needs core" skill stops.
+2. **Check the precondition.** If it is not met, say which input is missing and which skill produces it. Do not produce the output from unapproved inputs unless the user asks; then label every inherited statement `Assumption`.
+3. **Read inputs from the marker `paths`**, never from hardcoded folders.
+4. **Write only to its `writes` paths.** Anything else (RAID items, open questions, glossary terms found on the way) is returned as a handoff, not written.
+5. **Keep IDs stable** and use the ID prefixes below. Never reuse a deleted ID.
+6. **Record events** in the state log (marker schema reference): `approval` when someone approves a section, `history` for each write.
+7. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step:
+
+```text
+Handoff
+- Wrote: <paths and IDs>
+- Status: <counts by evidence status>
+- For RAID: <new risks, assumptions, issues, dependencies, decisions>   (to raid-log)
+- For open questions: <questions>                                        (to project-kit update)
+- Next: <skill> because <gate criterion or reason>
+```
+
+## ID prefixes
+
+| Prefix | Item | Owner skill | Notes |
+|---|---|---|---|
+| `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed |
+| `RSK`, `ASM`, `ISS`, `DEP`, `DEC` | RAID items | `raid-log` | Fixed |
+| `RACI-xx`, `DEL-xx` | RACI row, delivery plan section | `raci`, `project-kit plan` | Fixed |
+| `SA-xx` | Analysis item (gap, permission, data, integration) | `system-analysis` | Proposed |
+| `PRD-xx`, `REQ-xx` | PRD, requirement inside a PRD | `prd-writer` | Proposed |
+| `EP-xx` | Epic | `epic-writer` | Proposed |
+| `US-xx`, `AC-xx.y` | User story, acceptance criterion (AC IDs are scoped to their story: `US-04/AC-02.1`) | `write-user-story` | AC fixed, US proposed |
+| `TASK-xx` | Engineering task | `dev-plan` | Proposed |
+| `TC-xx`, `BUG-xx`, `UAT-xx` | Test case, bug, UAT item | `qa-*` | Proposed |
+| `CR-xx` | Change request | `cr-assessment` | Proposed |
+| `REL-x.y` | Release (name from DEL-02) | `project-kit plan` | Proposed |
+| `KT-xx` | Handover pack item | `knowledge-transfer` | Proposed |
+
+Every item that implements or tests another names its parent IDs (for example a test case lists the `AC` it covers). `/project-kit trace` builds the trace from these links.
+
+## Contracts
+
+`writes` uses marker `paths` keys. "Approved" means an `approval` event exists for that section or item.
+
+| Skill | Consumes | Precondition | Produces (writes) | Hands off to |
+|---|---|---|---|---|
+| `project-kit` | Marker, all kit documents, state log | Marker exists (init: none exists) | Marker, `context`, `open_questions`, `raid`, `raci` drafts at init, `delivery_plan`, `trace`, `state_log` | Any skill, by next action |
+| `project-context` | Sources (handover, contract summary, notes) | Marker exists | `context` CTX-01 to CTX-09, `sources` | `project-kit update`, `raid-log`, `prd-writer` |
+| `system-analysis` | CTX-02, CTX-06, existing system docs | CTX-02 approved | `requirements`/analysis `SA-xx` | `prd-writer`, `raid-log` |
+| `prd-writer` | CTX-01, CTX-02, CTX-07, analysis | CTX-02 approved | `requirements`/prd `PRD-xx`, `REQ-xx` | `epic-writer` or `write-user-story`, `project-kit plan` |
+| `epic-writer` | Approved PRD | PRD approved | `requirements`/epics `EP-xx` (parents `REQ`) | `write-user-story`, `project-kit plan` |
+| `write-user-story` | Approved epic or PRD, sibling stories, glossary | Parent approved (or the user accepts `Assumption`) | `requirements`/stories `US-xx`, `AC-xx.y` (parents `EP` or `REQ`) | `dev-plan`, `qa-test-design`, `product-ui-spec` |
+| `flow-diagram` | Stories, PRD | None | `design` diagrams | `write-user-story` |
+| `glossary-builder` | All requirements, CTX-08 | None | `design` glossary | `project-kit update` (CTX-08) |
+| `raid-log` | Handoff blocks, context, plan | Marker exists | `raid` | `project-kit` (gates use `DEC`) |
+| `raci` | `people`, roles, activities | Marker exists | `raci` | `project-kit verify` |
+| `cr-assessment` | Approved scope, plan, the request | CTX-02 approved | `change_requests` `CR-xx` | `raid-log`, `project-kit plan`, `prd-writer` |
+| `dev-plan` | Approved stories and AC, DEL-01 | Story AC approved | `dev_tasks` `TASK-xx` (parents `US`, `AC`) | Build (companion), `dev-review` |
+| `dev-review` | Diff, tasks, AC, DEL-01 DoD | Task exists | Review findings in the PR or `dev_tasks` | `qa-test-design`, `cr-assessment` (missing requirement) |
+| `qa-strategy` | Context, plan, RAID risks | DEL-01 approved | `qa` strategy | `qa-test-design` |
+| `qa-test-design` | Approved AC, strategy | Strategy approved | `qa` test cases `TC-xx` (parents `AC`), RTM | `qa-execute`, Playwright Test Agents |
+| `qa-execute` | Test cases, build | Test cases exist | `qa` results, `BUG-xx` | `dev-plan` (fixes), `qa-report` |
+| `qa-uat` | Approved AC, release scope | G2 criteria met except the UAT sheet | `qa` UAT sheet `UAT-xx`, sign-off record | `qa-report` |
+| `qa-report` | Results, bugs, RTM | Test run exists | `qa` report with go/no-go | `release-note`, gate G3 |
+| `product-ui-spec` | Stories, design system | Story exists | `design`/ui-spec | `prototype`, `write-user-story` |
+| `prototype` | UI spec | UI spec exists | `design`/prototype | `qa-uat` (walkthrough) |
+| `release-dashboard` | Tracker (read-only), plan, trace | Tracker connected | `release` dashboard config | Gate G4 |
+| `release-note` | Release scope, trace, `qa-report` | Release in DEL-02 | `release` notes | Gate G3 |
+| `tracker-migration` | Source and target trackers | User confirms both | `release` migration log | `project-kit update` (tools) |
+| `cicd-pipeline` | `environments`, `branching`, CI system | `devops` enabled | `devops` pipeline design, runbooks (K4) | Gate G3 |
+| `knowledge-transfer` | K1 to K7, state log, trace | Phase `release` or later | `maintenance` handover pack `KT-xx` (K8) | Gate G4, `support-triage` |
+| `support-triage` | Handover pack, RAID, trace | Phase `maintenance` | `maintenance` tickets triage log | `qa-execute`, `cr-assessment`, `dev-plan` |
+| `project-closure` | Everything | Phase `maintenance` | `maintenance` closure report | Gate G5 |

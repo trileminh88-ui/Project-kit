@@ -9,7 +9,7 @@ When a skill is added or rewritten from a new source, add it here in the same pu
 
 ## Ready skills
 
-### core / `project-kit` (0.8.0)
+### core / `project-kit` (0.9.0)
 
 New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
 
@@ -20,8 +20,9 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | External, optional companion | Build, test, debugging and review skills that the `dev` sub-kit routes to when they are installed. Per-skill mapping and install steps: [kits/dev/README.md](kits/dev/README.md). Its spec, plan, interview and router skills are deliberately not used inside kit projects, because their `SPEC.md` and `tasks/` files conflict with `docs/requirements` and `docs/delivery/tasks`. Its CI/CD, shipping and ADR skills are reference material for the planned `cicd-pipeline`, release and `raid-log` skills. |
 | Claude built-in skills `code-review`, `simplify`, `security-review` | Optional companion | Used by the `dev` sub-kit for review when present. |
 | Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
+| [Claude Code documentation](https://code.claude.com/docs/en/sub-agents): sub-agents, hooks, GitHub Actions, GitLab CI/CD, scheduled tasks | Product documentation | Format of the `kit-lead` and `kit-ba` agent files (frontmatter `tools`, `skills`, `hooks`), the `PreToolUse` write-scope hook and `SessionStart` status hook, and the automation options in `references/automation.md`. Checked on 2026-12-21. |
 
-### ba / `write-user-story` (1.0.0)
+### ba / `write-user-story` (1.1.0)
 
 Merged from four legacy user story and acceptance criteria skills, then generalized (no project-specific roles, devices, phases, sheet columns or tracker).
 

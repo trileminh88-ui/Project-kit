@@ -2,7 +2,7 @@
 name: "write-user-story"
 description: "Write, refine or review English user stories and acceptance criteria. Use for a full user story document, only the AC section, client-facing UAT acceptance items, or a US/AC review."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Write User Story
@@ -24,6 +24,7 @@ If the mode is unclear, ask one short question.
 - Derive roles, device scope, permissions and business behavior from the current project's sources. Do not import defaults from other projects.
 - Never invent requirements, permission codes, UI links or references. Mark unresolved requirements `[TBD — confirm with PO]`, flag conflicting sources, and distinguish proposals from confirmed behavior.
 - Assess independence and one-sprint size. Report blockers or propose decomposition without silently changing scope.
+- **In a kit project** (a `.project-kit.yml` marker with `type: software-development` exists in the folder or a parent): read the marker first. Take folders from its `paths` (stories in `paths.requirements`, under `stories/` by default), use `doc_language`, and check the parent epic or PRD approval in the state log (`paths.state_log`). If the parent is not approved, say so and continue only if the user accepts that inherited statements are labeled `Assumption`. Give each story a `US-xx` ID and name its parent `EP-xx` or `REQ-xx`, so that `/project-kit trace` can link it. Write only story files; return risks, decisions, open questions and glossary terms in a handoff block (`Wrote`, `Status`, `For RAID`, `For open questions`, `Next`) instead of editing other kit documents. Without a marker, ignore this rule.
 
 ## 3. Writing style
 

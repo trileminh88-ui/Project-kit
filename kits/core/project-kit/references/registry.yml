@@ -1,0 +1,98 @@
+# Kit registry: the organization's single list of sub-kits, skills, roles and agents.
+#
+# This file is the central place to manage the kit. Projects cannot declare their
+# own sub-kits or skills: a project's .project-kit.yml may enable only sub-kits
+# listed here, and project-kit routes only to skills listed here.
+#
+# Change this file through a pull request to the kit repository. Every change
+# follows the versioning rules in the kit README and is listed in CHANGELOG.md.
+#
+# status: ready | planned
+# write_paths: marker `paths` keys that the skill or agent may write. Everything
+#              else is read-only for it.
+
+kit_version: 0.2.0
+registry_version: 1
+
+sub_kits:
+  core:
+    skills:
+      project-kit:       { wave: 1, status: ready, version: 0.9.0 }
+      project-context:   { wave: 1, status: planned }
+  ba:
+    skills:
+      system-analysis:   { wave: 1, status: planned }
+      prd-writer:        { wave: 1, status: planned }
+      epic-writer:       { wave: 1, status: planned }
+      write-user-story:  { wave: 1, status: ready, version: 1.1.0 }
+      flow-diagram:      { wave: 5, status: planned }
+      glossary-builder:  { wave: 5, status: planned }
+  governance:
+    skills:
+      raid-log:          { wave: 2, status: planned }
+      raci:              { wave: 2, status: planned }
+      cr-assessment:     { wave: 2, status: planned }
+  dev:
+    skills:
+      dev-plan:          { wave: 3, status: planned }
+      dev-review:        { wave: 3, status: planned }
+  qa:
+    skills:
+      qa-strategy:       { wave: 4, status: planned }
+      qa-test-design:    { wave: 4, status: planned }
+      qa-execute:        { wave: 4, status: planned }
+      qa-uat:            { wave: 4, status: planned }
+      qa-report:         { wave: 4, status: planned }
+  design:
+    skills:
+      product-ui-spec:   { wave: 5, status: planned }
+      prototype:         { wave: 5, status: planned }
+  release:
+    skills:
+      release-dashboard: { wave: 6, status: planned }
+      release-note:      { wave: 6, status: planned }
+      tracker-migration: { wave: 6, status: planned }
+  devops:
+    skills:
+      cicd-pipeline:     { wave: 6, status: planned }
+  maintenance:
+    skills:
+      knowledge-transfer: { wave: 7, status: planned }
+      support-triage:     { wave: 7, status: planned }
+      project-closure:    { wave: 7, status: planned }
+
+roles:
+  pm:              { name: Project manager,            default_kits: [core, governance, release] }
+  po:              { name: Product owner,              default_kits: [core, ba] }
+  ba:              { name: Business analyst,           default_kits: [core, ba, design] }
+  qa:              { name: QA / tester,                default_kits: [core, qa] }
+  dev-lead:        { name: Development lead,           default_kits: [core, ba, dev, devops] }
+  developer:       { name: Developer,                  default_kits: [core, dev] }
+  devops:          { name: DevOps / platform engineer, default_kits: [core, devops] }
+  designer:        { name: UI/UX designer,             default_kits: [core, design] }
+  release-manager: { name: Release manager,            default_kits: [core, release] }
+  support:         { name: Support / maintenance engineer, default_kits: [core, maintenance] }
+  client-approver: { name: Client-side approver,       default_kits: [] }
+
+# Claude Code sub-agents. Installed per project into .claude/agents/ by
+# install.sh --agents and committed, so the whole team uses the same agents.
+# An agent wraps skills; the skills stay the source of behavior.
+agents:
+  kit-lead:
+    sub_kit: core
+    status: ready
+    file: kits/core/agents/kit-lead.md
+    writes: []                       # read-only coordinator
+    delegates_to: [kit-ba]           # grows as role agents become ready
+  kit-ba:
+    sub_kit: ba
+    status: ready
+    file: kits/ba/agents/kit-ba.md
+    writes: [requirements, design]
+  kit-governance: { sub_kit: governance,  status: planned, wave: 2, writes: [raid, raci, change_requests, open_questions] }
+  kit-dev:        { sub_kit: dev,         status: planned, wave: 3, writes: [dev_tasks, source_code] }
+  kit-qa:         { sub_kit: qa,          status: planned, wave: 4, writes: [qa] }
+  kit-design:     { sub_kit: design,      status: planned, wave: 5, writes: [design, design_system] }
+  kit-release:    { sub_kit: release,     status: planned, wave: 6, writes: [release] }
+  kit-devops:     { sub_kit: devops,      status: planned, wave: 6, writes: [devops] }
+  kit-support:    { sub_kit: maintenance, status: planned, wave: 7, writes: [maintenance] }
