@@ -9,7 +9,7 @@ When a skill is added or rewritten from a new source, add it here in the same pu
 
 ## Ready skills
 
-### core / `project-kit` (0.9.0)
+### core / `project-kit` (0.10.0)
 
 New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
 

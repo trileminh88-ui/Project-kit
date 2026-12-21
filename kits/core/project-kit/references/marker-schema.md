@@ -97,6 +97,7 @@ search_index:                         # optional retrieval layer; omit or engine
     llm_model: LLM_MODEL
     embedding_model: EMBEDDING_MODEL
   last_indexed: null                  # optional, YYYY-MM-DD
+extensions: []                        # x- extension sub-kits added through tailoring (references/tailoring.md); config owners only
 optional_skills:                      # optional skills detected as installed, by capability
   - { capability: accessibility-audit, skill: "", checked: YYYY-MM-DD }
 ```
@@ -106,14 +107,14 @@ optional_skills:                      # optional skills detected as installed, b
 - `project_key` holds the project key, board or space as the tool names it. It is configuration, not a secret.
 - `last_checked` is the date of the last successful read-only probe, or `null`.
 - `access` records what the user allowed, not what the connector can do. Writes still need confirmation each time.
-- `enabled_kits` may list only sub-kits defined in the kit registry (`references/registry.yml`). A project cannot declare its own sub-kits or skills.
+- `enabled_kits` may list only sub-kits defined in the kit registry (`references/registry.yml`). Anything else goes in `extensions` through tailoring (`references/tailoring.md`).
 - Unknown future fields are kept as they are on update.
 
 ## Configuration keys and owners
 
 These keys are **configuration**. Only a person listed in `config_owners` changes them (`project-kit` section 3):
 
-`project` (except `phase`, which changes through a phase gate), `schedule`, `doc_language`, `enabled_kits`, `paths`, `people`, `roles_in_use`, `tools`, `environments`, `branching`, `management`, `automation`, `search_index`, `config_owners`, `kit_version`.
+`project` (except `phase`, which changes through a phase gate), `schedule`, `doc_language`, `enabled_kits`, `paths`, `people`, `roles_in_use`, `tools`, `environments`, `branching`, `management`, `automation`, `search_index`, `extensions`, `config_owners`, `kit_version`.
 
 `optional_skills` is detected, not declared; any member's update may refresh it. `project.phase` changes when the gate in `references/lifecycle-gates.md` passes and its approver approves.
 
