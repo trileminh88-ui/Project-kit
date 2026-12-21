@@ -2,6 +2,12 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [Unreleased]
+
+### Repository
+
+- `kits/design/README.md` lists the external design companions (Design Master, `no-slop-ui`, `unslop`) with upstream links, licenses, install steps and when to use which. Nothing is vendored. REFERENCES.md has a "Design companions" section.
+
 ## [0.1.1] - 2026-12-21
 
 Install tooling only. Skill versions are unchanged: `project-kit` 0.8.0, `write-user-story` 1.0.0.

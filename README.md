@@ -166,6 +166,8 @@ Small features may skip the Epic step (PRD to user story).
 
 Some sub-kits use other installed skills when they are present (for example design-system, diagram, dashboard or code-review skills). They are optional: a kit skill matches them by capability and works without them.
 
+The design companions (Design Master, `no-slop-ui`, `unslop`) are not copied into this repository. Links, licenses and install steps are in [kits/design/README.md](kits/design/README.md).
+
 ## Conventions
 
 - Skill content, user stories and acceptance criteria are written in English.
