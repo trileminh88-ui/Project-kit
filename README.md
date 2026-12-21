@@ -168,6 +168,8 @@ Some sub-kits use other installed skills when they are present (for example desi
 
 The design companions (Design Master, `no-slop-ui`, `unslop`) are not copied into this repository. Links, licenses and install steps are in [kits/design/README.md](kits/design/README.md).
 
+The dev companion, Addy Osmani's Agent Skills (`addyosmani/agent-skills`), is not copied either. Install steps and which of its skills a kit project uses are in [kits/dev/README.md](kits/dev/README.md).
+
 ## Conventions
 
 - Skill content, user stories and acceptance criteria are written in English.

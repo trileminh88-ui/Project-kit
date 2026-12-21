@@ -17,7 +17,7 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 |---|---|---|
 | [HKUDS/RAG-Anything](https://github.com/HKUDS/RAG-Anything) (MIT), PyPI package [`raganything`](https://pypi.org/project/raganything/) | External, optional dependency | Backend for the optional knowledge index (`/project-kit index`). Installed with pip by the user; nothing is vendored. The skill tells Claude to check the current `raganything` README for its API before writing scripts. |
 | [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) (MIT) | External, indirect dependency | Retrieval engine that `raganything` is built on. |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | External, optional companion | Build, test, debugging and review skills that the `dev` sub-kit routes to when they are installed. Its spec, plan, interview and router skills are deliberately not used inside kit projects, because their `SPEC.md` and `tasks/` files conflict with `docs/requirements` and `docs/delivery/tasks`. Its CI/CD, shipping and ADR skills are reference material for the planned `cicd-pipeline`, release and `raid-log` skills. |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | External, optional companion | Build, test, debugging and review skills that the `dev` sub-kit routes to when they are installed. Per-skill mapping and install steps: [kits/dev/README.md](kits/dev/README.md). Its spec, plan, interview and router skills are deliberately not used inside kit projects, because their `SPEC.md` and `tasks/` files conflict with `docs/requirements` and `docs/delivery/tasks`. Its CI/CD, shipping and ADR skills are reference material for the planned `cicd-pipeline`, release and `raid-log` skills. |
 | Claude built-in skills `code-review`, `simplify`, `security-review` | Optional companion | Used by the `dev` sub-kit for review when present. |
 | Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
 
@@ -43,6 +43,15 @@ External design skills used by the `design` sub-kit when installed. None of them
 | [landie3310-bot/Design-master](https://github.com/landie3310-bot/Design-master) (`design-master-full`) | Orchestrator MIT; each bundled collection keeps its own license (MIT, Apache-2.0, CC-BY-4.0), listed in its `SOURCES.lock.md` | Optional companion for design system, tokens, UI build, motion, data viz and platform guidelines. |
 | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | MIT | Optional companion for UI quality review. |
 | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | Optional companion for de-slopping an existing screen. Also bundled in Design Master as route R4. |
+
+## Dev companions
+
+External engineering skills used by the `dev` sub-kit when installed. Nothing is copied into this repository. Install steps and which skill is used, reference only or kept out of kit projects: [kits/dev/README.md](kits/dev/README.md).
+
+| Source | License | How it is used |
+|---|---|---|
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (Agent Skills, lifecycle at [skills.addy.ie/lifecycle](https://skills.addy.ie/lifecycle/)) | MIT | Build, verify and review skills are optional companions. Its plan and constraint skills are reference for `dev-plan` and the Definition of Done; its CI/CD, shipping and ADR skills are reference for `cicd-pipeline`, release and `raid-log`. Define and router skills are not used in kit projects. |
+| Claude built-ins `code-review`, `simplify`, `security-review` | - | Review capability when Agent Skills is not installed. |
 
 ## Planned skills
 
