@@ -2,6 +2,16 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [0.2.2] - 2026-12-22
+
+### `project-kit` 0.11.0
+
+- **Work items in the tracker**: test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Trello, Plane, GitHub or GitLab Issues, Azure DevOps). New marker key `work_items` sets where each kind lives, the ticket type names and where a ticket records kit IDs. The repository keeps requirements with AC, test strategy, RTM, UAT sheet and reports.
+- Skills create or update tickets only after the user confirms the list; without a reachable connector they write an import file. The ticket key is the item's ID.
+- Trace reads tickets read-only and lists tickets that record no kit ID. Verify warns when tracker work items have no reachable connector from delivery on.
+- Plane added to the management systems; automation option `trello-poll` renamed `tracker-poll` (Trello, Plane and other trackers without event hooks).
+- Open item "where teams keep test cases and bugs" closed.
+
 ## [0.2.1] - 2026-12-21
 
 ### `project-kit` 0.10.0
