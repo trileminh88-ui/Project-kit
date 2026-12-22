@@ -6,12 +6,12 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 
 ## Status
 
-**Kit version 0.2.1** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
+**Kit version 0.2.2** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
 
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.10.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Wave 1 | In progress: `project-kit` 0.11.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
 | Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
 | Waves 2 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
@@ -32,7 +32,7 @@ Each skill is reviewed and approved before the next one is built.
 
 Each wave also adds its role agent (`kit-governance`, `kit-dev`, `kit-qa`, ...) next to `kit-lead` and `kit-ba`.
 
-Open items: where teams keep test cases and bugs (until chosen, QA output is a plain table), which real project runs the wave 1 test.
+Test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Trello, Plane, ...); the repository keeps requirements, strategy, RTM and reports. Open item: which real project runs the wave 1 test.
 
 ## How it works
 
@@ -143,7 +143,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.10.0 | New |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.11.0 | New |
 | 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned | - | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |

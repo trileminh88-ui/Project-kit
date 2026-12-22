@@ -16,7 +16,7 @@ Checked against the Claude Code documentation on 2026-12-21 ([GitHub Actions](ht
 
 Ask in one message:
 
-1. Where does the team manage work items (stories, tasks, bugs)? Jira, GitHub Issues or Projects, GitLab Issues, Azure DevOps Boards, Trello, only Git (documents and pull requests), or something else.
+1. Where does the team manage work items (stories, tasks, bugs)? Jira, GitHub Issues or Projects, GitLab Issues, Azure DevOps Boards, Trello, Plane, only Git (documents and pull requests), or something else.
 2. Where does code review happen? GitHub pull requests, GitLab merge requests, or other.
 3. Who may approve automation for this project (must be a config owner)?
 4. Is a bot account or CI secret store available, or should automation stay local to each person's Claude Code?
@@ -32,10 +32,10 @@ Pick the rows that match the answers and present at most three options, recommen
 | `local-status` | Every team, including Trello and only-Git teams | `SessionStart` hook in the project `.claude/settings.json` | Prints project, phase, next action and gate gaps when a member starts Claude Code in the repository. Reads files only | Nothing beyond Claude Code. Committed with the project |
 | `gh-verify-on-pr` | Code review on GitHub | GitHub Actions `pull_request` event with `anthropics/claude-code-action` | `/project-kit verify` and `/project-kit trace` gaps for the files changed; optional `pr-comment` | Anthropic API key or supported cloud credentials in GitHub secrets; workflow file in `.github/workflows/` |
 | `gl-verify-on-mr` | Code review on GitLab | GitLab CI job on merge request pipelines (Claude Code GitLab CI/CD, beta, maintained by GitLab) | Same as above, on the merge request | API key in GitLab CI/CD variables; job in `.gitlab-ci.yml` |
-| `weekly-status` | Any system with a connector Claude can read (Jira, GitHub, GitLab, Trello, Azure DevOps) | Cloud scheduled task (runs with the computer off) or desktop scheduled task (runs while the app is open) | Weekly status: phase, next action, gate gaps, overdue RAID items, tracker counts read-only | A Claude plan with scheduled tasks; the tracker connector signed in for the account that owns the task |
+| `weekly-status` | Any system with a connector Claude can read (Jira, GitHub, GitLab, Trello, Plane, Azure DevOps) | Cloud scheduled task (runs with the computer off) or desktop scheduled task (runs while the app is open) | Weekly status: phase, next action, gate gaps, overdue RAID items, tracker counts read-only | A Claude plan with scheduled tasks; the tracker connector signed in for the account that owns the task |
 | `jira-event` | Jira | Jira Automation rule (for example issue transitioned or created) with a "Send web request" action that calls a cloud scheduled task's API trigger | Route for the changed issue: which kit skill applies next, AC or trace gaps for that story; optional `tracker-comment` | Jira Automation permission; a cloud scheduled task with an API trigger; its token stored in Jira Automation, never in the repository |
 | `gh-issue-event` | GitHub Issues or Projects | GitHub Actions on `issues` events, or a cloud scheduled task started by a GitHub event | Same as `jira-event`, for GitHub issues | As `gh-verify-on-pr` |
-| `trello-poll` | Trello | Scheduled task (cloud or desktop) on a fixed interval | Reads the board read-only and reports cards that have no story ID, stories missing AC, and cards moved to done without a test case | Trello connector or API access for the task owner |
+| `tracker-poll` | Trello, Plane, or any tracker without a direct event hook | Scheduled task (cloud or desktop) on a fixed interval | Reads the board or project read-only and reports tickets that record no kit ID, stories missing AC, and cards moved to done without a test case | Tracker connector or API access for the task owner |
 
 Recommendations by system:
 
@@ -45,7 +45,8 @@ Recommendations by system:
 | `gitlab` | `local-status`, `gl-verify-on-mr` | `weekly-status` |
 | `jira` with GitHub or GitLab review | `local-status`, the matching verify-on-review option | `weekly-status`, `jira-event` |
 | `azure-devops` | `local-status` | `weekly-status` (verify in Azure Pipelines is possible with the Claude Code CLI, but no kit template exists yet) |
-| `trello` | `local-status` | `weekly-status`, `trello-poll` |
+| `trello` | `local-status` | `weekly-status`, `tracker-poll` |
+| `plane` | `local-status` | `weekly-status`, `tracker-poll` |
 | `git-only` | `local-status` | `gh-verify-on-pr` or `gl-verify-on-mr` if review moves to a hosted service |
 
 ## Step 3. Install (after approval)

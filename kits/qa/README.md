@@ -10,4 +10,4 @@ Skills for this sub-kit are added here as they are built. The root [README](../.
 | `qa-uat` | Planned (wave 4) | Client UAT sheet and sign-off |
 | `qa-report` | Planned (wave 4) | Coverage, known issues, go/no-go |
 
-Test automation is handed over to Playwright Test Agents (planner, generator, healer), not written as a kit skill. Where teams keep test cases and bugs is still open; until it is chosen, QA output is a plain table.
+Test automation is handed over to Playwright Test Agents (planner, generator, healer), not written as a kit skill. Test cases and bugs are tickets in the team's tracker (Jira, Trello, Plane, GitHub or GitLab Issues, Azure DevOps), set in the marker `work_items`. The `qa` folder keeps the strategy, RTM, UAT sheet and reports, and ticket import files when no tracker connector is reachable.

@@ -11,8 +11,9 @@ Contracts of planned skills are the target interface. A skill confirms or amends
 3. **Read inputs from the marker `paths`**, never from hardcoded folders.
 4. **Write only to its `writes` paths.** Anything else (RAID items, open questions, glossary terms found on the way) is returned as a handoff, not written.
 5. **Keep IDs stable** and use the ID prefixes below. Never reuse a deleted ID.
-6. **Record events** in the state log (marker schema reference): `approval` when someone approves a section, `history` for each write.
-7. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step:
+6. **Tickets, not files, for work items.** Where `work_items` says `tracker`, the skill creates or updates tickets of the configured type through the tracker connector, after the user confirms the list. Each ticket records the kit IDs it covers in `kit_id_field`. Without a reachable connector, write an import file (CSV) in the skill's folder for the user to import, and say so. The ticket key becomes the item's ID.
+7. **Record events** in the state log (marker schema reference): `approval` when someone approves a section, `history` for each write.
+8. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step:
 
 ```text
 Handoff
@@ -34,8 +35,9 @@ Handoff
 | `PRD-xx`, `REQ-xx` | PRD, requirement inside a PRD | `prd-writer` | Proposed |
 | `EP-xx` | Epic | `epic-writer` | Proposed |
 | `US-xx`, `AC-xx.y` | User story, acceptance criterion (AC IDs are scoped to their story: `US-04/AC-02.1`) | `write-user-story` | AC fixed, US proposed |
-| `TASK-xx` | Engineering task | `dev-plan` | Proposed |
-| `TC-xx`, `BUG-xx`, `UAT-xx` | Test case, bug, UAT item | `qa-*` | Proposed |
+| Ticket key (for example `ABC-123`), or `TASK-xx` in the repository | Engineering task | `dev-plan` | Ticket key when `work_items.tasks: tracker` |
+| Ticket key, or `TC-xx` / `BUG-xx` in the repository | Test case, bug | `qa-*` | Ticket key when `work_items` says `tracker` (the default) |
+| `UAT-xx` | UAT item | `qa-uat` | Proposed |
 | `CR-xx` | Change request | `cr-assessment` | Proposed |
 | `REL-x.y` | Release (name from DEL-02) | `project-kit plan` | Proposed |
 | `KT-xx` | Handover pack item | `knowledge-transfer` | Proposed |
@@ -59,11 +61,11 @@ Every item that implements or tests another names its parent IDs (for example a 
 | `raid-log` | Handoff blocks, context, plan | Marker exists | `raid` | `project-kit` (gates use `DEC`) |
 | `raci` | `people`, roles, activities | Marker exists | `raci` | `project-kit verify` |
 | `cr-assessment` | Approved scope, plan, the request | CTX-02 approved | `change_requests` `CR-xx` | `raid-log`, `project-kit plan`, `prd-writer` |
-| `dev-plan` | Approved stories and AC, DEL-01 | Story AC approved | `dev_tasks` `TASK-xx` (parents `US`, `AC`) | Build (companion), `dev-review` |
+| `dev-plan` | Approved stories and AC, DEL-01 | Story AC approved | Task tickets (or `dev_tasks` `TASK-xx`), each recording its `US` and `AC` | Build (companion), `dev-review` |
 | `dev-review` | Diff, tasks, AC, DEL-01 DoD | Task exists | Review findings in the PR or `dev_tasks` | `qa-test-design`, `cr-assessment` (missing requirement) |
 | `qa-strategy` | Context, plan, RAID risks | DEL-01 approved | `qa` strategy | `qa-test-design` |
-| `qa-test-design` | Approved AC, strategy | Strategy approved | `qa` test cases `TC-xx` (parents `AC`), RTM | `qa-execute`, Playwright Test Agents |
-| `qa-execute` | Test cases, build | Test cases exist | `qa` results, `BUG-xx` | `dev-plan` (fixes), `qa-report` |
+| `qa-test-design` | Approved AC, strategy | Strategy approved | Test case tickets recording their `AC` (or `qa` `TC-xx`); RTM in `qa` | `qa-execute`, Playwright Test Agents |
+| `qa-execute` | Test case tickets, build | Test cases exist | Results on the test case tickets, bug tickets recording the `AC` or `TC` they break (or `qa` files) | `dev-plan` (fixes), `qa-report` |
 | `qa-uat` | Approved AC, release scope | G2 criteria met except the UAT sheet | `qa` UAT sheet `UAT-xx`, sign-off record | `qa-report` |
 | `qa-report` | Results, bugs, RTM | Test run exists | `qa` report with go/no-go | `release-note`, gate G3 |
 | `product-ui-spec` | Stories, design system | Story exists | `design`/ui-spec | `prototype`, `write-user-story` |

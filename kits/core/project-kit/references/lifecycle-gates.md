@@ -40,7 +40,7 @@ Maintenance is a separate wave (wave 7), often run by another team. It only work
 | K2 | What: approved scope, PRDs, epics, stories with AC, glossary | `paths.requirements`, CTX-02, CTX-08 | `prd-writer`, `epic-writer`, `write-user-story`, `glossary-builder` |
 | K3 | How it is built: system context, integrations, data, architecture notes and ADRs | `paths.requirements` analysis, `paths.devops`, ADRs in RAID | `system-analysis`, `dev-review`, `raid-log` |
 | K4 | How it is run: environments, deploy flow, branch strategy, runbooks, monitoring | `paths.devops` | `cicd-pipeline` |
-| K5 | How it is tested: strategy, test cases, RTM, regression suite, known issues | `paths.qa` | `qa-*` skills |
+| K5 | How it is tested: strategy, test cases, RTM, regression suite, known issues | `paths.qa` for strategy, RTM and reports; tracker for test case and bug tickets, with saved filters linked from `paths.qa` | `qa-*` skills |
 | K6 | Traceability from requirement to release | `paths.trace` | `project-kit trace` |
 | K7 | Who: people, roles, RACI, contacts on each side, access holders (names only) | marker `people`, RACI | `project-kit`, `raci` |
 | K8 | Handover pack: index of K1 to K7, open items, support model, first-30-days plan for the receiving team | `paths.maintenance` | `knowledge-transfer` |

@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
 ---
 
 # Project Kit
@@ -57,6 +57,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 - **Configuration belongs to its owners.** Only people listed in `config_owners` change configuration keys (`references/marker-schema.md`): enabled sub-kits, people and roles, paths, tools, environments, management and automation. The person who runs init is the first config owner. When anyone else asks for a configuration change, record a `config-proposal` event and name the owners; do not edit the marker. Where the repository host supports it, init offers a `CODEOWNERS` entry so that the host enforces this rule on `.project-kit.yml`.
 - **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset. Anything outside the registry is added only through tailoring (`references/tailoring.md`): analyzed and approved first, then built as an `x-` extension beside the kit. Tailoring never changes marker keys, layout, ID prefixes, gates, contracts or guardrails.
 - **Agents work inside a write scope.** A role agent writes only to the paths of its registry entry and returns everything else as a handoff (section 14).
+- **Work items live in the tracker.** Test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Trello, Plane, GitHub or GitLab Issues, Azure DevOps, ...), as set in the marker `work_items`. The repository keeps the documents that define and govern them (requirements with AC, test strategy, RTM, reports). Tickets carry the kit IDs they implement or test, so trace can link them. Creating or changing tickets waits for confirmation; a batch is shown as a list first and confirmed once.
 - No hardcoded project data in this skill. Project name, IDs, tracker keys, people, folders and statuses live in the marker or kit documents.
 - The marker never stores secrets: no tokens, passwords, API keys or URLs with credentials. Connectors and CI secret stores handle authentication.
 - Paths in the marker are relative to the repository root. Never store machine-specific absolute paths.
@@ -107,8 +108,8 @@ Default layout for kit content. Every path is configurable in the marker `paths`
 │   │   ├── design-system/    tokens, components, DESIGN.md
 │   │   └── audits/           accessibility and design reviews
 │   ├── delivery/             delivery plan, roadmap, traceability.md (generated)
-│   │   └── tasks/            engineering tasks from dev-plan, when not kept in the tracker
-│   ├── qa/                   strategy, test cases, RTM, UAT, reports
+│   │   └── tasks/            engineering tasks, only when `work_items.tasks: repo`
+│   ├── qa/                   strategy, RTM, UAT, reports, ticket import files (test cases and bugs are tracker tickets)
 │   ├── devops/               pipeline design, environments, branch strategy, runbooks
 │   ├── release/              release notes, dashboard config
 │   └── maintenance/          handover pack, support triage, closure (wave 7)
@@ -196,6 +197,7 @@ Timeframe answers are `Confirmed` (user input) and fill CTX-04 and the marker `s
 
 **Step 4. Connect tools and choose how work is managed.**
 - Ask where the team manages work items and where code review happens (`references/automation.md`, step 1). Record `management`.
+- Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
 - For each tool category (tracker, docs, chat, design, repository, CI, test management), record the system and the connector that reaches it. Check whether the connector is available in this session and probe it read-only. If unavailable, record `last_checked: null` and tell the user what to connect. Unknown categories stay `system: tbd`; do not guess.
 
 Then ask, in at most five questions, what the sources have not answered:
@@ -293,9 +295,9 @@ Optional retrieval layer over project documents (backend `rag-anything`, Python 
 
 `/project-kit trace` rebuilds `paths.trace` (default `docs/delivery/traceability.md`): the chain from requirement to release, built from the parent IDs that each kit document records (`references/skill-contracts.md`, ID prefixes).
 
-1. Read requirements, epics, stories, tasks, test cases, results, bugs, UAT items, change requests and the delivery plan from their `paths`. If tasks or bugs live in the tracker, read them read-only and say so.
-2. Build one table: `REQ | EP | US | AC | TASK | TC | Last result | BUG (open) | REL | CR`. One row per AC; a requirement with no story gets its own row.
-3. Below the table list the gaps: requirements with no story or explicit deferral, stories without approved AC, AC without a test case or justification, tasks without an AC, test cases pointing to a missing AC, open Blocker or Critical bugs, items in a release that are not in DEL-02.
+1. Read requirements, epics, stories, tasks, test cases, results, bugs, UAT items, change requests and the delivery plan from their `paths`. Read the tickets in the tracker (`work_items`) read-only through its connector: tasks, test cases, test results and bugs, with the kit IDs each one records. If the tracker is not reachable, build the trace from the repository only and list the missing parts as a gap.
+2. Build one table: `REQ | EP | US | AC | TASK | TC | Last result | BUG (open) | REL | CR`, where tracker items show their ticket key with a link. One row per AC; a requirement with no story gets its own row.
+3. Below the table list the gaps: requirements with no story or explicit deferral, stories without approved AC, AC without a test case or justification, tasks without an AC, test cases pointing to a missing AC, tickets that record no kit ID, open Blocker or Critical bugs, items in a release that are not in DEL-02.
 4. The file starts with a line saying it is generated, the date and the commit it was built from, and that it must not be edited by hand.
 5. Show the gap summary, write the file after confirmation and write a `history` event. Offer a commit `project-kit: trace`.
 
@@ -311,7 +313,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
 5. **RAID**: every open risk and issue has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider.
 6. **Open questions**: each has an owner and raised date. Flag questions older than 14 days and answered questions not yet reflected in the documents.
-7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. Installed triggers match `automation` in the marker; the write-back channel is the approved one.
+7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. From `delivery` on, a work item kind set to `tracker` in `work_items` needs a reachable tracker connector (Warning) and ticket type names (Info). Installed triggers match `automation` in the marker; the write-back channel is the approved one.
 8. **Sub-kits, companions and agents**: for the current user, list skills of their sub-kits that are not installed, and optional skills recorded in the marker that are no longer installed (Info). For each agent in `.claude/agents/`: it is in the registry, its write-scope hook arguments match the marker `paths` of its registry `writes` (Warning), and `.claude/hooks/kit-write-scope.sh` exists (Blocker if missing).
 9. **Configuration ownership**: commits since the last verify that changed a configuration key, by someone not in `config_owners` (Warning, from `git log` on `.project-kit.yml`); open `config-proposal` events older than 14 days (Info).
 10. **Gates and phase**: evaluate the gate of the current phase and list unmet criteria (Info). A `project.phase` with no matching `phase-change` event, or a phase ahead of an unmet earlier gate without a waiver `DEC`, is a Warning.
