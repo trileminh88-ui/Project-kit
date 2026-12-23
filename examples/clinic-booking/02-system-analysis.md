@@ -90,9 +90,9 @@ Not evidence. Nothing here is agreed.
 ## Questions, highest scope impact first
 
 1. **Binh**: please send the API document for version 1.4. Can it create appointments, and what may the booking system read?
-2. **Hoa, Vy**: do all branches work like branch 1, and what happens to the paper book of branch 4?
-3. **Vy**: does booking by phone continue?
-4. **Vy**: must the monthly count per doctor and the reminder call continue?
+2. **Hoa, Jade**: do all branches work like branch 1, and what happens to the paper book of branch 4?
+3. **Jade**: does booking by phone continue?
+4. **Jade**: must the monthly count per doctor and the reminder call continue?
 5. **Hoa**: does every receptionist see and change every branch?
 
 Seen in the sources and not copied: the API document contains an example key. Binh should check whether it is in use and replace it.

@@ -2,7 +2,7 @@
 
 Approval: Proposed
 Breakdown: Proposed
-Owner: Vy (PO)
+Owner: Jade (PO)
 
 For this sample CTX-02 is treated as approved. D1 = meeting of 2027-01-08 (transcript). "Said" by the client in the meeting is evidence; the PM and the PO still have to confirm each item, so nothing is `Confirmed` yet.
 
@@ -71,7 +71,7 @@ Patients book and cancel appointments on the web, and reception works with one s
 | REQ-04 | A receptionist can see the appointments of all branches | Permission | Must | Proposed | CTX-02.2; D1, Hoa, 00:11:30 | PM pending; PO pending |
 | REQ-05 | A receptionist can change appointments of the own branch only | Permission | Must | Proposed | D1, Hoa, 00:11:30 | PM pending; PO pending |
 | REQ-06 | Each receptionist must sign in with a personal account | Permission | Must | Proposed | D1, Hoa, 00:11:30; SA-19 | PM pending; PO pending |
-| REQ-07 | **Conflict**: a patient can cancel until 24 hours (Hoa) or 2 hours (Mai, reported by Vy) before the appointment | Rule | Must | Open | D1, 00:07:10 and 00:08:40 | Client to confirm, 2027-01-08 |
+| REQ-07 | **Conflict**: a patient can cancel until 24 hours (Hoa) or 2 hours (Mai, reported by Jade) before the appointment | Rule | Must | Open | D1, 00:07:10 and 00:08:40 | Client to confirm, 2027-01-08 |
 | REQ-08 | A cancelled appointment must remain visible as cancelled | Data | Must | Proposed | D1, Hoa, 00:07:10; SA-04 | PM pending; PO pending |
 | REQ-09 | Existing appointments from the Excel files must be available on the first day | Transition | Must | Open: which period, and the paper book of branch 4? | CTX-02.3; SA-06, SA-11 | PM pending; PO pending |
 | REQ-10 | A manager can see the number of patients per doctor and month | Functional | Could | Proposed | D1, Hoa, 00:16:20; SA-14 | PM pending; PO pending |
@@ -109,10 +109,10 @@ flowchart LR
 | Question | Why it matters | Owner | REQ |
 |---|---|---|---|
 | Cancel until 24 or 2 hours before? | Decides who can release a slot, and when | Hoa ("để chị hỏi lại") | REQ-07 |
-| Does a patient need an account? | Personal data and effort | Vy | REQ-01 |
+| Does a patient need an account? | Personal data and effort | Jade | REQ-01 |
 | What is migrated for branch 4, and which period? | Scope of the migration | Hoa | REQ-09 |
-| By when must double bookings be 0, and in which branches? | The goal cannot be checked without it | Vy | Section 3 |
-| Do the reminder calls continue, and is the "often does not come" mark kept? | A current task has no place in the new system | Vy | SA-13, SA-18 |
+| By when must double bookings be 0, and in which branches? | The goal cannot be checked without it | Jade | Section 3 |
+| Do the reminder calls continue, and is the "often does not come" mark kept? | A current task has no place in the new system | Jade | SA-13, SA-18 |
 
 ## 12. Coverage
 
@@ -167,12 +167,12 @@ Not evidence. Nothing here is agreed.
 
 | Date | Change | Reason (CR, DEC) | By |
 |---|---|---|---|
-| 2027-01-08 | First draft | - | Agent, for Vy |
+| 2027-01-08 | First draft | - | Agent, for Jade |
 
 ---
 
 Handoff (extract)
 
 - Change request candidate: patients rate doctors (Hoa, 00:20:10). Outside the contract, as Tuan said.
-- Left out on purpose: the blue booking button (Vy, 00:18:00). It is a UI wish and goes to the UI specification.
+- Left out on purpose: the blue booking button (Jade, 00:18:00). It is a UI wish and goes to the UI specification.
 - Not ready for approval: REQ-07 and REQ-09 are open `Must` items, the goal has no date, browsers are open, CTX-06.2 has no requirement, CTX-07.2 and CTX-07.3 are open.
