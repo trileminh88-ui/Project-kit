@@ -28,9 +28,11 @@ Handoff
 
 | Prefix | Item | Owner skill | Notes |
 |---|---|---|---|
-| `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed |
+| `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed. Items inside a section are `CTX-xx.y`. `project-context` drafts questions; `project-kit update` assigns the `Q` ID |
+| `INS-xx` | Insight in the project context: research or inference, never evidence | `project-context` | Proposed |
 | `RSK`, `ASM`, `ISS`, `DEP`, `DEC` | RAID items | `raid-log` | Fixed |
 | `RACI-xx`, `DEL-xx` | RACI row, delivery plan section | `raci`, `project-kit plan` | Fixed |
+| `COM-xx`, `ESC-xx` | Communication matrix row, escalation row | `project-kit` at init, then `raci` | Proposed |
 | `SA-xx` | Analysis item (gap, permission, data, integration) | `system-analysis` | Proposed |
 | `PRD-xx`, `REQ-xx` | PRD, requirement inside a PRD | `prd-writer` | Proposed |
 | `EP-xx` | Epic | `epic-writer` | Proposed |
@@ -50,8 +52,8 @@ Every item that implements or tests another names its parent IDs (for example a 
 
 | Skill | Consumes | Precondition | Produces (writes) | Hands off to |
 |---|---|---|---|---|
-| `project-kit` | Marker, all kit documents, state log | Marker exists (init: none exists) | Marker, `context`, `open_questions`, `raid`, `raci` drafts at init, `delivery_plan`, `trace`, `state_log` | Any skill, by next action |
-| `project-context` | Sources (handover, contract summary, notes) | Marker exists | `context` CTX-01 to CTX-09, `sources` | `project-kit update`, `raid-log`, `prd-writer` |
+| `project-kit` | Marker, all kit documents, state log | Marker exists (init: none exists) | Marker, `context`, `open_questions`, `raid`, `raci`, `communication` drafts at init, `delivery_plan`, `trace`, `state_log` | Any skill, by next action |
+| `project-context` | Sources (handover, business case, contract or SOW, notes, meeting transcripts), marker, state log | Marker exists, or called by init stage 1 (then it returns a draft with everything pending, and init writes it). PM confirms every clause, PO also the business parts; no `Assumption` items. PM and PO have the same rights and may work in parallel, each in an own review file under `sources`, then merge | `context` CTX-01 to CTX-09 and `INS-xx`, `sources` | `project-kit update` (questions, configuration), `raid-log`, `cr-assessment` (approved scope, dates or terms), `project-kit plan` (client-approved milestones), `system-analysis` or `prd-writer` |
 | `system-analysis` | CTX-02, CTX-06, existing system docs | CTX-02 approved | `requirements`/analysis `SA-xx` | `prd-writer`, `raid-log` |
 | `prd-writer` | CTX-01, CTX-02, CTX-07, analysis | CTX-02 approved | `requirements`/prd `PRD-xx`, `REQ-xx` | `epic-writer` or `write-user-story`, `project-kit plan` |
 | `epic-writer` | Approved PRD | PRD approved | `requirements`/epics `EP-xx` (parents `REQ`) | `write-user-story`, `project-kit plan` |
@@ -59,7 +61,7 @@ Every item that implements or tests another names its parent IDs (for example a 
 | `flow-diagram` | Stories, PRD | None | `design` diagrams | `write-user-story` |
 | `glossary-builder` | All requirements, CTX-08 | None | `design` glossary | `project-kit update` (CTX-08) |
 | `raid-log` | Handoff blocks, context, plan | Marker exists | `raid` | `project-kit` (gates use `DEC`) |
-| `raci` | `people`, roles, activities | Marker exists | `raci` | `project-kit verify` |
+| `raci` | `people`, roles, activities, CTX-03 | Marker exists | `raci`, `communication` | `project-kit verify` |
 | `cr-assessment` | Approved scope, plan, the request | CTX-02 approved | `change_requests` `CR-xx` | `raid-log`, `project-kit plan`, `prd-writer` |
 | `dev-plan` | Approved stories and AC, DEL-01 | Story AC approved | Task tickets (or `dev_tasks` `TASK-xx`), each recording its `US` and `AC` | Build (companion), `dev-review` |
 | `dev-review` | Diff, tasks, AC, DEL-01 DoD | Task exists | Review findings in the PR or `dev_tasks` | `qa-test-design`, `cr-assessment` (missing requirement) |

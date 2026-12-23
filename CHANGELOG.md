@@ -2,6 +2,39 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [Unreleased]
+
+Wave 1 skills, collected here until the next kit release.
+
+### `project-context` 0.1.0 (new, core)
+
+- Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
+- Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
+- Every source, from contract to presales notes, is reviewed clause by clause. The PM confirms every clause, the PO also the business parts; new column `Confirmed by`. Documents without headings are split into passages first.
+- Nothing is assumed: gaps and unclear terms are `Open`. What the PM or PO cannot decide is escalated or prepared as a question to the client.
+- Research and inference are allowed only as labeled insights (`INS-xx`) with their basis, in a separate table.
+- Team discussions (transcript, minutes, chat thread) become a proposal only on explicit agreement confirmed by the PM; milestones enter CTX-04 only after the client approved them.
+- Meetings on any platform: the agent proposes to take part and asks for the link and the host's permission first. It joins directly when a connected tool allows it, otherwise it works from transcript or recording.
+- After a meeting the agent starts the internal review of the recap. Only a final recap leads to proposed actions (update the project memory, documents to send out for approval, tasks), each with its own approval and followed until done. Decisions, dates and commitments are always verified against the original; minutes alone are not enough.
+- The PM and the PO have the same rights and can analyze the same sources in parallel, each in an own review file; the merge keeps differences open instead of picking one.
+- Modes: init draft (called by `/project-kit init`), load, meeting, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
+- Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
+- Defines the approval checksum of a context section.
+
+### `project-kit` 0.12.0
+
+- **Init in two stages**: stage 1 sets up the marker, folders, registered sources and drafts in one session; stage 2 lets the PM and the PO confirm and approve over as many sessions as needed, also in parallel. Before, nothing was written until everything was reviewed.
+- **SHOULD questions** at init, never blocking: who can read the repository, permission to use AI on client material, working calendar. New optional marker keys `project.repository_readers`, `schedule.working_days`, `schedule.holidays`, `tools.meetings`. A kickoff agenda is offered after init.
+- Sponsor and commercial contact are optional references in CTX-03, not kit roles.
+- **Governance from day one**: init also drafts the communication plan with the escalation table (`docs/governance/communication.md`, IDs `COM-xx` and `ESC-xx`, new optional marker path `communication`), a first risk list by category, and a fuller stakeholder list. Unknown people and response times are open questions, never filled in. Verify checks them. The risk table gains category, response and trigger. After init, `raci` keeps the communication plan.
+- Init always adds the confidential sources folder to `.gitignore`, asks for the time zone, and records the schedule as the team's target until the contract or the client confirms it.
+- A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
+- New automation option `meeting-follow-up` (read-only reminder of meetings to review and overdue actions).
+- Init suggests both the PM and the PO as config owners.
+- Route: parallel analysis and team discussion on milestones goes to `project-context`.
+- Init runs the clause confirmation of `project-context` with the PM and PO when that skill is installed.
+- Context template and `project-context` contract updated for the new skill.
+
 ## [0.2.2] - 2026-12-22
 
 ### `project-kit` 0.11.0

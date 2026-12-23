@@ -18,6 +18,7 @@ project:
   team_mode: solo | team              # *
   phase: discovery | delivery | uat | release | maintenance   # *
   timezone: ""                        # IANA name, e.g. Asia/Ho_Chi_Minh
+  repository_readers: tbd             # optional: internal | includes-client | public | tbd
 schedule:                             # * set at init, refined by plan
   start: YYYY-MM-DD                   # null when unknown (tracked as an open question)
   go_live: YYYY-MM-DD                 # target go-live or end date
@@ -25,6 +26,9 @@ schedule:                             # * set at init, refined by plan
     - { date: YYYY-MM-DD, label: "" }
   roadmap_unit: week | sprint | month # roadmap and Gantt time unit
   sprint_length_days: 14              # only when roadmap_unit is sprint
+  working_days: []                    # optional, e.g. [mon, tue, wed, thu, fri]; empty when not confirmed
+  holidays:                           # optional; confirmed non-working days within the schedule
+    - { date: YYYY-MM-DD, label: "", applies_to: internal | client | both }
 doc_language: en                      # language of kit documents
 enabled_kits: [core, ba, governance]  # * sub-kits enabled for the project
 paths:                                # relative to the repository root
@@ -33,6 +37,7 @@ paths:                                # relative to the repository root
   sources: docs/context/sources/
   raid: docs/governance/raid.md                   # *
   raci: docs/governance/raci.md                   # *
+  communication: docs/governance/communication.md # communication plan and escalation table
   change_requests: docs/governance/change-requests/
   requirements: docs/requirements/
   design: docs/design/
@@ -61,6 +66,7 @@ tools:                                # one entry per category; system: tbd when
   repository:      { system: git, connector: "", project_key: "", access: read, last_checked: null }
   ci:              { system: tbd, connector: "", project_key: "", access: read, last_checked: null }
   test_management: { system: tbd, connector: "", project_key: "", access: read, last_checked: null }
+  meetings:        { system: tbd, connector: "", project_key: "", access: read, last_checked: null }   # optional; meetings, transcripts, calendar. "various" when it differs per meeting; never store meeting links
 environments:                         # names and non-secret facts only; secrets stay in the CI or secret manager
   - name: production
     hosting: ""                       # hosting or platform, e.g. a cloud service name

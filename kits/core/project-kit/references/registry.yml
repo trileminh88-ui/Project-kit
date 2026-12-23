@@ -21,8 +21,8 @@ registry_version: 1
 sub_kits:
   core:
     skills:
-      project-kit:       { wave: 1, status: ready, version: 0.11.0 }
-      project-context:   { wave: 1, status: planned }
+      project-kit:       { wave: 1, status: ready, version: 0.12.0 }
+      project-context:   { wave: 1, status: ready, version: 0.1.0 }
   ba:
     skills:
       system-analysis:   { wave: 1, status: planned }
@@ -93,7 +93,7 @@ agents:
     status: ready
     file: kits/ba/agents/kit-ba.md
     writes: [requirements, design]
-  kit-governance: { sub_kit: governance,  status: planned, wave: 2, writes: [raid, raci, change_requests, open_questions] }
+  kit-governance: { sub_kit: governance,  status: planned, wave: 2, writes: [raid, raci, communication, change_requests, open_questions] }
   kit-dev:        { sub_kit: dev,         status: planned, wave: 3, writes: [dev_tasks, source_code] }
   kit-qa:         { sub_kit: qa,          status: planned, wave: 4, writes: [qa] }
   kit-design:     { sub_kit: design,      status: planned, wave: 5, writes: [design, design_system] }
