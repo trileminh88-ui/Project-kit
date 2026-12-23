@@ -2,6 +2,8 @@
 
 A fictional project that shows what the core and BA skills produce, so that a PO or PM can review the result without installing anything. All names, dates and facts are invented, except the public sources linked under Insights. It is not a template and not a test result: the documents were written by applying the skills by hand.
 
+Reviewing as a PO? Follow the [review guide in Vietnamese](HUONG-DAN-PO.md): context, reading order, how to comment.
+
 | Read | What it shows |
 |---|---|
 | [04-PRD-01-online-booking.md](04-PRD-01-online-booking.md) | **Start here.** The PRD that `prd-writer` aims for |
