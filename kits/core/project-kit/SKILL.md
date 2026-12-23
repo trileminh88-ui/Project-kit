@@ -94,7 +94,9 @@ Default layout for kit content. Every path is configurable in the marker `paths`
 ├── docs/
 │   ├── context/              project context, open questions, source index
 │   │   └── sources/          non-confidential source copies (handover, meeting notes)
-│   │       └── confidential/ local copies of contract, SOW, pricing (in .gitignore; only when confidential indexing is enabled)
+│   │       ├── reviews/      clause reviews by the PM and the PO (`project-context`)
+│   │       ├── meetings/     meeting recaps and their actions (`project-context`)
+│   │       └── confidential/ local copies of contract, SOW, pricing (always in .gitignore)
 │   ├── governance/           RAID log, RACI, communication plan, change requests
 │   │   └── change-requests/
 │   ├── requirements/         analysis, PRDs, epics, user stories
@@ -181,12 +183,12 @@ Run the steps in order. Nothing is written before step 7.
 1. Project name and optional short code (used as an ID prefix).
 2. Client or product owner organization, client work or internal, and team mode (`team_mode`): `solo` (one person runs the project) or `team`.
 3. Current phase: `discovery`, `delivery`, `uat`, `release` or `maintenance`. A project that starts after discovery still gets the earlier gates checked at the first verify; missing items become open questions, not blockers.
-4. Timeframe: start date, target go-live or end date, fixed dates from the contract, and roadmap granularity (`week`, `sprint` with its length, or `month`). Unknown values become open questions; never guess a date.
+4. Timeframe: start date, target go-live or end date, fixed dates from the contract, and roadmap granularity (`week`, `sprint` with its length, or `month`), and the project time zone. Unknown values become open questions; never guess a date.
 5. Where the source documents are (files, folders, links, connectors), and whether the default layout fits.
 
 Ask the document language only if the sources are not in English.
 
-Timeframe answers are `Confirmed` (user input) and fill CTX-04 and the marker `schedule`. Dates found later in sources that differ from them are flagged as conflicts.
+Timeframe answers fill CTX-04 and the marker `schedule` as the team's target. A date counts as agreed with the client only when the contract or a client approval states it. Dates found later in sources that differ from them are flagged as conflicts.
 
 **Step 2. Load sources.** Read every source the user pointed to: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists, existing specs, tracker overview. If `project-context` is installed, use it for extraction. Record each source in the context source list (CTX-09). Flag conflicting sources instead of choosing one.
 
@@ -225,6 +227,7 @@ If `project-context`, `raid-log` or `raci` is installed, delegate that document 
 **Step 6. Review and approve.** Present a short summary per document: counts by status, items needing a decision, RACI warnings, tool gaps and the top open questions. Name the expected approver of each section from RACI. Approval can be per section or per item; unapproved items stay `Proposed`.
 
 **Step 7. Write.** Show the folders and files that will be created, then:
+- add the confidential sources folder to `.gitignore` first, before any source is copied
 - create the missing layout folders, including `paths.state_log`
 - write `.project-kit.yml` (`references/marker-schema.md`) with `config_owners` and `kit_version` from the registry
 - write one `approval` event per approved section and one `history` event for the init
