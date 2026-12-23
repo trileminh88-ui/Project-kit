@@ -217,7 +217,7 @@ Propose automation options for the management system from `references/automation
 - RACI (`solo`: a single internal column plus `client-approver`)
 - Open questions
 
-If `project-context`, `raid-log` or `raci` is installed, delegate that document to it and keep the IDs and statuses defined here. Everything Claude inferred is `Proposed` or `Assumption`.
+If `project-context`, `raid-log` or `raci` is installed, delegate that document to it and keep the IDs and statuses defined here. Everything Claude inferred is `Proposed` or `Assumption`. `project-context` is stricter: it assumes nothing, keeps insights apart, and the PM (and the PO for business parts) confirms its clause review table before step 6.
 
 **Step 6. Review and approve.** Present a short summary per document: counts by status, items needing a decision, RACI warnings, tool gaps and the top open questions. Name the expected approver of each section from RACI. Approval can be per section or per item; unapproved items stay `Proposed`.
 

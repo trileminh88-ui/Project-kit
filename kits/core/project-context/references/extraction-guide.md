@@ -37,11 +37,11 @@ Reference for `project-context`. What each type of source usually holds, where i
 
 Handover: "They want booking on web and app, live before Tet. I told them SMS reminders are no problem." SOW clause 3.1: "Web application for appointment booking." Clause 3.4: "Mobile applications are excluded."
 
-| ID | Item | Status | Source |
-|---|---|---|---|
-| CTX-02.1 | Customers book an appointment in a web application | Confirmed | CTX-09.1, "Needs"; CTX-09.2, clause 3.1 |
-| CTX-02.2 | Conflict: mobile app requested in the handover, excluded in the SOW | Open | CTX-09.1, "Needs"; CTX-09.2, clause 3.4 |
-| CTX-02.3 | SMS reminders promised by BD, not in the SOW | Open | CTX-09.1, "Needs" |
+| ID | Item | Status | Source | Confirmed by |
+|---|---|---|---|---|
+| CTX-02.1 | Customers book an appointment in a web application | Proposed | CTX-09.1, "Needs"; CTX-09.2, clause 3.1 | PM pending; PO pending |
+| CTX-02.2 | Conflict: mobile app requested in the handover, excluded in the SOW | Open | CTX-09.1, "Needs"; CTX-09.2, clause 3.4 | PM pending; PO pending |
+| CTX-02.3 | SMS reminders promised by BD, not in the SOW | Open | CTX-09.1, "Needs" | PM pending; PO pending |
 
 For open questions: is the mobile app in scope through a change request, or excluded as the SOW says? Who confirms SMS reminders, and on what commercial basis? Which date is meant by "before Tet", and is it a contract date?
 

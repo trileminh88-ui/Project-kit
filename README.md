@@ -144,7 +144,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
 | 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.11.1 | New |
-| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; compare promised with contracted; check readiness for scope approval | Needs core | **Ready** | 0.1.0 | New |
+| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; clause-by-clause confirmation by PM and PO; labeled insights; check readiness for scope approval | Needs core | **Ready** | 0.1.0 | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |

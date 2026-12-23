@@ -5,6 +5,7 @@ Reference for `project-context`. Layout of the context document at the marker pa
 ## Item IDs
 
 - A section is `CTX-01` to `CTX-09`. An item is `CTX-<section>.<number>`, for example `CTX-02.4`. Numbers run through the whole section, including its subsections, and are never reused.
+- An insight is `INS-xx`, in its own table after CTX-09. It is outside the CTX sections, so adding one never touches an approved section.
 - Cite a source as its CTX-09 item plus the location: `CTX-09.2, clause 4.1`. Without clause numbers or headings, use page, paragraph and opening words: `CTX-09.2, p. 3, para. 2 "The supplier shall..."`. Cite the user as `User, YYYY-MM-DD`.
 
 ## Layout
@@ -16,9 +17,9 @@ Reference for `project-context`. Layout of the context document at the marker pa
 
 Approval: Proposed
 
-| ID | Topic | Description | Status | Source |
-|---|---|---|---|---|
-| CTX-01.1 | Problem | ... | Confirmed | CTX-09.1, section 2 |
+| ID | Topic | Description | Status | Source | Confirmed by |
+|---|---|---|---|---|---|
+| CTX-01.1 | Problem | ... | Proposed | CTX-09.1, section 2 | PM <name>, YYYY-MM-DD; PO pending |
 
 ## CTX-02 Scope
 
@@ -26,21 +27,29 @@ Approval: Approved by <name>, YYYY-MM-DD
 
 ### In scope
 
-| ID | Item | Status | Source |
-|---|---|---|---|
+| ID | Item | Status | Source | Confirmed by |
+|---|---|---|---|---|
 
 ### Out of scope
 
 ### Deferred
 
 ### Undecided
+
+## Insights
+
+Not evidence. Nothing here is agreed scope.
+
+| ID | Insight | Basis | Concerns | Limits | Decision |
+|---|---|---|---|---|---|
+| INS-01 | ... | <title, link, date read> or <CTX items> | CTX-02.4 | ... | Pending |
 ```
 
 Every section starts with its `Approval:` line: `Proposed`, or `Approved by <name>, YYYY-MM-DD`. A section with nothing in it yet keeps its heading, the approval line and one `Open` item that says what is missing.
 
 ## Sections
 
-| ID | Section | Columns after `ID` (then `Status`, `Source`) | Minimum content | Approver (RACI `A` of) |
+| ID | Section | Columns after `ID` (then `Status`, `Source`, `Confirmed by`) | Minimum content | Approver (RACI `A` of) |
 |---|---|---|---|---|
 | CTX-01 | Overview | Topic, Description | Problem, goal, business value and how it will be measured, client or owner, project type (new, replacement, enhancement), end users | Scope approval |
 | CTX-02 | Scope | Item, in the subsections In scope, Out of scope, Deferred, Undecided | At least the main capabilities in scope, explicit exclusions, deliverables other than software (training, data migration, documentation, support) | Scope approval |
@@ -52,13 +61,13 @@ Every section starts with its `Approval:` line: `Proposed`, or `Approved by <nam
 | CTX-08 | Glossary seed | Term, Meaning in the source | Business terms, abbreviations, and words the sources use in different senses | PRD approval |
 | CTX-09 | Sources | Source, Type, Date, Location, Confidential (Y/N), Notes | Every source, including those not read | Scope approval |
 
-CTX-09 rows describe documents, so they have no `Status` or `Source` column.
+CTX-09 rows describe documents, so they have no `Status`, `Source` or `Confirmed by` column. Notes show the review coverage of the source.
 
 Minimum content that does not apply (for example no contract on an internal project) is recorded as one item saying so, with its source. It is not left out.
 
 ## Approval checksum
 
-The checksum in an `approval` event lets verify detect approved text that was edited later. It covers the text between the section's `Approval:` line and the next `## ` heading, with trailing spaces and blank lines removed: first 12 hex characters of its sha256. Calculate it after the final write:
+The checksum in an `approval` event lets verify detect approved text that was edited later. It covers the text between the section's `Approval:` line and the next `## ` heading, with trailing spaces and blank lines removed: first 12 hex characters of its sha256. It includes the `Confirmed by` column. Calculate it after the final write:
 
 ```bash
 awk -v s="CTX-02" '
