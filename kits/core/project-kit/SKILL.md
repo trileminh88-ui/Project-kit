@@ -337,6 +337,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 
 | Request | Skill |
 |---|---|
+| Team discussion on timeline or milestones to propose to the client, client approval of a proposal | `project-context` (Discussion mode), then `project-kit plan` or `update` |
 | New handover, contract, SOW, meeting notes, stakeholder info | `project-context`, then `project-kit update` if people, scope or tools changed |
 | As-is analysis, gap analysis, permission, data or integration checklist | `system-analysis` |
 | PRD | `prd-writer` |

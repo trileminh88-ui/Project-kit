@@ -1,6 +1,6 @@
 ---
 name: "project-context"
-description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
+description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, turn a team discussion into a milestone proposal for the client and record it once approved, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
 metadata:
   version: "0.1.0"
 ---
@@ -17,6 +17,7 @@ Reference files, read when the step needs them:
 |---|---|
 | `references/context-template.md` | Layout of the context document, minimum content of CTX-01 to CTX-09, approval line and checksum |
 | `references/confirmation-guide.md` | Clause review table, who confirms what, escalation and client confirmation, insights from research |
+| `references/discussion-guide.md` | From a team discussion to an agreed proposal, the client's approval and the context |
 | `references/extraction-guide.md` | What to take from each type of source, where it goes, and the usual traps |
 
 ## 1. Pick the mode
@@ -27,6 +28,7 @@ Reference files, read when the step needs them:
 | First load of sources, or the context is still empty | Load | `paths.context`, `paths.sources`, state log, after approval |
 | A new or newer document arrives in a project with context | Add | Same as Load, only the items the document changes |
 | A PM or PO wants to confirm pending items, or an escalation or client answer came back | Confirm | Same as Load, only the items decided |
+| The team discussed a timeline or another decision that the client must approve, or the client answered such a proposal | Discussion | A proposal file in `paths.sources`; `paths.context` only after the client approved |
 | "Is the context complete?", "what is missing before scope approval?" | Review | Nothing. Report only |
 
 If the mode is unclear, ask one short question.
@@ -107,7 +109,18 @@ Read the marker, the state log and the current context first. Ask the user to pu
 - Item IDs are stable. A withdrawn item keeps its row with `Withdrawn <date>` and the reason; its ID is never reused.
 - CTX-09 is a register: adding a source row or a superseded note is always allowed and does not need re-approval of CTX-09.
 
-## 6. Review and approve
+## 6. Decisions the team discusses first (Discussion mode)
+
+Some content does not come from a document: the team works it out and the client approves it, typically the timeline and milestones. Follow `references/discussion-guide.md`:
+
+1. Read the transcript, minutes or chat thread the user names and summarize options, conditions, objections and what was explicitly agreed.
+2. The PM confirms the agreement (the PO for business priority and release content). Points without explicit agreement stay open.
+3. Write the proposal file and draft the client version. The PM sends it.
+4. Record the result in the context only when the client approved it in a source. Until then CTX-04 shows one `Open` item that points to the proposal.
+
+A request to only confirm or record something already decided is Confirm or Add mode, not Discussion.
+
+## 7. Review and approve
 
 This follows the clause confirmation in section 4. Confirming a clause says that the reading is right; approving a section says that the project works from it.
 
@@ -119,7 +132,7 @@ This follows the clause confirmation in section 4. Confirming a clause says that
 
 Nothing is written before the user confirms.
 
-## 7. Write
+## 8. Write
 
 Skip this section in Init draft and Review mode.
 
@@ -128,14 +141,14 @@ Skip this section in Init draft and Review mode.
 3. Copy a source into `paths.sources` only when it is not confidential, contains no secrets and the user agreed. Git keeps it permanently. Otherwise record its location only.
 4. Fill `Confirmed by` only with people who confirmed in this conversation or in a cited source. In each approved section, set the approval line. A `Proposed` item the approver accepted becomes `Confirmed`, with `decided by <name>, <date>` added to its source.
 5. Write one state log event per approval (`type: approval`, `section: context#CTX-xx`, checksum as defined in the template reference) and one `history` event with `action: update` and a summary starting with `project-context:`. No commercial data in the summary.
-6. Read the files again and check them against section 9. Offer a commit `project-context: <summary>`. Never push without confirmation.
+6. Read the files again and check them against section 10. Offer a commit `project-context: <summary>`. Never push without confirmation.
 
-## 8. Review mode
+## 9. Review mode
 
 Compare the context with the minimum content and gate G1 without changing anything. Report:
 
 - per section: `Complete`, `Incomplete` (with the missing content) or `Missing`, and approved or not
-- items pending PM or PO confirmation, and escalations or client questions without an answer, with their age
+- proposals waiting for the team or the client, items pending PM or PO confirmation, and escalations or client questions without an answer, with their age
 - `Open` items that block scope or dates
 - insights written inside items, and items whose source does not support the text
 - sources not read, superseded, or newer than the last approval of the sections that cite them
@@ -143,7 +156,7 @@ Compare the context with the minimum content and gate G1 without changing anythi
 
 End with one line: `Ready for scope approval` or `Not ready`, and the next action.
 
-## 9. Before delivery
+## 10. Before delivery
 
 Check: every clause of every source is in the review table; every item has an ID, a status, a source with a location and a `Confirmed by` entry; nothing is assumed and every insight is in the Insights table; every source is in CTX-09; no conflict was resolved silently; approved text is untouched; no commercial figures, secrets, private contact details or machine paths; only `paths.context`, `paths.sources` and the state log were written.
 

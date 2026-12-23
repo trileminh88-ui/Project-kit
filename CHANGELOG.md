@@ -13,13 +13,15 @@ Wave 1 skills, collected here until the next kit release.
 - Every source, from contract to presales notes, is reviewed clause by clause. The PM confirms every clause, the PO also the business parts; new column `Confirmed by`. Documents without headings are split into passages first.
 - Nothing is assumed: gaps and unclear terms are `Open`. What the PM or PO cannot decide is escalated or prepared as a question to the client.
 - Research and inference are allowed only as labeled insights (`INS-xx`) with their basis, in a separate table.
-- Five modes: init draft (called by `/project-kit init`), load, add a new source, confirm pending items, and a read-only review before scope approval.
+- Team discussions (transcript, minutes, chat thread) become a proposal only on explicit agreement confirmed by the PM; milestones enter CTX-04 only after the client approved them.
+- Six modes: init draft (called by `/project-kit init`), load, discussion, add a new source, confirm pending items, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
 
 ### `project-kit` 0.11.1
 
 - A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
+- Route: team discussion on milestones goes to `project-context`.
 - Init runs the clause confirmation of `project-context` with the PM and PO when that skill is installed.
 - Context template and `project-context` contract updated for the new skill.
 
