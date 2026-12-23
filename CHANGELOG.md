@@ -6,6 +6,14 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 Wave 1 skills, collected here until the next kit release.
 
+### `system-analysis` 0.1.0 (new, ba)
+
+- Analyzes the as-is, gaps, permissions, data (with migration and reports) and integrations behind the approved scope, one file per area under `docs/requirements/analysis/`, items `SA-xx`.
+- Every item names its evidence and the kind: documented, told or observed. Conflicts between documents, people and systems stay `Open`; nothing is assumed and insights are kept apart.
+- Checks both ways: every in-scope item has a gap row, and every current function is kept, changed, retired or an open question.
+- The PM confirms every item, the PO the business parts and the technical owner the technical parts. Options are listed; people decide.
+- Read-only in client systems; no personal data, secrets or internal addresses in the documents.
+
 ### `project-context` 0.1.0 (new, core)
 
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.

@@ -25,7 +25,7 @@ sub_kits:
       project-context:   { wave: 1, status: ready, version: 0.1.0 }
   ba:
     skills:
-      system-analysis:   { wave: 1, status: planned }
+      system-analysis:   { wave: 1, status: ready, version: 0.1.0 }
       prd-writer:        { wave: 1, status: planned }
       epic-writer:       { wave: 1, status: planned }
       write-user-story:  { wave: 1, status: ready, version: 1.1.0 }
