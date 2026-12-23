@@ -9,9 +9,10 @@ Wave 1 skills, collected here until the next kit release.
 ### `prd-writer` 0.1.0 (new, ba)
 
 - Writes one PRD per business capability under `docs/requirements/prd/`: goals with measures, scope with platforms, actors, typed requirements `REQ-xx` with priority and source, states, main flow, coverage. Also lists the PRDs a scope needs, reviews a PRD and prepares a client copy.
-- Nothing is assumed; the PM and the PO confirm, the technical owner for technical items. Coverage is checked from scope, analysis gaps and constraints to requirements and back.
+- Nothing is assumed. The PO controls the content, the PM checks it against scope, contract and dates, the technical owner confirms technical items. Coverage is checked from scope, analysis gaps and constraints to requirements and back.
 - Proposes the breakdown into epics, or directly into stories for a small capability, with a reason for each child. The breakdown is approved separately from the PRD.
-- Works with or without a kit project.
+- Works with or without a kit project. Obsidian properties and links are an option for a PO who works in a local vault.
+- Fictional example in `examples/clinic-booking/`: context, analysis, meeting transcript and the resulting PRD.
 
 ### `system-analysis` 0.1.0 (new, ba)
 

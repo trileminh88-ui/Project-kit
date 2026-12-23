@@ -62,6 +62,7 @@ kits/
   maintenance/ knowledge-transfer, support-triage, project-closure (wave 7)
   core/agents/, ba/agents/   Claude Code agents (kit-lead, kit-ba)
   core/hooks/  write-scope and status hooks used by the agents and automation
+examples/      fictional project that shows what the skills produce, for review (not installed)
 install.sh     copies sub-kits or single skills into a Claude Code skills folder; --agents adds agents and hooks to a project
 VERSION        kit version
 CHANGELOG.md   kit and skill version history

@@ -37,6 +37,7 @@ If the mode is unclear, ask one short question.
 2. Precondition: CTX-02 Scope has an `approval` event in the state log. If not, say what is pending and suggest `project-context`. If the user still wants a draft, write "Scope not approved" at the top, keep items that depend on it `Open`, and do not offer the PRD for approval.
 3. Read CTX-01 to CTX-08, the system analysis (`analysis/`), open questions, RAID, existing PRDs and approved change requests. When an existing process or system is affected and there is no analysis, say so and suggest `system-analysis`; go on only if the user wants to.
 4. Do not ask for what these documents answer.
+5. Notes the PO keeps locally (for example an Obsidian vault) can be a source when the PO points to them. Read only those notes. What the PRD relies on is registered as a source through `project-context`, so that others can check it; never cite a path on someone's machine.
 
 **Without a marker**: ask for the goal, the scope, the users and the source documents. Ask where to write the result, or return it in the conversation. Leave out state log, approval events and kit IDs that do not exist; everything else in this skill still applies.
 
@@ -58,7 +59,7 @@ If the mode is unclear, ask one short question.
 ## 4. Write the PRD
 
 1. **Set the boundary.** One PRD covers one capability with one main outcome that the business can recognize ("Patients book online"). When the scope holds several, propose the list first: capability, outcome, scope items covered, why separate, order. Every in-scope item belongs to exactly one PRD.
-2. **Show the understanding** before writing: capability, actors, lifecycle, rules, exceptions, dependencies, each with source and status; then missing decisions and conflicts. Let the PM and the PO correct it.
+2. **Show the understanding** before writing: capability, actors, lifecycle, rules, exceptions, dependencies, each with source and status; then missing decisions and conflicts. The PO corrects it; the PM points out what does not fit the scope or the contract.
 3. **Write the requirements** following `references/requirement-quality.md`. One statement per `REQ`, with type, priority, source and status. Business rules, permissions, data, integration and non-functional requirements are `REQ` items too, so that everything can be traced.
 4. **Check coverage in both directions.** In a kit project:
    - each in-scope CTX-02 item has at least one `REQ`, or is deferred by a named decision
@@ -83,14 +84,15 @@ If the mode is unclear, ask one short question.
 
 ## 6. Confirm
 
-An item becomes `Confirmed` when everyone needed did. The PM and the PO have the same rights to question and correct any item; the table says whose confirmation is needed.
+An item becomes `Confirmed` when everyone needed did. **The PO controls the PRD**: its content, wording, priorities and breakdown. The PM checks it against the approved scope, the contract and the dates. Both may question any item and propose text.
 
 | Content | PM | PO | Technical owner |
 |---|---|---|---|
-| Problem, goals, scope, actors, functional requirements, business rules, permissions, data meaning, priority, breakdown | Confirms | Confirms | - |
+| Problem, goals, scope, actors, functional requirements, business rules, permissions, data meaning, priority, breakdown | Confirms the fit with scope, contract and dates | Decides | - |
 | Integration, technical constraints, measurable non-functional requirements | Confirms | Confirms the business need | Confirms it can be met and measured |
 
 - Show at most ten items per batch with their sources. Clear items can be confirmed together; conflicts, open points and options are answered one by one. Silence is not a confirmation. `Inherited` items are shown once, not confirmed again.
+- When the PM and the PO disagree: a question of content is the PO's decision, recorded with the PM's concern. A question of scope, contract or dates stays `Open` and is escalated; the PO cannot extend the scope and the PM cannot rewrite the content.
 - What they cannot decide goes to the escalation table or becomes a drafted question to the client. A person sends it. The item stays `Open` until the answer is in a source.
 - Outside a kit project, the user confirms, and names who else has to.
 - An agent or an automated run never confirms or approves.
@@ -100,7 +102,7 @@ An item becomes `Confirmed` when everyone needed did. The PM and the PO have the
 1. Show what will be written and ask. In a kit project, re-read the marker and the files first; if someone changed them, stop and show the difference. Pending items may be written.
 2. Take the next free `PRD` number from the index when writing. `REQ` numbers run inside one PRD and are cited as `PRD-01/REQ-03` elsewhere. Numbers are never reused; a withdrawn item keeps its row with date and reason.
 3. **Ready for approval** only when all of these hold: no conflict with an approved decision or another PRD; nothing pending; no `Open` item on scope, permissions, money, irreversible actions or a `Must` requirement; platforms stated; every goal has a measure and a target; coverage complete. Otherwise list what is missing.
-4. The expected approver is the RACI `A` for PRD approval. Record one `approval` event for the PRD, one for the breakdown, and a `history` event (`action: update`, summary starting with `prd-writer:`). Offer a commit; never push without confirmation.
+4. The expected approver is the RACI `A` for PRD approval. When the RACI names nobody, propose the PO and hand that over to `raci`; do not change the RACI here. Record one `approval` event for the PRD, one for the breakdown, and a `history` event (`action: update`, summary starting with `prd-writer:`). Offer a commit; never push without confirmation.
 5. **Changing an approved PRD**: show current and proposed text and the epics, stories, test cases and plan entries that depend on it. Changed scope needs an approved change request first. Propose the smallest consistent change, get it approved, update the PRD, then hand the affected children over. Never change children first.
 
 ## 8. Review

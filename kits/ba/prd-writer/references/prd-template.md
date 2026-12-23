@@ -61,6 +61,10 @@ Mermaid diagram of the normal path.
 Not evidence. Nothing here is agreed.
 | ID | Insight | Basis | Concerns | Decision |
 
+## References
+Links for designers and developers. Not evidence and not part of the approval.
+| Document | Type (design, technical, client, other) | Link or path in the repository |
+
 ## Change history
 | Date | Change | Reason (CR, DEC) | By |
 ```
@@ -71,7 +75,7 @@ Notes:
 - **States** only when something has a lifecycle (for example an appointment). Capability level; the details belong to the stories.
 - **Open questions** point to the kit's open questions when they exist there; do not keep a second status here.
 - **Confirmed by**: `PM <name>, <date>; PO <name>, <date>; Tech <name>, <date>`, `pending` for each one still needed, `Escalated to <name>, <date>`, or `Client to confirm, <date>`. For `Inherited` items: `-`.
-- Link UI or technical documents in the source column. Do not copy them.
+- **References**: link UI and technical documents, do not copy them. A document that a requirement relies on is also cited in its source column.
 
 ## Index
 
@@ -98,6 +102,25 @@ awk -v from=1 -v to=10 '
 ```
 
 Without a shell, leave the checksum empty.
+
+## Optional: Obsidian
+
+For a PO who reads the documents in a local vault. Off by default. Offer it once when the PO mentions Obsidian, and note the choice in the index (`Obsidian: on`), so that every PRD is written the same way.
+
+- The PO opens the clone of the repository, or its documents folder, as the vault. The repository stays the only place where the PRD is kept; do not create a second copy in another vault. Suggest ignoring `.obsidian/` in Git.
+- When on, add properties at the top of the PRD:
+
+```yaml
+---
+id: PRD-xx
+type: prd
+owner: <PO>
+related: ["<IDs of related documents>"]
+---
+```
+
+- Do not put the approval state in the properties; it is in the PRD header and the state log.
+- Relative Markdown links work in Obsidian and on Git hosts. Use `[[wikilinks]]` only if the PO asks for them, after saying that most Git hosts show them as plain text. Decide before approval: a changed link inside sections 1 to 10 changes the checksum.
 
 ## Client copy
 
