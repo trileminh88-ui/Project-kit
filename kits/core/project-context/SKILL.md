@@ -1,6 +1,6 @@
 ---
 name: "project-context"
-description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, turn a team discussion into a milestone proposal for the client and record it once approved, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
+description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, join or recap a project meeting and manage its actions, turn a team discussion into a milestone proposal, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
 metadata:
   version: "0.1.0"
 ---
@@ -17,6 +17,7 @@ Reference files, read when the step needs them:
 |---|---|
 | `references/context-template.md` | Layout of the context document, minimum content of CTX-01 to CTX-09, approval line and checksum |
 | `references/confirmation-guide.md` | Clause review table, who confirms what, escalation and client confirmation, insights from research |
+| `references/meeting-guide.md` | Taking part in a meeting, verification, recap, internal review, managing the actions |
 | `references/discussion-guide.md` | From a team discussion to an agreed proposal, the client's approval and the context |
 | `references/parallel-analysis.md` | PM and PO analyzing the same sources at the same time, and the merge |
 | `references/extraction-guide.md` | What to take from each type of source, where it goes, and the usual traps |
@@ -30,6 +31,7 @@ Reference files, read when the step needs them:
 | A new or newer document arrives in a project with context | Add | Same as Load, only the items the document changes |
 | The PM and the PO analyze in parallel, or their two reviews must become one | Parallel / Merge | Parallel: only the person's own review file. Merge: same as Load |
 | A PM or PO wants to confirm pending items, or an escalation or client answer came back | Confirm | Same as Load, only the items decided |
+| A meeting is coming or has ended, a transcript arrived, or someone asks about meeting actions | Meeting | The meeting file in `paths.sources`; everything else as an approved action |
 | The team discussed a timeline or another decision that the client must approve, or the client answered such a proposal | Discussion | A proposal file in `paths.sources`; `paths.context` only after the client approved |
 | "Is the context complete?", "what is missing before scope approval?" | Review | Nothing. Report only |
 
@@ -56,7 +58,7 @@ If the mode is unclear, ask one short question.
 - **Commercial data stays out.** Never write prices, rates, margins, discounts, budgets or penalty amounts into the context, the handoff, a commit message or the state log. CTX-05 holds a summary of terms and where the original lives. Contract, SOW and pricing files are not copied into the repository unless the `A` for commercial terms asks for it, and then only into the ignored confidential folder.
 - **People are described neutrally.** Record name, organization, project role and decision rights. Leave out private contact details and personal remarks found in handover notes; the client may read this repository. Mention a remark that matters to delivery in the conversation only.
 - **No secrets.** If a source contains a password, key, token or connection string, do not copy it, not even in part. Tell the user where it is and suggest moving it to the secret manager and rotating it.
-- **Meetings need consent.** Never join, follow or record a meeting unless the PM or PO said yes and the participants know.
+- **Meetings need consent.** Never join, follow or record a meeting without the link given for that purpose, the host's permission and the participants' knowledge.
 - **Approved text is not edited.** See section 5.
 - **Configuration is not edited.** People, roles, tools, schedule and environments in the marker change through `/project-kit update` by a config owner. Report what the sources say in the handoff.
 - Ask at most five open questions at a time, highest scope impact first. Clause confirmation runs in batches (`references/confirmation-guide.md`). Never ask for something a source already answers.
@@ -112,12 +114,16 @@ Read the marker, the state log and the current context first. Ask the user to pu
 - Item IDs are stable. A withdrawn item keeps its row with `Withdrawn <date>` and the reason; its ID is never reused.
 - CTX-09 is a register: adding a source row or a superseded note is always allowed and does not need re-approval of CTX-09.
 
-## 6. Decisions the team discusses first (Discussion mode)
+## 6. Meetings and team decisions
+
+**Meeting mode.** Follow `references/meeting-guide.md`. Propose to take part, ask for the meeting link and the host's permission, then listen directly or work from the transcript or recording. Verify every decision, date and commitment against the original. Write a draft recap, start the internal review with the PM and the PO, and only after they made it final propose actions: update the project memory, write a document to send out for approval, assign a task. Each action has its own approval, and the agent follows it until it is done.
+
+**Discussion mode.**
 
 Some content does not come from a document: the team works it out and the client approves it, typically the timeline and milestones. Follow `references/discussion-guide.md`:
 
-1. Propose the agent's participation in coming meetings that decide something. Attend directly when a connected tool allows it and the PM or PO agreed; otherwise work from the transcript or recording.
-2. Summarize options, conditions, objections and what was explicitly agreed. Verify every decision, date and commitment against the transcript or the recording; minutes alone are not enough.
+1. Start from the final recap of the meeting, or from a chat thread the user names.
+2. Summarize options, conditions, objections and what was explicitly agreed.
 3. The PM and the PO confirm the agreement. Points that are not explicitly agreed or not verified stay open.
 4. Write the proposal file and draft the client version. The PM sends it.
 5. Record the result in the context only when the client approved it in a source. Until then CTX-04 shows one `Open` item that points to the proposal.
@@ -174,6 +180,7 @@ Handoff
 - For RAID: <risks, issues, dependencies, decisions, assumptions quoted from sources>   (to raid-log)
 - For open questions: <question, why it matters, suggested owner, CTX item>  (to project-kit update)
 - For configuration: <people, roles, tools, schedule, environments>          (to project-kit update, config owner)
+- Meeting actions: <ID, action, owner, due, status; overdue first>
 - Change request candidates: <item, current text, new text, sources>         (to cr-assessment)
 - Next: <skill> because <gate G1 criterion or reason>
 ```

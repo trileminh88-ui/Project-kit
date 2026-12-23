@@ -36,6 +36,7 @@ Pick the rows that match the answers and present at most three options, recommen
 | `jira-event` | Jira | Jira Automation rule (for example issue transitioned or created) with a "Send web request" action that calls a cloud scheduled task's API trigger | Route for the changed issue: which kit skill applies next, AC or trace gaps for that story; optional `tracker-comment` | Jira Automation permission; a cloud scheduled task with an API trigger; its token stored in Jira Automation, never in the repository |
 | `gh-issue-event` | GitHub Issues or Projects | GitHub Actions on `issues` events, or a cloud scheduled task started by a GitHub event | Same as `jira-event`, for GitHub issues | As `gh-verify-on-pr` |
 | `tracker-poll` | Trello, Plane, or any tracker without a direct event hook | Scheduled task (cloud or desktop) on a fixed interval | Reads the board or project read-only and reports tickets that record no kit ID, stories missing AC, and cards moved to done without a test case | Tracker connector or API access for the task owner |
+| `meeting-follow-up` | Teams that use `project-context` for meetings | Scheduled task (cloud or desktop) after the working day or on a fixed interval | Read-only: finds ended meetings whose transcript is available but not reviewed, and overdue meeting actions, and reports them to the task owner so that the internal review can start. Never sends a recap | A connector that can read the calendar or the transcripts, signed in for the task owner; the participants know about it |
 
 Recommendations by system:
 

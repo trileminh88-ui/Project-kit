@@ -14,15 +14,17 @@ Wave 1 skills, collected here until the next kit release.
 - Nothing is assumed: gaps and unclear terms are `Open`. What the PM or PO cannot decide is escalated or prepared as a question to the client.
 - Research and inference are allowed only as labeled insights (`INS-xx`) with their basis, in a separate table.
 - Team discussions (transcript, minutes, chat thread) become a proposal only on explicit agreement confirmed by the PM; milestones enter CTX-04 only after the client approved them.
-- The agent proposes to take part in deciding meetings: directly when a connected tool allows it, otherwise through transcript or recording. Decisions, dates and commitments are always verified against the original; minutes alone are not enough.
+- Meetings on any platform: the agent proposes to take part and asks for the link and the host's permission first. It joins directly when a connected tool allows it, otherwise it works from transcript or recording.
+- After a meeting the agent starts the internal review of the recap. Only a final recap leads to proposed actions (update the project memory, documents to send out for approval, tasks), each with its own approval and followed until done. Decisions, dates and commitments are always verified against the original; minutes alone are not enough.
 - The PM and the PO have the same rights and can analyze the same sources in parallel, each in an own review file; the merge keeps differences open instead of picking one.
-- Modes: init draft (called by `/project-kit init`), load, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
+- Modes: init draft (called by `/project-kit init`), load, meeting, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
 
 ### `project-kit` 0.11.1
 
 - A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
+- New automation option `meeting-follow-up` (read-only reminder of meetings to review and overdue actions).
 - Init suggests both the PM and the PO as config owners.
 - Route: parallel analysis and team discussion on milestones goes to `project-context`.
 - Init runs the clause confirmation of `project-context` with the PM and PO when that skill is installed.

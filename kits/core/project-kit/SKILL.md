@@ -338,6 +338,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | Request | Skill |
 |---|---|
 | PM and PO analyze the project inputs in parallel, merge of two reviews | `project-context` |
+| Coming or finished meeting, transcript, recap, meeting actions | `project-context` (Meeting mode) |
 | Team discussion on timeline or milestones to propose to the client, client approval of a proposal | `project-context` (Discussion mode), then `project-kit plan` or `update` |
 | New handover, contract, SOW, meeting notes, stakeholder info | `project-context`, then `project-kit update` if people, scope or tools changed |
 | As-is analysis, gap analysis, permission, data or integration checklist | `system-analysis` |
