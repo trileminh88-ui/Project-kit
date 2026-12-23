@@ -28,7 +28,7 @@ Handoff
 
 | Prefix | Item | Owner skill | Notes |
 |---|---|---|---|
-| `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed |
+| `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed. Items inside a section are `CTX-xx.y`. `project-context` drafts questions; `project-kit update` assigns the `Q` ID |
 | `RSK`, `ASM`, `ISS`, `DEP`, `DEC` | RAID items | `raid-log` | Fixed |
 | `RACI-xx`, `DEL-xx` | RACI row, delivery plan section | `raci`, `project-kit plan` | Fixed |
 | `SA-xx` | Analysis item (gap, permission, data, integration) | `system-analysis` | Proposed |
@@ -51,7 +51,7 @@ Every item that implements or tests another names its parent IDs (for example a 
 | Skill | Consumes | Precondition | Produces (writes) | Hands off to |
 |---|---|---|---|---|
 | `project-kit` | Marker, all kit documents, state log | Marker exists (init: none exists) | Marker, `context`, `open_questions`, `raid`, `raci` drafts at init, `delivery_plan`, `trace`, `state_log` | Any skill, by next action |
-| `project-context` | Sources (handover, contract summary, notes) | Marker exists | `context` CTX-01 to CTX-09, `sources` | `project-kit update`, `raid-log`, `prd-writer` |
+| `project-context` | Sources (handover, business case, contract or SOW, notes), marker, state log | Marker exists, or called by init (then it returns a draft and writes nothing) | `context` CTX-01 to CTX-09, `sources` | `project-kit update` (questions, configuration), `raid-log`, `cr-assessment` (approved scope, dates or terms), `system-analysis` or `prd-writer` |
 | `system-analysis` | CTX-02, CTX-06, existing system docs | CTX-02 approved | `requirements`/analysis `SA-xx` | `prd-writer`, `raid-log` |
 | `prd-writer` | CTX-01, CTX-02, CTX-07, analysis | CTX-02 approved | `requirements`/prd `PRD-xx`, `REQ-xx` | `epic-writer` or `write-user-story`, `project-kit plan` |
 | `epic-writer` | Approved PRD | PRD approved | `requirements`/epics `EP-xx` (parents `REQ`) | `write-user-story`, `project-kit plan` |

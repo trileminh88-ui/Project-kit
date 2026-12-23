@@ -4,7 +4,7 @@ Reference for `project-kit`. Templates for the documents that `project-kit` crea
 
 Every section and item has a stable ID. Never reuse a deleted ID. Each item shows `Status` and `Source`.
 
-**Project context** (`docs/context/context.md`, `CTX-xx`). The expected approver is the `A` of the linked RACI activity.
+**Project context** (`docs/context/context.md`, `CTX-xx`). The expected approver is the `A` of the linked RACI activity. When `project-context` is installed, its `references/context-template.md` gives the item layout (`CTX-xx.y`), the minimum content per section and the approval checksum; the sections and approvers are the same.
 
 | ID | Section | Content | Approver from RACI |
 |---|---|---|---|

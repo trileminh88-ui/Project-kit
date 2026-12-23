@@ -2,6 +2,23 @@
 
 All notable changes to the kit. The kit version is in [VERSION](VERSION); each skill's own version is in `metadata.version` in its `SKILL.md` frontmatter. See "Versioning" in the [README](README.md#versioning).
 
+## [Unreleased]
+
+Wave 1 skills, collected here until the next kit release.
+
+### `project-context` 0.1.0 (new, core)
+
+- Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
+- Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
+- Four modes: init draft (called by `/project-kit init`), load, add a new source, and a read-only review before scope approval.
+- Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
+- Defines the approval checksum of a context section.
+
+### `project-kit` 0.11.1
+
+- A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
+- Context template and `project-context` contract updated for the new skill.
+
 ## [0.2.2] - 2026-12-22
 
 ### `project-kit` 0.11.0

@@ -11,7 +11,7 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.11.0 (with the orchestration layer) and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Wave 1 | In progress: `project-kit` 0.11.1 (with the orchestration layer), `project-context` 0.1.0 and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
 | Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
 | Waves 2 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
@@ -143,8 +143,8 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.11.0 | New |
-| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders | Needs core | Planned | - | New |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.11.1 | New |
+| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; compare promised with contracted; check readiness for scope approval | Needs core | **Ready** | 0.1.0 | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission/data/integration checklists | Needs core | Planned | - | New |
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |
@@ -173,7 +173,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 "Use without core" for planned skills is the intended design and may change when the skill is built. "Based on" is the short form; [REFERENCES.md](REFERENCES.md) lists every source and what was kept from it.
 
-Totals: 2 of 27 skills ready, 25 planned. Agents: 2 of 9 ready (`kit-lead`, `kit-ba`).
+Totals: 3 of 27 skills ready, 24 planned. Agents: 2 of 9 ready (`kit-lead`, `kit-ba`).
 
 The catalog mirrors [`registry.yml`](kits/core/project-kit/references/registry.yml), which is the source of truth for sub-kits, skills, roles and agents.
 

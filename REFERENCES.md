@@ -9,7 +9,7 @@ When a skill is added or rewritten from a new source, add it here in the same pu
 
 ## Ready skills
 
-### core / `project-kit` (0.11.0)
+### core / `project-kit` (0.11.1)
 
 New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
 
@@ -21,6 +21,10 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 | Claude built-in skills `code-review`, `simplify`, `security-review` | Optional companion | Used by the `dev` sub-kit for review when present. |
 | Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
 | [Claude Code documentation](https://code.claude.com/docs/en/sub-agents): sub-agents, hooks, GitHub Actions, GitLab CI/CD, scheduled tasks | Product documentation | Format of the `kit-lead` and `kit-ba` agent files (frontmatter `tools`, `skills`, `hooks`), the `PreToolUse` write-scope hook and `SessionStart` status hook, and the automation options in `references/automation.md`. Checked on 2026-12-21. |
+
+### core / `project-context` (0.1.0)
+
+New skill, not derived from a legacy skill or an external project. Its sections, evidence statuses and approval rules come from `project-kit`.
 
 ### ba / `write-user-story` (1.1.0)
 
@@ -60,7 +64,6 @@ Sources already identified for skills that are not built yet. This list is updat
 
 | Sub-kit | Skill | Source |
 |---|---|---|
-| core | `project-context` | New |
 | ba | `system-analysis` | New |
 | ba | `prd-writer` | Legacy `prd-spec-writer`, without its hardcoded phase and device scope |
 | ba | `epic-writer` | Rewritten; the legacy `epic-spec-writer` only redirected to the PRD skill |

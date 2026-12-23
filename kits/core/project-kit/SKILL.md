@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.11.0"
+  version: "0.11.1"
 ---
 
 # Project Kit
@@ -245,7 +245,7 @@ Use when documents arrive, people change, scope changes, tools or sub-kits chang
 
 | Change touches | Action |
 |---|---|
-| Nothing existing | Add as `Proposed` |
+| Nothing existing | Add as `Proposed`. In an approved section, a new item is a change to that section: use the approved rows below |
 | An unapproved section or item | Edit it and report the edit |
 | An approved section or item | Do not edit. Show current vs proposed text and ask the expected approver to re-approve |
 | Approved scope, timeline or commercial terms | Do not edit. Flag as a change request candidate and suggest `cr-assessment` |
