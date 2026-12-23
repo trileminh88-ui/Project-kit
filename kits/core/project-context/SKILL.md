@@ -60,6 +60,22 @@ If the mode is unclear, ask one short question.
 5. Mark as confidential: contract, SOW, pricing, business case with financials, any other source that contains prices or credentials (often the BD handover), and anything the document itself labels confidential. When unsure, use `Y` and ask.
 6. If a document replaces an earlier version, keep the old row and note `Superseded by CTX-09.x`. A draft or unsigned contract is noted as `Unsigned`; its terms are `Proposed` until the signed version is confirmed.
 
+### Sources without a clear structure
+
+A contract, SOW or statement may have no headings or clause numbers, or headings that do not match the content. Do not go straight to CTX items. Analyze it together with the user first:
+
+1. Split the text into passages by meaning and number them `P1`, `P2`, ... in reading order. Every part of the text belongs to a passage, including the parts that seem irrelevant.
+2. Show a **reading map** and mark the rows you are unsure about:
+
+   `Passage | Where (page, paragraph) | Opening words (quoted) | What it seems to say | Proposed CTX section | Sure / Unsure`
+
+   Replace commercial figures with `[amount]`. A passage can feed several sections, or none (`Not used`, with the reason).
+3. Ask the user (normally the PM) to confirm or correct the map. Ask about the unsure rows first, at most five at a time, each with the quoted words and the possible readings. For contract obligations, exclusions and acceptance terms, never settle an unsure reading yourself.
+4. Extract items only from confirmed passages. A row the user cannot decide becomes an `Open` item with a drafted question; go on with the rest.
+5. Cite the location a reader can find again: page and paragraph plus the opening words, for example `CTX-09.2, p. 3, para. 2 "The supplier shall..."`. Passage numbers are working labels only; do not cite them in the context.
+
+A confirmed map says what the text means. It does not approve the CTX sections; that is still section 6. Without a user to answer (for example an agent run), return the map as the result and stop there for that source.
+
 ## 4. Extract and compare
 
 1. Extract with `references/extraction-guide.md` into the sections of `references/context-template.md`. One fact per item. Merge the same fact from several sources into one item that cites all of them.
@@ -97,7 +113,7 @@ Read the marker, the state log and the current context first. Ask the user to pu
 
 ## 6. Review and approve
 
-1. Present a short summary, not the whole document: per section the number of items by status, what changed, and the expected approver (the RACI `A` of the activity in `references/context-template.md`; in `solo` mode the user, except client sign-off).
+1. If any item came from a source without a clear structure, first show those items one by one with the quoted passage, grouped by CTX section, and let the user confirm, correct or reject each. Then present a short summary, not the whole document: per section the number of items by status, what changed, and the expected approver (the RACI `A` of the activity in `references/context-template.md`; in `solo` mode the user, except client sign-off).
 2. Then list, in this order: conflicts, promised-versus-contracted gaps, change request candidates, missing minimum content, and the five most important questions.
 3. Ask two separate things: whether to **write** the draft, and which sections are **approved**. A yes to writing is not an approval. Approval can be per section or per item.
 4. Before a section with `Open` or `Assumption` items is approved, name those items. The approver may accept them; they keep their status.

@@ -5,7 +5,7 @@ Reference for `project-context`. Layout of the context document at the marker pa
 ## Item IDs
 
 - A section is `CTX-01` to `CTX-09`. An item is `CTX-<section>.<number>`, for example `CTX-02.4`. Numbers run through the whole section, including its subsections, and are never reused.
-- Cite a source as its CTX-09 item plus the location: `CTX-09.2, clause 4.1`. Cite the user as `User, YYYY-MM-DD`.
+- Cite a source as its CTX-09 item plus the location: `CTX-09.2, clause 4.1`. Without clause numbers or headings, use page, paragraph and opening words: `CTX-09.2, p. 3, para. 2 "The supplier shall..."`. Cite the user as `User, YYYY-MM-DD`.
 
 ## Layout
 

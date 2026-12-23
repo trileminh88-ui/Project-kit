@@ -10,6 +10,7 @@ Wave 1 skills, collected here until the next kit release.
 
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
 - Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
+- A contract or statement without clear headings is first split into passages in a reading map that the PM confirms; its CTX items are then confirmed one by one.
 - Four modes: init draft (called by `/project-kit init`), load, add a new source, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
