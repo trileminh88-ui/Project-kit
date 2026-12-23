@@ -26,7 +26,7 @@ sub_kits:
   ba:
     skills:
       system-analysis:   { wave: 1, status: ready, version: 0.1.0 }
-      prd-writer:        { wave: 1, status: planned }
+      prd-writer:        { wave: 1, status: ready, version: 0.1.0 }
       epic-writer:       { wave: 1, status: planned }
       write-user-story:  { wave: 1, status: ready, version: 1.1.0 }
       flow-diagram:      { wave: 5, status: planned }

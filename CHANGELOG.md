@@ -6,6 +6,13 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 Wave 1 skills, collected here until the next kit release.
 
+### `prd-writer` 0.1.0 (new, ba)
+
+- Writes one PRD per business capability under `docs/requirements/prd/`: goals with measures, scope with platforms, actors, typed requirements `REQ-xx` with priority and source, states, main flow, coverage. Also lists the PRDs a scope needs, reviews a PRD and prepares a client copy.
+- Nothing is assumed; the PM and the PO confirm, the technical owner for technical items. Coverage is checked from scope, analysis gaps and constraints to requirements and back.
+- Proposes the breakdown into epics, or directly into stories for a small capability, with a reason for each child. The breakdown is approved separately from the PRD.
+- Works with or without a kit project.
+
 ### `system-analysis` 0.1.0 (new, ba)
 
 - Analyzes the as-is, gaps, permissions, data (with migration and reports) and integrations behind the approved scope, one file per area under `docs/requirements/analysis/`, items `SA-xx`.
