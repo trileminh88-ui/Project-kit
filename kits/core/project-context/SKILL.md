@@ -26,12 +26,12 @@ Reference files, read when the step needs them:
 
 | Request | Mode | Writes |
 |---|---|---|
-| Called by `/project-kit init` (no marker yet) | Init draft | Nothing. Return the draft to init, which handles approval and writing |
+| Called by `/project-kit init` stage 1 (no marker yet) | Init draft | Nothing. Return the draft to init, which writes it with every confirmation pending |
 | First load of sources, or the context is still empty | Load | `paths.context`, `paths.sources`, state log, after approval |
 | A new or newer document arrives in a project with context | Add | Same as Load, only the items the document changes |
 | The PM and the PO analyze in parallel, or their two reviews must become one | Parallel / Merge | Parallel: only the person's own review file. Merge: same as Load |
 | A PM or PO wants to confirm pending items, or an escalation or client answer came back | Confirm | Same as Load, only the items decided |
-| A meeting is coming or has ended, a transcript arrived, or someone asks about meeting actions | Meeting | The meeting file in `paths.sources`; everything else as an approved action |
+| A meeting or kickoff is coming or has ended, a transcript arrived, or someone asks about meeting actions | Meeting | The meeting file in `paths.sources`; everything else as an approved action |
 | The team discussed a timeline or another decision that the client must approve, or the client answered such a proposal | Discussion | A proposal file in `paths.sources`; `paths.context` only after the client approved |
 | "Is the context complete?", "what is missing before scope approval?" | Review | Nothing. Report only |
 
@@ -94,7 +94,7 @@ If the mode is unclear, ask one short question.
 7. **Confirm clause by clause.** The PM confirms every clause. The PO also confirms the business parts. Record name and date in `Confirmed by` and set the item to `Confirmed` when no one is pending. What they cannot decide is escalated internally or taken to the client; it stays `Open` until the answer is in a source.
 8. Collect what belongs elsewhere for the handoff: risks, issues, dependencies and decisions for RAID; people, roles, tools, dates and environments for the marker. An assumption written in a source (for example in a proposal) is quoted and handed to RAID as the author's assumption.
 
-In Init draft mode, do steps 1 to 6 and return the clause review table with the draft; init runs step 7 with the user before it writes.
+In Init draft mode, do steps 1 to 6 and return the draft with every confirmation pending. Do not start step 7: the PM and the PO confirm in stage 2 of init, in Confirm or Parallel mode, in as many sessions as they need. Save progress after each batch when the user agrees.
 
 ## 5. Change existing context (Add mode)
 

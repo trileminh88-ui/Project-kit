@@ -34,7 +34,7 @@ First risk list at init: go through the categories scope, schedule, people and c
 - Escalation table, `ESC-xx`: `ID | Trigger | Level | From | To | Respond within | Channel | If no answer | Status | Source`. One row per level. Cover at least: PM and PO cannot decide or disagree, a client answer is overdue, scope or contract dispute, a date at risk, Blocker or Critical bug, security or data incident.
 - Rules: who may speak to the client on scope, dates and money; the language used with the client; what stays internal.
 
-Every `To` is a named person or a role that a person holds. An unknown person, channel or response time is `Open` with a question. Response times are agreed by the people who must respond; never fill in a usual value. Private phone numbers and personal e-mail addresses stay out: name the channel only.
+Every `To` is a named person or a role that a person holds; optional references from CTX-03 (sponsor, commercial contact) may be named. An unknown person, channel or response time is `Open` with a question. Response times are agreed by the people who must respond; never fill in a usual value. Private phone numbers and personal e-mail addresses stay out: name the channel only.
 
 **RACI** (`docs/governance/raci.md`, `RACI-xx` rows): rows are activities, columns are role IDs, cells are `R`, `A`, `C`, `I` or empty. Start with: scope approval, delivery plan approval, commercial terms, PRD approval, US/AC approval, change request approval, test strategy approval, UAT sign-off, release go/no-go, production deployment, client communication, tracker updates. Add project-specific activities from sources. Below the table list warnings: missing A, two A, no R, role without a person.
 

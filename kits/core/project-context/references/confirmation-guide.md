@@ -52,7 +52,7 @@ One row per clause or passage. Every part of the document has a row.
 
 | Situation | Route |
 |---|---|
-| Internal matter: what BD promised, commercial risk, resources, PM and PO disagree | Escalate to the RACI `A` for that activity, or to the internal sponsor when there is none |
+| Internal matter: what BD promised, commercial risk, resources, PM and PO disagree | Escalate to the RACI `A` for that activity, or to the sponsor or commercial contact when CTX-03 lists one. Otherwise ask the PM whom to go to |
 | Meaning of a contract clause, the client's wish, process, data, deadline or obligation | Confirm with the client, through the contact who has the decision right (CTX-03) |
 | Both | Escalate internally first, then ask the client |
 

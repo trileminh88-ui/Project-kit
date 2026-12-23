@@ -28,7 +28,7 @@ Reference files, read when the step needs them:
 
 | Request | Command | Writes |
 |---|---|---|
-| `/project-kit init`, "set up the kit for this project" | Init (section 7) | Marker, folders, kit documents, state log, after approval |
+| `/project-kit init`, "set up the kit for this project" | Init (section 7) | Marker, folders, draft documents, state log after one confirmation; approvals follow in stage 2 |
 | `/project-kit update`, new documents, people, scope, tools, kits or phase changed | Update (section 8) | Unapproved parts directly, approved parts after re-approval, configuration only by a config owner |
 | `/project-kit plan`, "define the delivery plan / roadmap" | Plan (section 9) | Delivery plan, after approval |
 | `/project-kit trace`, "rebuild the traceability" | Trace (section 11) | The generated trace file only |
@@ -171,7 +171,18 @@ The kit runs the project as a sequence of phases: `discovery`, `delivery`, `uat`
 
 ## 7. Init
 
-Run the steps in order. Nothing is written before step 7.
+Init has two stages, so that a long contract does not hold up the setup and no work is lost:
+
+| Stage | Steps | Result |
+|---|---|---|
+| 1. Set up | 0 to 6, in one session | Marker, folders, registered sources and drafts in the repository, with everything unconfirmed marked as pending |
+| 2. Confirm | 7, over as many sessions as needed | PM and PO confirm, sections get approved, gate G1 comes closer |
+
+Nothing is written before step 6. Step 8 can follow either stage.
+
+Questions marked **SHOULD** are asked once and recommended. The user may skip them: a skipped one becomes an open question with an owner, and it never blocks init or a gate.
+
+### Stage 1. Set up
 
 **Step 0. Detect and confirm.**
 - If a marker already exists, do not re-init. Offer update or verify.
@@ -186,21 +197,27 @@ Run the steps in order. Nothing is written before step 7.
 4. Timeframe: start date, target go-live or end date, fixed dates from the contract, and roadmap granularity (`week`, `sprint` with its length, or `month`), and the project time zone. Unknown values become open questions; never guess a date.
 5. Where the source documents are (files, folders, links, connectors), and whether the default layout fits.
 
+SHOULD questions, asked together in one message after the basics:
+- **Who can read this repository**: `internal`, `includes-client` or `public`. When it is not `internal`, recommend an internal repository for the kit documents (section 4, last point) and exports for the client. If the user keeps one repository, internal recaps, escalation notes, commercial risks and remarks about the client are not written into it; they stay in the conversation, and the report says so.
+- **Is the team allowed to use AI on the client's material** under the contract, NDA or client policy, and are there kinds of data the agent must not read (for example personal or health data, source code)? Record the answer with its source in CTX-07. While it is unknown, say so once before reading the contract, a transcript or personal data, and let the user decide.
+- **Working calendar**: working days, and public or company holidays on both sides within the schedule. Used to calculate dates given in working days. Without it, a calculated date says which days were counted.
+
 Ask the document language only if the sources are not in English.
 
 Timeframe answers fill CTX-04 and the marker `schedule` as the team's target. A date counts as agreed with the client only when the contract or a client approval states it. Dates found later in sources that differ from them are flagged as conflicts.
 
-**Step 2. Load sources.** Read every source the user pointed to: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists, existing specs, tracker overview. If `project-context` is installed, use it for extraction. Record each source in the context source list (CTX-09). Flag conflicting sources instead of choosing one.
+**Step 2. Load sources.** Read every source the user pointed to: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists, existing specs, tracker overview. If `project-context` is installed, use it for extraction. Record each source in the context source list (CTX-09). Flag conflicting sources instead of choosing one. Ask whether the PM and the PO will review the contract, SOW or brief in parallel; if so, register those sources now and leave their items to the merge, so that both read them independently.
 
 **Step 3. Assign roles and sub-kits.** Propose people → roles from the sources, then confirm.
 - `team`: one person can hold several roles. Record each person's `organization` (`internal`, `client`, `vendor`) and `git_email` (the e-mail used in Git commits).
 - `solo`: the user holds every internal role. Ask only who the `client-approver` is, if any.
+- **Optional references**: if a sponsor or a person responsible for commercial terms is known on either side, list them in CTX-03 as `Sponsor (reference)` or `Commercial contact (reference)`. They are people to consult or escalate to, not kit roles: no `people` entry, no sub-kit, no RACI column, and their absence is not a finding.
 - Propose the project `enabled_kits` and `roles_in_use` from the people assigned, using only sub-kits and roles in the registry. Add a custom role only when the user asks, and record it as a proposal for the registry owner.
 
 **Step 4. Connect tools and choose how work is managed.**
 - Ask where the team manages work items and where code review happens (`references/automation.md`, step 1). Record `management`.
 - Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
-- For each tool category (tracker, docs, chat, design, repository, CI, test management), record the system and the connector that reaches it. Check whether the connector is available in this session and probe it read-only. If unavailable, record `last_checked: null` and tell the user what to connect. Unknown categories stay `system: tbd`; do not guess.
+- For each tool category (tracker, docs, chat, design, repository, CI, test management, meetings), record the system and the connector that reaches it. Check whether the connector is available in this session and probe it read-only. If unavailable, record `last_checked: null` and tell the user what to connect. Unknown categories stay `system: tbd`; do not guess.
 
 Then ask, in at most five questions, what the sources have not answered:
 1. Design source (for example Figma file or library) and where the design system lives, if any.
@@ -222,23 +239,32 @@ Propose automation options for the management system from `references/automation
 
 The stakeholder list, the risk list and the communication plan start at init, even when many rows are still `Open`: they show from day one who decides, what threatens the project and whom to go to.
 
-If `project-context`, `raid-log` or `raci` is installed, delegate that document to it and keep the IDs and statuses defined here. Everything Claude inferred is `Proposed` or `Assumption`. `project-context` is stricter: it assumes nothing, keeps insights apart, and the PM (and the PO for business parts) confirms its clause review table before step 6.
+If `project-context`, `raid-log` or `raci` is installed, delegate that document to it and keep the IDs and statuses defined here. Everything Claude inferred is `Proposed` or `Assumption`. `project-context` is stricter: it assumes nothing, keeps insights apart, and the PM (and the PO for business parts) confirms its clauses in step 7.
 
-**Step 6. Review and approve.** Present a short summary per document: counts by status, items needing a decision, RACI warnings, tool gaps and the top open questions. Name the expected approver of each section from RACI. Approval can be per section or per item; unapproved items stay `Proposed`.
-
-**Step 7. Write.** Show the folders and files that will be created, then:
+**Step 6. Write the setup.** Show a short summary (marker values, people and roles, documents with counts by status, tool gaps, SHOULD questions left open) and the folders and files that will be created. One yes writes the setup; it approves no content. Then:
 - add the confidential sources folder to `.gitignore` first, before any source is copied
 - create the missing layout folders, including `paths.state_log`
 - write `.project-kit.yml` (`references/marker-schema.md`) with `config_owners` and `kit_version` from the registry
-- write one `approval` event per approved section and one `history` event for the init
-- write the kit documents at the marker paths
+- write the kit documents at the marker paths, every item `Proposed` or `Open`, every confirmation pending
+- write one `history` event for the init
 - if a knowledge index is enabled, write its tooling and add the index path to `.gitignore`
 - if the repository is on GitHub or GitLab and the user agrees, add a `CODEOWNERS` entry for `.project-kit.yml` naming the config owners, and say that branch protection must require code owner review for it to be enforced
 - if an automation option was approved, install it (`references/automation.md`, step 3)
 
-Re-read the files. Offer a commit with message `project-kit: init`. Never push without confirmation. Report what was written, what is still `Proposed`, the open questions, and the next action from gate G1 (or the gate of the starting phase).
+Re-read the files. Offer a commit with message `project-kit: init`. Never push without confirmation, but say that the PM and the PO can work in parallel only after the setup is pushed. Setup ends here. Report what was written and what stage 2 needs, from whom.
+
+### Stage 2. Confirm
+
+**Step 7. Confirm and approve.** Any time after stage 1, in as many sessions as needed, by the PM and the PO together or in parallel. Nothing is lost when a session stops: the documents show what is pending.
+1. Context: run `project-context` (Confirm, or Parallel and Merge). Without that skill, go through the context section by section with the user.
+2. RAID, RACI and communication plan: confirm the rows, starting with the risks rated high, activities without an `A`, and escalation rows without a person.
+3. When nothing in a section is pending, present it for approval: counts by status, items needing a decision, RACI warnings, open questions, and the expected approver from RACI. Approval can be per section or per item; unapproved items stay `Proposed`.
+4. Write one `approval` event per approved section. Offer a commit `project-kit: confirm – <sections>`.
+
+Until CTX-01 to CTX-03 are approved, route names the pending confirmations as the next action, and other skills treat the context as unapproved input (`references/skill-contracts.md`, rule 2).
 
 **Step 8. Optional extras.** Offer, one line each:
+- SHOULD: a kickoff agenda, internal and with the client, drafted by `project-context` (Meeting mode) from the open questions, conflicts and missing people. The PM sends the invitation.
 - Kit agents for Claude Code (section 14), if the team uses Claude Code.
 - A read-only dashboard page (artifact) showing context, RAID, RACI, gate progress and open questions, for stakeholders without repository access. It is a snapshot: the repository stays the source of truth, roles are never changed from the page, and the page is regenerated on update when the user asks. The user shares it themselves.
 
@@ -313,7 +339,7 @@ The trace is derived. If it disagrees with a source document, the source wins an
 
 Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location and suggested fix. Do not fix anything; offer update for the fixes.
 
-1. **Marker**: parses as YAML, `type: software-development`, `schema_version` supported, required fields present, `config_owners` not empty and each a person in `people`, `enabled_kits` and `roles_in_use` all in the registry, `schedule` dates valid and in order or tracked as open questions, no secrets, no absolute paths. `kit_version` older than the registry is Info.
+1. **Marker**: parses as YAML, `type: software-development`, `schema_version` supported, required fields present, `config_owners` not empty and each a person in `people`, `enabled_kits` and `roles_in_use` all in the registry, `schedule` dates valid and in order or tracked as open questions, SHOULD items without a value and without an open question (Info), no secrets, no absolute paths. `kit_version` older than the registry is Info.
 2. **Layout**: every path in `paths` resolves; kit documents exist. Kit content outside the configured folders is Info.
 3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who is not the RACI `A` for that section is a Warning.
 4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.

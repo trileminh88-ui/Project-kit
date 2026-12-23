@@ -11,6 +11,8 @@ Propose -> Link and permission -> Listen (or transcript / recording) -> Verify -
 
 When a meeting is coming on scope, timeline, a decision, UAT or a client commitment, or when an `Open` item needs one, propose the agent's participation: which meeting, why, and the questions it should settle. The PM or the PO decides.
 
+**Kickoff (SHOULD).** After init, offer to draft the agenda. Internal kickoff first: conflicts between sources, promised-versus-contracted gaps, roles without a person, escalation path, working calendar, risks rated high. Client kickoff after it: goals and success measures, scope and exclusions, decision makers and acceptance, milestones not yet agreed, client obligations with dates, channels and meeting rhythm, use of AI and recording. Each point names the open question or CTX item it should close. Nothing internal goes into the client agenda. The PM sends it.
+
 ## 2. Ask for the link and the permission
 
 Platforms differ (Lark, Google Meet, Zoom, Teams, ...), so ask instead of expecting one. Before joining, all of these must be answered:

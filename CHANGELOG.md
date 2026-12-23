@@ -23,6 +23,9 @@ Wave 1 skills, collected here until the next kit release.
 
 ### `project-kit` 0.12.0
 
+- **Init in two stages**: stage 1 sets up the marker, folders, registered sources and drafts in one session; stage 2 lets the PM and the PO confirm and approve over as many sessions as needed, also in parallel. Before, nothing was written until everything was reviewed.
+- **SHOULD questions** at init, never blocking: who can read the repository, permission to use AI on client material, working calendar. New optional marker keys `project.repository_readers`, `schedule.working_days`, `schedule.holidays`, `tools.meetings`. A kickoff agenda is offered after init.
+- Sponsor and commercial contact are optional references in CTX-03, not kit roles.
 - **Governance from day one**: init also drafts the communication plan with the escalation table (`docs/governance/communication.md`, IDs `COM-xx` and `ESC-xx`, new optional marker path `communication`), a first risk list by category, and a fuller stakeholder list. Unknown people and response times are open questions, never filled in. Verify checks them. The risk table gains category, response and trigger. After init, `raci` keeps the communication plan.
 - Init always adds the confidential sources folder to `.gitignore`, asks for the time zone, and records the schedule as the team's target until the contract or the client confirms it.
 - A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
