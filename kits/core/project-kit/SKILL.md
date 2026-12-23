@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.11.1"
+  version: "0.12.0"
 ---
 
 # Project Kit
@@ -19,7 +19,7 @@ Reference files, read when the step needs them:
 | `references/marker-schema.md` | Marker fields, configuration keys and owners, state log format |
 | `references/lifecycle-gates.md` | Phases, gates G1 to G5, next-action rules, knowledge capture K1 to K8 |
 | `references/skill-contracts.md` | Rules for every kit skill, ID prefixes, per-skill contracts and handoff block |
-| `references/templates.md` | Templates for context, RAID, RACI, delivery plan, open questions |
+| `references/templates.md` | Templates for context, RAID, RACI, communication plan, delivery plan, open questions |
 | `references/knowledge-index.md` | Optional RAG knowledge index |
 | `references/automation.md` | Triggers by management system (Jira, GitHub, GitLab, Trello, ...) |
 | `references/tailoring.md` | Adding private sub-kits, skills or documents beside the kit without changing its structure |
@@ -95,7 +95,7 @@ Default layout for kit content. Every path is configurable in the marker `paths`
 │   ├── context/              project context, open questions, source index
 │   │   └── sources/          non-confidential source copies (handover, meeting notes)
 │   │       └── confidential/ local copies of contract, SOW, pricing (in .gitignore; only when confidential indexing is enabled)
-│   ├── governance/           RAID log, RACI, change requests
+│   ├── governance/           RAID log, RACI, communication plan, change requests
 │   │   └── change-requests/
 │   ├── requirements/         analysis, PRDs, epics, user stories
 │   │   ├── analysis/
@@ -212,10 +212,13 @@ Record answers in `tools`, `environments` and `branching`. Never store secrets o
 Propose automation options for the management system from `references/automation.md`, step 2. Keep `automation.option: none` unless a config owner picks one.
 
 **Step 5. Generate drafts.** Using `references/templates.md`:
-- Project context
-- RAID log
+- Project context, including the stakeholder list (CTX-03)
+- RAID log, including the first risk list by category
 - RACI (`solo`: a single internal column plus `client-approver`)
+- Communication plan with the escalation table (`solo` internal work: only the escalation rows that apply)
 - Open questions
+
+The stakeholder list, the risk list and the communication plan start at init, even when many rows are still `Open`: they show from day one who decides, what threatens the project and whom to go to.
 
 If `project-context`, `raid-log` or `raci` is installed, delegate that document to it and keep the IDs and statuses defined here. Everything Claude inferred is `Proposed` or `Assumption`. `project-context` is stricter: it assumes nothing, keeps insights apart, and the PM (and the PO for business parts) confirms its clause review table before step 6.
 
@@ -311,7 +314,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 2. **Layout**: every path in `paths` resolves; kit documents exist. Kit content outside the configured folders is Info.
 3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who is not the RACI `A` for that section is a Warning.
 4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
-5. **RAID**: every open risk and issue has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider.
+5. **RAID and communication**: the communication plan exists when the marker has `paths.communication`; every escalation row has a person or a held role in `To` and a response time (Warning); every client-side decision maker in CTX-03 is in the audience of at least one `COM` row (Info). Every open risk and issue has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider.
 6. **Open questions**: each has an owner and raised date. Flag questions older than 14 days and answered questions not yet reflected in the documents.
 7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. From `delivery` on, a work item kind set to `tracker` in `work_items` needs a reachable tracker connector (Warning) and ticket type names (Info). Installed triggers match `automation` in the marker; the write-back channel is the approved one.
 8. **Sub-kits, companions and agents**: for the current user, list skills of their sub-kits that are not installed, and optional skills recorded in the marker that are no longer installed (Info). For each agent in `.claude/agents/`: it is in the registry, its write-scope hook arguments match the marker `paths` of its registry `writes` (Warning), and `.claude/hooks/kit-write-scope.sh` exists (Blocker if missing).
@@ -347,6 +350,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | User story, AC, US/AC review | `write-user-story` |
 | Risk, issue, assumption, dependency, decision | `raid-log` |
 | Responsibilities, who approves what | `raci` |
+| Communication plan, who informs whom, escalation path | `raci`, or `project-kit update` while it is not installed |
 | Change request, scope change, bug caused by a missing requirement | `cr-assessment` |
 | Test strategy | `qa-strategy` |
 | Test cases, RTM | `qa-test-design` |

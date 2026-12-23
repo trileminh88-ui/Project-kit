@@ -56,7 +56,7 @@ One row per clause or passage. Every part of the document has a row.
 | Meaning of a contract clause, the client's wish, process, data, deadline or obligation | Confirm with the client, through the contact who has the decision right (CTX-03) |
 | Both | Escalate internally first, then ask the client |
 
-1. Suggest the route and the person; the PM or PO decides it. The item stays `Open`.
+1. Use the escalation table of the communication plan (`paths.communication`) for the person, channel and response time. When it has no row for the case, suggest the route and the person and report the missing row in the handoff. The PM or PO decides. When the response time has passed, name the next level. The item stays `Open`.
 2. Draft the message. To the client: the quoted clause, the possible readings and one clear question. No internal discussion, no remarks about BD, no insight presented as a requirement, no suggestion that the project already chose a reading.
 3. Never send it. The user sends it, or confirms the sending explicitly.
 4. The answer counts when it is in a source: register the e-mail, minutes or message in CTX-09 and cite it. A verbal answer is recorded as `User, <date>, relayed from <name>` and the report recommends a written confirmation.

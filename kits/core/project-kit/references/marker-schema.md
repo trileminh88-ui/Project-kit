@@ -33,6 +33,7 @@ paths:                                # relative to the repository root
   sources: docs/context/sources/
   raid: docs/governance/raid.md                   # *
   raci: docs/governance/raci.md                   # *
+  communication: docs/governance/communication.md # communication plan and escalation table
   change_requests: docs/governance/change-requests/
   requirements: docs/requirements/
   design: docs/design/

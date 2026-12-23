@@ -21,8 +21,9 @@ Wave 1 skills, collected here until the next kit release.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
 
-### `project-kit` 0.11.1
+### `project-kit` 0.12.0
 
+- **Governance from day one**: init also drafts the communication plan with the escalation table (`docs/governance/communication.md`, IDs `COM-xx` and `ESC-xx`, new optional marker path `communication`), a first risk list by category, and a fuller stakeholder list. Unknown people and response times are open questions, never filled in. Verify checks them. The risk table gains category, response and trigger. After init, `raci` keeps the communication plan.
 - A new item in an approved section is treated as a change to that section, so that it does not break the approval checksum.
 - New automation option `meeting-follow-up` (read-only reminder of meetings to review and overdue actions).
 - Init suggests both the PM and the PO as config owners.
