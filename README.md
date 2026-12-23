@@ -11,7 +11,7 @@ The kit is built in waves. Only the skills marked **Ready** in the catalog below
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.12.0 (with the orchestration layer), `project-context` 0.1.0, `system-analysis` 0.1.0, `prd-writer` 0.1.0 and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Wave 1 | In progress: `project-kit` 0.13.0 (with the orchestration layer), `project-context` 0.1.1, `system-analysis` 0.1.0, `prd-writer` 0.1.0 and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
 | Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
 | Waves 2 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
 | Tested on a real project | Not yet. Wave 1 ends with a test on one real project |
@@ -144,8 +144,8 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.12.0 | New |
-| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; clause-by-clause confirmation by PM and PO; labeled insights; check readiness for scope approval | Needs core | **Ready** | 0.1.0 | New |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.13.0 | New |
+| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; clause-by-clause confirmation by PM and PO; labeled insights; check readiness for scope approval | Needs core | **Ready** | 0.1.1 | New |
 | 1 | ba | `system-analysis` | As-is, gap analysis, permission matrix, data and migration, integrations; evidence only, confirmed by PM, PO and technical owner | Needs core | **Ready** | 0.1.0 | New |
 | 1 | ba | `prd-writer` | Product requirements document: goals with measures, requirements with IDs and sources, coverage, proposed breakdown, client copy | **Standalone** | **Ready** | 0.1.0 | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |

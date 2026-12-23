@@ -11,6 +11,8 @@ Wave 1 skills, collected here until the next kit release.
 - Writes one PRD per business capability under `docs/requirements/prd/`: goals with measures, scope with platforms, actors, typed requirements `REQ-xx` with priority and source, states, main flow, coverage. Also lists the PRDs a scope needs, reviews a PRD and prepares a client copy.
 - Nothing is assumed. The PO controls the content, the PM checks it against scope, contract and dates, the technical owner confirms technical items. Coverage is checked from scope, analysis gaps and constraints to requirements and back.
 - Proposes the breakdown into epics, or directly into stories for a small capability, with a reason for each child. The breakdown is approved separately from the PRD.
+- Every PRD is checked against all project constraints (CTX-07) before approval: covered, not affected with a reason, conflict or open.
+- Follows `project.work_type` for who approves scope and how it changes.
 - Works with or without a kit project. Obsidian properties and links are an option for a PO who works in a local vault.
 - Fictional example in `examples/clinic-booking/`: context, analysis, meeting transcript and the resulting PRD.
 
@@ -22,8 +24,9 @@ Wave 1 skills, collected here until the next kit release.
 - The PM confirms every item, the PO the business parts and the technical owner the technical parts. Options are listed; people decide.
 - Read-only in client systems; no personal data, secrets or internal addresses in the documents.
 
-### `project-context` 0.1.0 (new, core)
+### `project-context` 0.1.1 (new, core)
 
+- 0.1.1: CTX-05 content for in-house products (business case, objectives, success metrics).
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
 - Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
 - Every source, from contract to presales notes, is reviewed clause by clause. The PM confirms every clause, the PO also the business parts; new column `Confirmed by`. Documents without headings are split into passages first.
@@ -36,6 +39,10 @@ Wave 1 skills, collected here until the next kit release.
 - Modes: init draft (called by `/project-kit init`), load, meeting, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
+
+### `project-kit` 0.13.0
+
+- **Work types** (`references/work-types.md`): what differs between `client` (outsource product) and `internal` (in-house product, R&D) for scope approver, CTX-05, discovery, scope change, delivery plan, acceptance, confidentiality and roles. Marker key and values are unchanged. Init, plan, verify and the context template use it.
 
 ### `project-kit` 0.12.0
 

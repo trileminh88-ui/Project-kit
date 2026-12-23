@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Project Kit
@@ -22,6 +22,7 @@ Reference files, read when the step needs them:
 | `references/templates.md` | Templates for context, RAID, RACI, communication plan, delivery plan, open questions |
 | `references/knowledge-index.md` | Optional RAG knowledge index |
 | `references/automation.md` | Triggers by management system (Jira, GitHub, GitLab, Trello, ...) |
+| `references/work-types.md` | What differs between client work (outsource product) and in-house product work (R&D) |
 | `references/tailoring.md` | Adding private sub-kits, skills or documents beside the kit without changing its structure |
 
 ## 1. Pick the command
@@ -192,7 +193,7 @@ Questions marked **SHOULD** are asked once and recommended. The user may skip th
 
 **Step 1. Basics.** Ask only what the user has not already given:
 1. Project name and optional short code (used as an ID prefix).
-2. Client or product owner organization, client work or internal, and team mode (`team_mode`): `solo` (one person runs the project) or `team`.
+2. Client or product owner organization, work type (`client` for an outsource product under a contract, `internal` for an in-house product), and team mode (`team_mode`): `solo` (one person runs the project) or `team`.
 3. Current phase: `discovery`, `delivery`, `uat`, `release` or `maintenance`. A project that starts after discovery still gets the earlier gates checked at the first verify; missing items become open questions, not blockers.
 4. Timeframe: start date, target go-live or end date, fixed dates from the contract, and roadmap granularity (`week`, `sprint` with its length, or `month`), and the project time zone. Unknown values become open questions; never guess a date.
 5. Where the source documents are (files, folders, links, connectors), and whether the default layout fits.
@@ -211,6 +212,7 @@ Timeframe answers fill CTX-04 and the marker `schedule` as the team's target. A 
 **Step 3. Assign roles and sub-kits.** Propose people → roles from the sources, then confirm.
 - `team`: one person can hold several roles. Record each person's `organization` (`internal`, `client`, `vendor`) and `git_email` (the e-mail used in Git commits).
 - `solo`: the user holds every internal role. Ask only who the `client-approver` is, if any.
+- Propose the scope approver by work type (`references/work-types.md`); `internal` work has no `client-approver`.
 - **Optional references**: if a sponsor or a person responsible for commercial terms is known on either side, list them in CTX-03 as `Sponsor (reference)` or `Commercial contact (reference)`. They are people to consult or escalate to, not kit roles: no `people` entry, no sub-kit, no RACI column, and their absence is not a finding.
 - Propose the project `enabled_kits` and `roles_in_use` from the people assigned, using only sub-kits and roles in the registry. Add a custom role only when the user asks, and record it as a proposal for the registry owner.
 
@@ -306,7 +308,7 @@ Defines how the approved scope is delivered: releases, milestones, iterations an
 
 **Steps.**
 1. Read the approved PRDs and epics, CTX-02, CTX-04, CTX-05, RAID and RACI. If the tracker is connected, read sprints and velocity read-only.
-2. Use the marker `schedule` as the frame. Show it and ask the user to confirm or adjust it. Then ask at most five more questions: delivery approach (sprints or Kanban), team capacity, release grouping preferences, environments (UAT, production), anything still open in the schedule.
+2. Use the marker `schedule` as the frame; `references/work-types.md` says whether the plan is anchored to contract dates or is a roadmap by period. Show it and ask the user to confirm or adjust it. Then ask at most five more questions: delivery approach (sprints or Kanban), team capacity, release grouping preferences, environments (UAT, production), anything still open in the schedule.
 3. Draft the plan with the delivery plan template in `references/templates.md`. Every date and estimate Claude derives is `Proposed` with its rationale. Never invent capacity or velocity.
 4. Check the draft against constraints:
    - Every in-scope PRD requirement maps to a release, or is explicitly deferred.
@@ -342,7 +344,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 1. **Marker**: parses as YAML, `type: software-development`, `schema_version` supported, required fields present, `config_owners` not empty and each a person in `people`, `enabled_kits` and `roles_in_use` all in the registry, `schedule` dates valid and in order or tracked as open questions, SHOULD items without a value and without an open question (Info), no secrets, no absolute paths. `kit_version` older than the registry is Info.
 2. **Layout**: every path in `paths` resolves; kit documents exist. Kit content outside the configured folders is Info.
 3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who is not the RACI `A` for that section is a Warning.
-4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
+4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work. Both modes: a `client-approver` on `internal` work without an exception recorded in CTX-05, or no `client-approver` on `client` work, is a Warning (`references/work-types.md`).
 5. **RAID and communication**: the communication plan exists when the marker has `paths.communication`; every escalation row has a person or a held role in `To` and a response time (Warning); every client-side decision maker in CTX-03 is in the audience of at least one `COM` row (Info). Every open risk and issue has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider.
 6. **Open questions**: each has an owner and raised date. Flag questions older than 14 days and answered questions not yet reflected in the documents.
 7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. From `delivery` on, a work item kind set to `tracker` in `work_items` needs a reachable tracker connector (Warning) and ticket type names (Info). Installed triggers match `automation` in the marker; the write-back channel is the approved one.

@@ -2,7 +2,7 @@
 name: "project-context"
 description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, join or recap a project meeting and manage its actions, turn a team discussion into a milestone proposal, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Project Context

@@ -21,8 +21,8 @@ registry_version: 1
 sub_kits:
   core:
     skills:
-      project-kit:       { wave: 1, status: ready, version: 0.12.0 }
-      project-context:   { wave: 1, status: ready, version: 0.1.0 }
+      project-kit:       { wave: 1, status: ready, version: 0.13.0 }
+      project-context:   { wave: 1, status: ready, version: 0.1.1 }
   ba:
     skills:
       system-analysis:   { wave: 1, status: ready, version: 0.1.0 }

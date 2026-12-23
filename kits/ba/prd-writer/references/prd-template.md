@@ -52,7 +52,9 @@ Mermaid diagram of the normal path.
 | Question | Why it matters | Owner | Q ID | REQ |
 
 ## 12. Coverage
-| Scope item, gap or constraint | REQ | Note |
+| Scope item or gap | REQ | Note |
+### Constraint check
+| CTX-07 item | Result (Covered / Not affected / Conflict / Open) | REQ or reason |
 
 ## 13. Proposed breakdown
 | Proposed epic or story | Actor and goal | Trigger → outcome | REQ | Why separate | Depends on |

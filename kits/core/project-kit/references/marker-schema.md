@@ -14,7 +14,7 @@ project:
   name: ""                            # *
   code: ""                            # optional ID prefix
   client: ""                          # client or owner organization
-  work_type: client | internal        # *
+  work_type: client | internal        # * client = outsource product, internal = in-house product; see work-types.md
   team_mode: solo | team              # *
   phase: discovery | delivery | uat | release | maintenance   # *
   timezone: ""                        # IANA name, e.g. Asia/Ho_Chi_Minh

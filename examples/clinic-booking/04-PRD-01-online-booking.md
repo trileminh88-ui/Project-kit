@@ -116,16 +116,23 @@ flowchart LR
 
 ## 12. Coverage
 
-| Scope item, gap or constraint | REQ | Note |
+| Scope item or gap | REQ | Note |
 |---|---|---|
 | CTX-02.1 | REQ-01, REQ-02, REQ-07 | |
 | CTX-02.2 | REQ-03, REQ-04, REQ-05 | |
 | CTX-02.3 | REQ-09 | Open |
-| CTX-07.1 | REQ-11 | |
 | SA-12 phone booking | REQ-03 | |
 | SA-13 reminder call | **None** | Open question |
 | SA-14 monthly count | REQ-10 | |
 | CTX-06.2 patient system | **None** | Purpose not known, see section 10 |
+
+### Constraint check
+
+| CTX-07 item | Result | REQ or reason |
+|---|---|---|
+| CTX-07.1 Patient data in Vietnam | Covered | REQ-11 |
+| CTX-07.2 "Fast and secure" | Open | No measure in any source |
+| CTX-07.3 Legal, availability, accessibility, languages, technology | Open | Not addressed in any source |
 
 ## 13. Proposed breakdown
 
@@ -168,4 +175,4 @@ Handoff (extract)
 
 - Change request candidate: patients rate doctors (Hoa, 00:20:10). Outside the contract, as Tuan said.
 - Left out on purpose: the blue booking button (Vy, 00:18:00). It is a UI wish and goes to the UI specification.
-- Not ready for approval: REQ-07 and REQ-09 are open `Must` items, the goal has no date, browsers are open, CTX-06.2 has no requirement.
+- Not ready for approval: REQ-07 and REQ-09 are open `Must` items, the goal has no date, browsers are open, CTX-06.2 has no requirement, CTX-07.2 and CTX-07.3 are open.
