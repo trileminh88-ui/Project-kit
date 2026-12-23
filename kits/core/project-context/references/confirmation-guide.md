@@ -30,6 +30,7 @@ One row per clause or passage. Every part of the document has a row.
 | Business terms (CTX-08) | Confirms | Confirms |
 | Stakeholders, dates, commercial basis, technical constraints, sources | Confirms | - |
 
+- The PM and the PO have the same rights to analyze, question and correct any clause. The table shows whose confirmation an item **needs**. They may work at the same time: `references/parallel-analysis.md`.
 - Take the PM and PO from the marker `people`. In `solo` mode the user confirms both parts. If the project has no PO, the PM confirms the business parts and the report says that no PO reviewed them.
 - Roles decide who is asked. They do not replace RACI: the approver of a section is still the RACI `A`.
 - When the PO is not in the conversation, write `PO pending` and prepare a short list for them with quotes and questions. They confirm later in Confirm mode. If the PM passes on the PO's answer, record `PO <name>, YYYY-MM-DD, relayed by <PM name>`.

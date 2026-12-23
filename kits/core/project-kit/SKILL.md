@@ -175,7 +175,7 @@ Run the steps in order. Nothing is written before step 7.
 - If a marker already exists, do not re-init. Offer update or verify.
 - Check that the location is a Git repository. If it is not, say so and ask whether to continue without Git.
 - State the target repository and ask the user to confirm that it is a software-development project to initialize there. Always ask, even when the request was explicit. Stop on anything other than a clear yes.
-- Tell the user they will be the first config owner (section 3) and ask whether anyone else should be one.
+- Tell the user they will be the first config owner (section 3) and ask whether anyone else should be one. When the project has a PM and a PO, suggest both, so that they can work in parallel.
 
 **Step 1. Basics.** Ask only what the user has not already given:
 1. Project name and optional short code (used as an ID prefix).
@@ -337,6 +337,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 
 | Request | Skill |
 |---|---|
+| PM and PO analyze the project inputs in parallel, merge of two reviews | `project-context` |
 | Team discussion on timeline or milestones to propose to the client, client approval of a proposal | `project-context` (Discussion mode), then `project-kit plan` or `update` |
 | New handover, contract, SOW, meeting notes, stakeholder info | `project-context`, then `project-kit update` if people, scope or tools changed |
 | As-is analysis, gap analysis, permission, data or integration checklist | `system-analysis` |

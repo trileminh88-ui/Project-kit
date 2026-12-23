@@ -9,7 +9,7 @@ metadata:
 
 Turns the documents a project starts from into one sourced, reviewable context document that every other kit skill reads. It extracts, compares, asks and records who confirmed what. It does not write requirements, assess change requests or change the project configuration.
 
-Three rules carry the skill: **evidence only** (nothing is assumed), **people confirm clause by clause** (the PM everything, the PO the business parts as well), and **insights are kept apart** from evidence.
+Three rules carry the skill: **evidence only** (nothing is assumed), **people confirm clause by clause** (the PM everything, the PO the business parts as well; both have the same rights to analyze), and **insights are kept apart** from evidence.
 
 Reference files, read when the step needs them:
 
@@ -18,6 +18,7 @@ Reference files, read when the step needs them:
 | `references/context-template.md` | Layout of the context document, minimum content of CTX-01 to CTX-09, approval line and checksum |
 | `references/confirmation-guide.md` | Clause review table, who confirms what, escalation and client confirmation, insights from research |
 | `references/discussion-guide.md` | From a team discussion to an agreed proposal, the client's approval and the context |
+| `references/parallel-analysis.md` | PM and PO analyzing the same sources at the same time, and the merge |
 | `references/extraction-guide.md` | What to take from each type of source, where it goes, and the usual traps |
 
 ## 1. Pick the mode
@@ -27,6 +28,7 @@ Reference files, read when the step needs them:
 | Called by `/project-kit init` (no marker yet) | Init draft | Nothing. Return the draft to init, which handles approval and writing |
 | First load of sources, or the context is still empty | Load | `paths.context`, `paths.sources`, state log, after approval |
 | A new or newer document arrives in a project with context | Add | Same as Load, only the items the document changes |
+| The PM and the PO analyze in parallel, or their two reviews must become one | Parallel / Merge | Parallel: only the person's own review file. Merge: same as Load |
 | A PM or PO wants to confirm pending items, or an escalation or client answer came back | Confirm | Same as Load, only the items decided |
 | The team discussed a timeline or another decision that the client must approve, or the client answered such a proposal | Discussion | A proposal file in `paths.sources`; `paths.context` only after the client approved |
 | "Is the context complete?", "what is missing before scope approval?" | Review | Nothing. Report only |
@@ -54,6 +56,7 @@ If the mode is unclear, ask one short question.
 - **Commercial data stays out.** Never write prices, rates, margins, discounts, budgets or penalty amounts into the context, the handoff, a commit message or the state log. CTX-05 holds a summary of terms and where the original lives. Contract, SOW and pricing files are not copied into the repository unless the `A` for commercial terms asks for it, and then only into the ignored confidential folder.
 - **People are described neutrally.** Record name, organization, project role and decision rights. Leave out private contact details and personal remarks found in handover notes; the client may read this repository. Mention a remark that matters to delivery in the conversation only.
 - **No secrets.** If a source contains a password, key, token or connection string, do not copy it, not even in part. Tell the user where it is and suggest moving it to the secret manager and rotating it.
+- **Meetings need consent.** Never join, follow or record a meeting unless the PM or PO said yes and the participants know.
 - **Approved text is not edited.** See section 5.
 - **Configuration is not edited.** People, roles, tools, schedule and environments in the marker change through `/project-kit update` by a config owner. Report what the sources say in the handoff.
 - Ask at most five open questions at a time, highest scope impact first. Clause confirmation runs in batches (`references/confirmation-guide.md`). Never ask for something a source already answers.
@@ -113,10 +116,11 @@ Read the marker, the state log and the current context first. Ask the user to pu
 
 Some content does not come from a document: the team works it out and the client approves it, typically the timeline and milestones. Follow `references/discussion-guide.md`:
 
-1. Read the transcript, minutes or chat thread the user names and summarize options, conditions, objections and what was explicitly agreed.
-2. The PM confirms the agreement (the PO for business priority and release content). Points without explicit agreement stay open.
-3. Write the proposal file and draft the client version. The PM sends it.
-4. Record the result in the context only when the client approved it in a source. Until then CTX-04 shows one `Open` item that points to the proposal.
+1. Propose the agent's participation in coming meetings that decide something. Attend directly when a connected tool allows it and the PM or PO agreed; otherwise work from the transcript or recording.
+2. Summarize options, conditions, objections and what was explicitly agreed. Verify every decision, date and commitment against the transcript or the recording; minutes alone are not enough.
+3. The PM and the PO confirm the agreement. Points that are not explicitly agreed or not verified stay open.
+4. Write the proposal file and draft the client version. The PM sends it.
+5. Record the result in the context only when the client approved it in a source. Until then CTX-04 shows one `Open` item that points to the proposal.
 
 A request to only confirm or record something already decided is Confirm or Add mode, not Discussion.
 
@@ -158,7 +162,7 @@ End with one line: `Ready for scope approval` or `Not ready`, and the next actio
 
 ## 10. Before delivery
 
-Check: every clause of every source is in the review table; every item has an ID, a status, a source with a location and a `Confirmed by` entry; nothing is assumed and every insight is in the Insights table; every source is in CTX-09; no conflict was resolved silently; approved text is untouched; no commercial figures, secrets, private contact details or machine paths; only `paths.context`, `paths.sources` and the state log were written.
+Check: every clause of every source is in the review table; every item has an ID, a status, a source with a location and a `Confirmed by` entry; nothing is assumed and every insight is in the Insights table; every source is in CTX-09; no conflict was resolved silently; approved text is untouched; no commercial figures, secrets, private contact details or machine paths; decisions from meetings are verified against transcript or recording; only `paths.context`, `paths.sources` and the state log were written.
 
 End with the handoff block. Items for RAID and open questions are drafted without IDs; the owning skill assigns them.
 
