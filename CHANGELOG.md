@@ -49,6 +49,7 @@ Wave 1 skills, collected here until the next kit release.
 - `HUONG-DAN-DUNG-THU.md`: step-by-step trial guide in Vietnamese for people who do not use a terminal every day.
 - `examples/try-it/brief.md`: fictional brief to run init on, with gaps and one contradiction on purpose.
 - `.gitattributes` keeps shell scripts on LF. With the default settings of Git for Windows they were checked out with CRLF, and `install.sh` stopped at its first command.
+- `kit-write-scope.sh` works on macOS. The macOS `sed` could not read its pattern, so `kit-ba` was allowed to write anywhere there. Projects that already use the agents rerun `install.sh --agents core ba`.
 
 ## [0.2.2] - 2026-12-22
 
