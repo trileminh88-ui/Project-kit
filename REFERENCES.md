@@ -9,7 +9,7 @@ When a skill is added or rewritten from a new source, add it here in the same pu
 
 ## Ready skills
 
-### core / `project-kit` (0.12.1)
+### core / `project-kit` (0.12.2)
 
 New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
 
@@ -51,6 +51,10 @@ New skill, not derived from a legacy skill.
 |---|---|---|
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT), skill `documentation-and-adrs` | External, idea only | Shape of a decision record (context, options, decision, consequences), when one is worth writing, and superseding instead of deleting. No text is copied. |
 
+### governance / `raci` (0.1.0)
+
+New skill, not derived from a legacy skill or an external project. RACI itself is common practice; the activities, approvers and stand-in rules come from the kit.
+
 ## Design companions
 
 External design skills used by the `design` sub-kit when installed. None of them is copied into this repository. Install steps: [kits/design/README.md](kits/design/README.md).
@@ -80,7 +84,6 @@ Sources already identified for skills that are not built yet. This list is updat
 | ba | `epic-writer` | Rewritten; the legacy `epic-spec-writer` only redirected to the PRD skill |
 | ba | `flow-diagram` | Merge of legacy `swimlane-flow-skill` (with its Mermaid swimlane reference) and `business-flow-diagram` |
 | ba | `glossary-builder` | Legacy `glossary-builder`, extended with business terms; code graph lookup optional |
-| governance | `raci` | New |
 | governance | `cr-assessment` | New |
 | qa | `qa-strategy`, `qa-test-design`, `qa-execute`, `qa-uat`, `qa-report` | New. Test automation is handed over to Playwright Test Agents ([microsoft/playwright](https://github.com/microsoft/playwright), Apache-2.0: planner, generator, healer) rather than written as a kit skill |
 | design | `product-ui-spec` | Legacy `product-ui-spec` (folder `feature-ui-designer`), input changed to US/AC |

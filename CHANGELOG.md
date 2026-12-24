@@ -4,7 +4,7 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 ## [Unreleased]
 
-Wave 1 skills and the first wave 2 skill, collected here until the next kit release.
+Wave 1 skills and the first two wave 2 skills, collected here until the next kit release.
 
 ### `raid-log` 0.1.0 (new, governance)
 
@@ -21,6 +21,21 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 - An assumption needs a source or a person who may decide behind it, and never closes an `Open` item of the context, analysis or PRD.
 - Decisions count only when the person with the right took them, with an `approval` event `raid#DEC-xx` and a checksum. Technical decisions get a details block (ADR). Waivers name the rule, the risk and how long they hold.
 - Bugs accepted for a release: one decision per release and one issue per bug with its ticket key, handed over as known issues. The QA side follows in wave 4.
+
+### `raci` 0.1.0 (new, governance)
+
+- Keeps the RACI matrix: one `A` per activity with a named person behind it, a starting proposal per activity for client and in-house work, and a check for a missing or double `A`, roles without a person and contradictions with the context.
+- Answers "who approves this?", "what am I responsible for?" and "whom do I escalate to?", and says when the answer is only a proposal.
+- An `A` moves only with the yes of the person who holds it, or a source. Changes are listed with their date, so earlier approvals are judged by the `A` of that day.
+- **Stand-ins**: when a role is away, the PM confirms or names somebody; the approval names both people. For the PO, 4 working hours without an answer is the proposed limit, with a reminder after 2, once the PO agrees. A passed limit never approves. The PM names a person for their own absence; until then requests wait. Nobody on the team stands in for the client.
+- **Contract access**: the PM only, unless the `A` of commercial terms allows somebody else.
+- Takes over the communication plan and the escalation table that init drafts, including the RAID review row. People, channels and response times are asked, not filled in.
+
+### `project-kit` 0.12.2
+
+- RACI template: `A/R`, `A (Name)`, `Status`, `Source`, `Note`, and sections for stand-ins, contract access and changes. Existing files stay valid.
+- New optional marker key `schedule.working_hours` and optional approval event fields `stands_in_for` and `stand_in_basis`.
+- Verify judges an approval by the `A` of its date, accepts valid stand-ins, and warns when the PM has none.
 
 ### `project-kit` 0.12.1
 

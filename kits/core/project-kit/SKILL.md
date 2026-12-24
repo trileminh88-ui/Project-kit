@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.12.1"
+  version: "0.12.2"
 ---
 
 # Project Kit
@@ -53,7 +53,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 ## 3. Guardrails
 
 - **Roles select skills. They never grant permission.** Whatever the role, these always wait for an explicit confirmation from the user in the current conversation: sending anything to a client or external party, writing to a tracker, any release or tag action, `git push`, merging, deploying to any environment, changing CI secrets or settings, overwriting an approved section, changing the phase, deleting anything.
-- **Decision rights come from RACI.** The person holding `A` for an activity is the expected approver of the sections tied to it. The kit records who approved; it does not authenticate anyone. An approval by someone else is a verify warning, not a block.
+- **Decision rights come from RACI.** The person holding `A` for an activity is the expected approver of the sections tied to it. The kit records who approved; it does not authenticate anyone. An approval by someone else is a verify warning, not a block. When the `A` is away, the stand-in rules of the RACI file say who confirms instead, and the approval names both.
 - **Configuration belongs to its owners.** Only people listed in `config_owners` change configuration keys (`references/marker-schema.md`): enabled sub-kits, people and roles, paths, tools, environments, management and automation. The person who runs init is the first config owner. When anyone else asks for a configuration change, record a `config-proposal` event and name the owners; do not edit the marker. Where the repository host supports it, init offers a `CODEOWNERS` entry so that the host enforces this rule on `.project-kit.yml`.
 - **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset. Anything outside the registry is added only through tailoring (`references/tailoring.md`): analyzed and approved first, then built as an `x-` extension beside the kit. Tailoring never changes marker keys, layout, ID prefixes, gates, contracts or guardrails.
 - **Agents work inside a write scope.** A role agent writes only to the paths of its registry entry and returns everything else as a handoff (section 14).
@@ -200,7 +200,7 @@ Questions marked **SHOULD** are asked once and recommended. The user may skip th
 SHOULD questions, asked together in one message after the basics:
 - **Who can read this repository**: `internal`, `includes-client` or `public`. When it is not `internal`, recommend an internal repository for the kit documents (section 4, last point) and exports for the client. If the user keeps one repository, internal recaps, escalation notes, commercial risks and remarks about the client are not written into it; they stay in the conversation, and the report says so.
 - **Is the team allowed to use AI on the client's material** under the contract, NDA or client policy, and are there kinds of data the agent must not read (for example personal or health data, source code)? Record the answer with its source in CTX-07. While it is unknown, say so once before reading the contract, a transcript or personal data, and let the user decide.
-- **Working calendar**: working days, and public or company holidays on both sides within the schedule. Used to calculate dates given in working days. Without it, a calculated date says which days were counted.
+- **Working calendar**: working days and hours, and public or company holidays on both sides within the schedule. Used to calculate dates given in working days. Without it, a calculated date says which days were counted.
 
 Ask the document language only if the sources are not in English.
 
@@ -341,8 +341,8 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 
 1. **Marker**: parses as YAML, `type: software-development`, `schema_version` supported, required fields present, `config_owners` not empty and each a person in `people`, `enabled_kits` and `roles_in_use` all in the registry, `schedule` dates valid and in order or tracked as open questions, SHOULD items without a value and without an open question (Info), no secrets, no absolute paths. `kit_version` older than the registry is Info.
 2. **Layout**: every path in `paths` resolves; kit documents exist. Kit content outside the configured folders is Info.
-3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who is not the RACI `A` for that section is a Warning.
-4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
+3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who was not the RACI `A` for that section on that day (`## Changes` in the RACI file) is a Warning, unless `stands_in_for` names the `A` and the stand-in rules allow it.
+4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker; `A/R` counts as both; a role held by several people counts as several unless the cell names one) and at least one `R`; a stand-in is named for the PM (Warning); every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
 5. **RAID and communication**: the communication plan exists when the marker has `paths.communication`; every escalation row has a person or a held role in `To` and a response time (Warning); every client-side decision maker in CTX-03 is in the audience of at least one `COM` row (Info). Every risk and issue with `State: Active` has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider, and each `Confirmed` one has an `approval` event `raid#DEC-xx`. `raid-proposal` events that wait longer than 14 days (Info). A log without `State` columns is from an earlier kit version (Info): `raid-log` adds them.
 6. **Open questions**: each has an owner and raised date. Flag questions older than 14 days and answered questions not yet reflected in the documents.
 7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. From `delivery` on, a work item kind set to `tracker` in `work_items` needs a reachable tracker connector (Warning) and ticket type names (Info). Installed triggers match `automation` in the marker; the write-back channel is the approved one.
@@ -378,8 +378,8 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | Epic (skip for small features: PRD → US) | `epic-writer` |
 | User story, AC, US/AC review | `write-user-story` |
 | Risk, issue, assumption, dependency, decision, waiver, ADR, RAID table, risk review, action follow-up, answers to proposals, risks in a contract, bug accepted for a release | `raid-log` |
-| Responsibilities, who approves what | `raci` |
-| Communication plan, who informs whom, escalation path | `raci`, or `project-kit update` while it is not installed |
+| Responsibilities, who approves what, somebody is away or does not answer, who may read the contract | `raci` |
+| Communication plan, who informs whom, escalation path | `raci`, or `project-kit update` when it is not installed |
 | Change request, scope change, bug caused by a missing requirement | `cr-assessment` |
 | Test strategy | `qa-strategy` |
 | Test cases, RTM | `qa-test-design` |

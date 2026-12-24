@@ -4,7 +4,7 @@ Dành cho PM, PO, BA và người chưa quen dùng dòng lệnh. Bản tiếng A
 
 Bạn sẽ tạo một thư mục thử trên máy mình, cài kit vào đó, rồi để Claude dựng một dự án giả lập từ brief có sẵn. Không ảnh hưởng tới dự án thật nào.
 
-**Bộ kit đang ở giai đoạn đầu** và chưa được thử trên dự án thật. Skill nào dùng được thì có chữ **Ready** trong [Catalog](README.md#kit-skills). Các phần QA, dev, design, release chưa có; governance mới có `raid-log`.
+**Bộ kit đang ở giai đoạn đầu** và chưa được thử trên dự án thật. Skill nào dùng được thì có chữ **Ready** trong [Catalog](README.md#kit-skills). Các phần QA, dev, design, release chưa có; governance mới có `raid-log` và `raci`.
 
 ## 1. Chuẩn bị
 
