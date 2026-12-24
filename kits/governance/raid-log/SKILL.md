@@ -60,6 +60,7 @@ If the mode is unclear, ask one short question.
 | We need something from another person, team, system or supplier | `DEP`. When it may come late, also a `RSK` that names the `DEP` |
 | Work goes on as if this were true, and nobody has confirmed it | `ASM`, under the conditions of section 5 |
 | A choice was made, or has to be made, between options, or a rule or gate criterion was waived | `DEC` |
+| Certain and known in advance, such as public holidays or a fixed date | Not RAID: the calendar in the marker `schedule` or the context (to `project-kit update`). Only what follows from it is an item: the plan ignores it (`RSK`), somebody's dates are taken as given (`ASM`), an approval is needed before it (`DEP`) |
 | We do not know something | Open question (to `project-kit update`), not RAID |
 | The software does not do what an `AC` says | Bug in the tracker, not RAID. Exception: a bug accepted for a release (section 7) |
 | Something new or different from the approved scope, dates or terms | Change request candidate (to `cr-assessment`). The threat to the plan can be a `RSK` |
