@@ -150,6 +150,7 @@ by: ""                       # person name from people
 # approval
 section: context#CTX-02      # document key from paths + section or item ID
 checksum: ""                 # optional: first 12 hex chars of sha256 of the approved text
+evidence: ""                 # optional: link to the approval when it was given outside the conversation
 # history
 action: init | update | plan | index | trace | phase-change
 summary: ""

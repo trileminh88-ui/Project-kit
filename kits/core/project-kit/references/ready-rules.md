@@ -16,6 +16,25 @@ Reference for `project-kit`. When work may be handed over, what is created at th
 
 A new item starts as `draft`. It moves to `ready` through the handoff, never because somebody dragged it there: a stage in the tracker is a signal, the approval in the state log is the proof.
 
+## Who ends the draft, and where
+
+A source stops being a draft at one moment: its approver says yes, and the `approval` event is in the state log on the shared branch. Not when the text looks complete, not when every line is confirmed, and not when the ticket is moved.
+
+| Source | Approver (RACI `A`; the RACI of the project decides) | Recorded as `section` |
+|---|---|---|
+| Scope and context sections | Scope approval, or the activity of that section | `context#CTX-xx` |
+| Analysis file | PRD approval | `requirements#analysis/<file>` |
+| PRD, and separately its breakdown | PRD approval, usually the PO | `requirements#PRD-xx`, `requirements#PRD-xx/breakdown` |
+| Epic; story with its AC | US/AC approval | `requirements#EP-xx`, `requirements#US-xx` |
+| Delivery plan section | Delivery plan approval | `delivery_plan#DEL-xx` |
+| Change request | Change request approval | `change_requests#CR-xx` |
+
+1. **The approver confirms** in a conversation with the kit, after seeing the text and what is still open. A yes given elsewhere (ticket comment, meeting) counts once the kit has found it at its source; the event then links it in `evidence`.
+2. **The kit records** the event in the state log (person, date, checksum) and sets the line at the top of the document to `Approval: Approved by <name>, <date>`. Commit and push are confirmed as always; until the event is on the shared branch, the source is still a draft for everyone else.
+3. **The ticket shows it**: the item of the document moves to `done`, the next items get their stage from the table below, and each names the approval: `Approved: <state log file>, <approver>, <date>`.
+
+If the three places disagree, the state log decides and the other two are corrected.
+
 ## Moments
 
 "Approved" means an `approval` event whose text has not changed since. Rows of a later wave are the target; the skill confirms or amends its row when it is built.
