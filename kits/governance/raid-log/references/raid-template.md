@@ -86,7 +86,7 @@ For `internal` work, read "Client dependencies" as dependencies on other departm
 - **Owner**: one named person who follows the item, not a team or a role. `To be named` counts as a gap from the first review on.
 - **Dates**: `YYYY-MM-DD` in the project's time zone. `Needed by` comes from the plan or a source.
 - **Source**: a kit ID with its location (`CTX-04.3`), a document with clause or page, a person with date, a ticket key. Several sources are separated with `;`.
-- **Action, Mitigation**: what will be done. When it is a ticket, the ticket key is enough.
+- **Action, Mitigation**: what will be done. When it is a ticket, the ticket key is enough; its progress stays in the tracker.
 
 ## A log without a `State` column
 

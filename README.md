@@ -196,7 +196,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 | 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |
 | 1 | ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** (1.1.0); 2.0.0 planned | 1.1.0 | 4 legacy US/AC skills |
-| 2 | governance | `raid-log` | Risks, assumptions, issues, dependencies and decisions (ADR, waivers, bugs accepted for a release); risk review | Needs core | **Ready** | 0.1.0 | New, refs `addyosmani/agent-skills` (ADRs) |
+| 2 | governance | `raid-log` | Risks, assumptions, issues, dependencies and decisions (ADR, waivers, bugs accepted for a release); proposals to the PM, actions and follow-up through the tracker, contract scan | Needs core | **Ready** | 0.1.0 | New, refs `addyosmani/agent-skills` (ADRs) |
 | 2 | governance | `raci` | RACI matrix, flags missing or duplicate A; keeps the communication plan and escalation table | Needs core | Planned | - | New |
 | 2 | governance | `cr-assessment` | Change request scope, impact, effort, timeline | Needs core | Planned | - | New |
 | 3 | dev | `dev-plan` | Approved US/AC to engineering tasks tagged with AC IDs | Needs core | Planned | - | New, refs `addyosmani/agent-skills` (task breakdown) |

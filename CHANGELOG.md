@@ -8,6 +8,11 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 
 ### `raid-log` 0.1.0 (new, governance)
 
+- **One RAID table for the team**, shown on request with the action status read from the tracker at that moment; what needs the PM comes first.
+- **Items from discussions and agent chats**: the agent offers to propose what it hears. Items from other roles wait as `raid-proposal` events until the PM accepts, changes or rejects them with a reason, visible to everyone.
+- **Actions and follow-up**: one to three suggested actions per item; the chosen ones become tickets in the tracker. The review reads them and suggests the next step. A finished ticket does not close a risk.
+- **Contract scan**: where contracts, SOWs and annexes usually hold risks, dependencies and assumptions, by kind of contract; only for the PM or people allowed to see it, no amounts in the log.
+- Weekly review proposed as the default, plus reviews on events and before gates. Notices to the people concerned are drafted and sent after the PM's yes.
 - Keeps risks, assumptions, issues, dependencies and decisions in `paths.raid`: log new items and handoffs, record decisions, review, and a read-only check. Drafts the first list for `/project-kit init`.
 - Sorts what belongs in the log and what goes to the tracker, the open questions or a change request, and links items that turn into something else (a risk that happens becomes an issue).
 - An assumption needs a source or a person who may decide behind it, and never closes an `Open` item of the context, analysis or PRD.
@@ -17,6 +22,7 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 ### `project-kit` 0.12.1
 
 - RAID template: new last column `State` (where the item stands) beside `Status` (whether it is agreed), `If wrong` for assumptions, `Action` for issues, `Status` for decisions. Logs from earlier versions stay valid; `raid-log` adds the columns after confirmation.
+- New state log event type `raid-proposal`. Route, weekly status and the session-start hook show proposals that wait for the PM; the communication plan starts with a RAID review row.
 - Verify reads `State` and checks the approval event of confirmed decisions. Route sends waivers, ADRs, risk reviews and accepted bugs to `raid-log`.
 
 ### `system-analysis` 0.1.0 (new, ba)

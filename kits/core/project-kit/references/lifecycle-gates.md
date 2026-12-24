@@ -26,7 +26,7 @@ Route computes the next action from the gate of the current phase:
 2. The first unmet criterion is the next action. Name the producing skill, the document or ID it would create, and the person whose role holds `R` for it.
 3. List at most three more unmet criteria as "after that".
 4. If every criterion is met, the next action is to ask the gate approver to approve the phase change.
-5. Outside the gate, also surface: overdue RAID items, open questions older than 14 days, open `config-proposal` events, and trace gaps from the last trace (missing tests, untraced stories).
+5. Outside the gate, also surface: overdue RAID items, `raid-proposal` events that wait for the PM, open questions older than 14 days, open `config-proposal` events, and trace gaps from the last trace (missing tests, untraced stories).
 
 A missing skill (planned, not installed) is still named, with its sub-kit and the note that it is not installed. The user may produce the document by hand.
 

@@ -32,7 +32,7 @@ First risk list at init: go through the categories scope, schedule, people and c
 
 **Communication plan** (`docs/governance/communication.md`, marker path `communication`). Approver: the `A` of client communication.
 
-- Communication matrix, `COM-xx`: `ID | What | Purpose | Audience (CTX-03 items) | Prepared by | Approved before sending by | Channel | Frequency or trigger | Status | Source`. Start with: internal team sync, client progress meeting, status report, meeting recap, requests for approval, change requests, release and UAT announcements, incident notice.
+- Communication matrix, `COM-xx`: `ID | What | Purpose | Audience (CTX-03 items) | Prepared by | Approved before sending by | Channel | Frequency or trigger | Status | Source`. Start with: internal team sync, RAID review (propose weekly; the PM decides), client progress meeting, status report, meeting recap, requests for approval, change requests, release and UAT announcements, incident notice.
 - Escalation table, `ESC-xx`: `ID | Trigger | Level | From | To | Respond within | Channel | If no answer | Status | Source`. One row per level. Cover at least: PM and PO cannot decide or disagree, a client answer is overdue, scope or contract dispute, a date at risk, Blocker or Critical bug, security or data incident.
 - Rules: who may speak to the client on scope, dates and money; the language used with the client; what stays internal.
 
