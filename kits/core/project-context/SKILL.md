@@ -2,7 +2,7 @@
 name: "project-context"
 description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, join or recap a project meeting and manage its actions, turn a team discussion into a milestone proposal, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
 metadata:
-  version: "0.1.0"
+  version: "0.1.2"
 ---
 
 # Project Context
@@ -185,4 +185,4 @@ Handoff
 - Next: <skill> because <gate G1 criterion or reason>
 ```
 
-Leave out empty lines except `Wrote`, `Status` and `Next`. If `raid-log` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`.
+Leave out empty lines except `Wrote`, `Status` and `Next`. If `raid-log` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`. When the next step belongs to another person, offer `/project-kit handoff`: it creates or finds the next work item in the tracker and assigns it; the reply alone does not notify anyone.

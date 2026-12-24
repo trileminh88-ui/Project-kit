@@ -12,7 +12,7 @@ Every section and item has a stable ID. Never reuse a deleted ID. Each item show
 | CTX-02 | Scope | In scope, out of scope, deferred | Scope approval |
 | CTX-03 | Stakeholders | Stakeholder list: people, side, roles, decision rights, what each needs from the project | Scope approval |
 | CTX-04 | Timeline and delivery | Phase, milestones, key dates, delivery plan | Delivery plan approval |
-| CTX-05 | Commercial basis | Contract or SOW type, CR process, acceptance terms. Summary and location only | Commercial terms |
+| CTX-05 | Commercial basis | `client`: contract or SOW type, CR process, acceptance terms. `internal`: business case, objectives, success metrics, budget (`work-types.md`). Summary and location only | Commercial terms |
 | CTX-06 | Product and platforms | Products, platforms, environments, integrations | Scope approval |
 | CTX-07 | Constraints and NFRs | Confirmed constraints and non-functional requirements | Scope approval |
 | CTX-08 | Glossary seed | Business terms found in sources | PRD approval |

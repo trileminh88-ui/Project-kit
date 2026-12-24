@@ -9,7 +9,7 @@ When a skill is added or rewritten from a new source, add it here in the same pu
 
 ## Ready skills
 
-### core / `project-kit` (0.12.1)
+### core / `project-kit` (0.14.1)
 
 New skill, not derived from a legacy skill. It replaces the earlier idea of a `ba-kit` router.
 
@@ -22,15 +22,25 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 | Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
 | [Claude Code documentation](https://code.claude.com/docs/en/sub-agents): sub-agents, hooks, GitHub Actions, GitLab CI/CD, scheduled tasks | Product documentation | Format of the `kit-lead` and `kit-ba` agent files (frontmatter `tools`, `skills`, `hooks`), the `PreToolUse` write-scope hook and `SessionStart` status hook, and the automation options in `references/automation.md`. Checked on 2026-12-21. |
 
-### core / `project-context` (0.1.0)
+### core / `project-context` (0.1.2)
 
 New skill, not derived from a legacy skill or an external project. Its sections, evidence statuses and approval rules come from `project-kit`.
 
-### ba / `system-analysis` (0.1.0)
+### ba / `system-analysis` (0.1.1)
 
 New skill, not derived from a legacy skill or an external project. Its evidence and confirmation rules follow `project-context`.
 
-### ba / `write-user-story` (1.1.0)
+### ba / `prd-writer` (0.1.0)
+
+Generalized from two legacy documents, with one idea from an external project.
+
+| Source | Type | What was kept |
+|---|---|---|
+| `prd-spec-writer` (legacy) | Legacy skill | One PRD per capability, understanding summary before writing, breakdown with rationale and its own approval, measurable goals, readiness rules. Its hardcoded phase and device scope, note-app links and the reference outside its folder were removed. The `Assumption` section became open questions, and business rules became typed `REQ` items. |
+| Product document governance (legacy) | Legacy notes | Question rules, coverage of every parent requirement, parent before children on a change. |
+| [github/spec-kit](https://github.com/github/spec-kit) (MIT) | External, design influence | Idea only, nothing copied: its "constitution", project principles that each plan is checked against at a gate, became the check of every PRD against CTX-07. License checked on 2026-12-23. |
+
+### ba / `write-user-story` (1.1.1)
 
 Merged from four legacy user story and acceptance criteria skills, then generalized (no project-specific roles, devices, phases, sheet columns or tracker).
 
@@ -76,7 +86,6 @@ Sources already identified for skills that are not built yet. This list is updat
 
 | Sub-kit | Skill | Source |
 |---|---|---|
-| ba | `prd-writer` | Legacy `prd-spec-writer`, without its hardcoded phase and device scope |
 | ba | `epic-writer` | Rewritten; the legacy `epic-spec-writer` only redirected to the PRD skill |
 | ba | `flow-diagram` | Merge of legacy `swimlane-flow-skill` (with its Mermaid swimlane reference) and `business-flow-diagram` |
 | ba | `glossary-builder` | Legacy `glossary-builder`, extended with business terms; code graph lookup optional |

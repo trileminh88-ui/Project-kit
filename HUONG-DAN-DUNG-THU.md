@@ -74,9 +74,12 @@ Kit chưa ghi gì cho tới khi đưa bản tóm tắt và bạn đồng ý. Sau
 
 Gõ từng câu, xong câu này mới sang câu sau:
 
-1. `Xác nhận context cùng tôi`: Claude đi qua từng mục, bạn xác nhận hoặc sửa. Cần duyệt phạm vi (CTX-02) trước khi viết user story.
+1. `Xác nhận context cùng tôi`: Claude đi qua từng mục, bạn xác nhận hoặc sửa. Cần duyệt phạm vi (CTX-02) trước khi viết PRD.
 2. `/project-kit`: xem dự án đang ở đâu và việc tiếp theo là gì. Gõ lại bất cứ lúc nào bị lạc.
-3. `Viết user story và AC cho việc đặt phòng`: ra một user story có tiêu chí nghiệm thu, dựa trên phạm vi bạn vừa duyệt. Chỗ nào thiếu thông tin thì kit đánh dấu, không tự điền.
+3. `Viết PRD cho việc đặt phòng`: ra danh sách yêu cầu có mã và nguồn, câu hỏi mở và đề xuất chia thành user story. Trả lời các câu hỏi, rồi duyệt PRD và phần chia story. Đây là hai lần duyệt riêng.
+4. `Viết user story và AC cho việc đặt phòng`: ra một user story có tiêu chí nghiệm thu, dựa trên PRD bạn vừa duyệt. Nếu PRD hoặc phần chia story chưa được duyệt, kit phải dừng và báo còn thiếu gì. Chỗ nào thiếu thông tin thì kit đánh dấu, không tự điền.
+
+Muốn xem trước một PRD hoàn chỉnh trông thế nào, mở [PRD mẫu về đặt lịch phòng khám](examples/clinic-booking/04-PRD-01-online-booking.md).
 
 Ngay cả khi dùng thử, bạn vẫn là người duyệt. Claude chuẩn bị và hỏi, không tự duyệt, không tự push.
 

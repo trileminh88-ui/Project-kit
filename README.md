@@ -36,11 +36,14 @@ Confirm the folder, then answer: project "Meeting room booking", internal work, 
 
 | Say | What happens |
 |---|---|
-| `Confirm the context with me` | Goes through the extracted items with you. Approve the scope (CTX-02) before writing stories |
+| `Confirm the context with me` | Goes through the extracted items with you. Approve the scope (CTX-02) before the PRD |
 | `/project-kit` | Shows where the project stands and the next action |
-| `Write the user story and AC for booking a room` | A user story with acceptance criteria, based on the approved scope. Gaps are marked, not filled in |
+| `Write the PRD for booking a room` | Requirements with IDs and sources, open questions, and a proposed breakdown into stories. Answer the questions, then approve the PRD and the breakdown |
+| `Write the user story and AC for booking a room` | A user story with acceptance criteria. The kit refuses to write the file while the PRD or its breakdown is not approved |
 
 **What to look for:** the brief contradicts itself on how far ahead a room can be booked. The kit should report the conflict and ask, not pick a value.
+
+**Only want to see the result?** Read the finished [example](examples/clinic-booking/README.md): context, analysis, meeting transcript and PRD of a fictional clinic.
 
 **Clean up:** delete `kit-trial` and the clone. These steps install nothing elsewhere.
 
@@ -53,7 +56,7 @@ For a real project, use that project's own **private** repository. One person ru
 | Item | State |
 |---|---|
 | Architecture, repository layout, marker format | Agreed |
-| Wave 1 | In progress: `project-kit` 0.12.1 (with the orchestration layer), `project-context` 0.1.0, `system-analysis` 0.1.0 and `write-user-story` 1.1.0 are ready; the other wave 1 skills are not started |
+| Wave 1 | In progress: `project-kit` 0.14.1 (with the orchestration layer), `project-context` 0.1.2, `system-analysis` 0.1.1, `prd-writer` 0.1.0 and `write-user-story` 1.1.1 are ready; the other wave 1 skills are not started |
 | Orchestration | Lifecycle gates, skill contracts, next action, traceability, state log, config owners, organization registry, `kit-lead` and `kit-ba` agents |
 | Wave 2 | Started: `raid-log` 0.1.0 is ready |
 | Waves 3 to 7 | Not started. Design and dev companions are documented (linked, not copied) |
@@ -105,6 +108,7 @@ kits/
   maintenance/ knowledge-transfer, support-triage, project-closure (wave 7)
   core/agents/, ba/agents/   Claude Code agents (kit-lead, kit-ba)
   core/hooks/  write-scope and status hooks used by the agents and automation
+examples/      fictional project that shows what the skills produce, for review (not installed)
 install.sh     copies sub-kits or single skills into a Claude Code skills folder; --agents adds agents and hooks to a project
 VERSION        kit version
 CHANGELOG.md   kit and skill version history
@@ -190,12 +194,12 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 | Wave | Sub-kit | Skill | Purpose | Use without core | Status | Version | Based on |
 |---|---|---|---|---|---|---|---|
-| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.12.1 | New |
-| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; clause-by-clause confirmation by PM and PO; labeled insights; check readiness for scope approval | Needs core | **Ready** | 0.1.0 | New |
-| 1 | ba | `system-analysis` | As-is, gap analysis, permission matrix, data and migration, integrations; evidence only, confirmed by PM, PO and technical owner | Needs core | **Ready** | 0.1.0 | New |
-| 1 | ba | `prd-writer` | Product requirements document | Standalone | Planned | - | Legacy `prd-spec-writer` |
+| 1 | core | `project-kit` | Init, update, plan, trace, index, verify and route; lifecycle gates, skill contracts, registry | n/a (this is core) | **Ready** | 0.14.1 | New |
+| 1 | core | `project-context` | Load BD handover, business case, contract/SOW, stakeholders; clause-by-clause confirmation by PM and PO; labeled insights; check readiness for scope approval | Needs core | **Ready** | 0.1.2 | New |
+| 1 | ba | `system-analysis` | As-is, gap analysis, permission matrix, data and migration, integrations; evidence only, confirmed by PM, PO and technical owner | Needs core | **Ready** | 0.1.1 | New |
+| 1 | ba | `prd-writer` | Product requirements document: goals with measures, requirements with IDs and sources, coverage, proposed breakdown, client copy | **Standalone** | **Ready** | 0.1.0 | Legacy `prd-spec-writer` |
 | 1 | ba | `epic-writer` | Epics between PRD and user stories | Standalone | Planned | - | Rewritten from legacy `epic-spec-writer` |
-| 1 | ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** (1.1.0); 2.0.0 planned | 1.1.0 | 4 legacy US/AC skills |
+| 1 | ba | `write-user-story` | User stories and acceptance criteria: full story, AC only, UAT items, review | **Standalone** | **Ready** (1.1.1); 2.0.0 planned | 1.1.1 | 4 legacy US/AC skills |
 | 2 | governance | `raid-log` | Risks, assumptions, issues, dependencies and decisions (ADR, waivers, bugs accepted for a release); proposals to the PM, actions and follow-up through the tracker, contract scan | Needs core | **Ready** | 0.1.0 | New, refs `addyosmani/agent-skills` (ADRs) |
 | 2 | governance | `raci` | RACI matrix, flags missing or duplicate A; keeps the communication plan and escalation table | Needs core | Planned | - | New |
 | 2 | governance | `cr-assessment` | Change request scope, impact, effort, timeline | Needs core | Planned | - | New |
@@ -220,7 +224,7 @@ Rows follow the roadmap order. "Wave" is the roadmap wave that builds the skill;
 
 "Use without core" for planned skills is the intended design and may change when the skill is built. "Based on" is the short form; [REFERENCES.md](REFERENCES.md) lists every source and what was kept from it.
 
-Totals: 5 of 27 skills ready, 22 planned. Agents: 2 of 9 ready (`kit-lead`, `kit-ba`).
+Totals: 6 of 27 skills ready, 21 planned. Agents: 2 of 9 ready (`kit-lead`, `kit-ba`).
 
 The catalog mirrors [`registry.yml`](kits/core/project-kit/references/registry.yml), which is the source of truth for sub-kits, skills, roles and agents.
 

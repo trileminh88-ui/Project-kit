@@ -22,13 +22,27 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 - Decisions count only when the person with the right took them, with an `approval` event `raid#DEC-xx` and a checksum. Technical decisions get a details block (ADR). Waivers name the rule, the risk and how long they hold.
 - Bugs accepted for a release: one decision per release and one issue per bug with its ticket key, handed over as known issues. The QA side follows in wave 4.
 
+### `project-kit` 0.14.1
+
+- Brings together 0.12.1 (RAID proposals) and 0.13.0 to 0.14.0 (work types, work items, handoffs and ready rules), which were developed in parallel.
+
 ### `project-kit` 0.12.1
 
 - RAID template: new last column `State` (where the item stands) beside `Status` (whether it is agreed), `If wrong` for assumptions, `Action` for issues, `Status` for decisions. Logs from earlier versions stay valid; `raid-log` adds the columns after confirmation.
 - New state log event type `raid-proposal`. Route, weekly status and the session-start hook show proposals that wait for the PM; the communication plan starts with a RAID review row.
 - Verify reads `State` and checks the approval event of confirmed decisions. Route sends waivers, ADRs, risk reviews and accepted bugs to `raid-log`.
 
-### `system-analysis` 0.1.0 (new, ba)
+### `prd-writer` 0.1.0 (new, ba)
+
+- Writes one PRD per business capability under `docs/requirements/prd/`: goals with measures, scope with platforms, actors, typed requirements `REQ-xx` with priority and source, states, main flow, coverage. Also lists the PRDs a scope needs, reviews a PRD and prepares a client copy.
+- Nothing is assumed. The PO controls the content, the PM checks it against scope, contract and dates, the technical owner confirms technical items. Coverage is checked from scope, analysis gaps and constraints to requirements and back.
+- Proposes the breakdown into epics, or directly into stories for a small capability, with a reason for each child. The breakdown is approved separately from the PRD.
+- Every PRD is checked against all project constraints (CTX-07) before approval: covered, not affected with a reason, conflict or open.
+- Follows `project.work_type` for who approves scope and how it changes.
+- Works with or without a kit project. Obsidian properties and links are an option for a PO who works in a local vault.
+- Fictional example in `examples/clinic-booking/`: context, analysis, meeting transcript and the resulting PRD.
+
+### `system-analysis` 0.1.1 (new, ba)
 
 - Analyzes the as-is, gaps, permissions, data (with migration and reports) and integrations behind the approved scope, one file per area under `docs/requirements/analysis/`, items `SA-xx`.
 - Every item names its evidence and the kind: documented, told or observed. Conflicts between documents, people and systems stay `Open`; nothing is assumed and insights are kept apart.
@@ -36,8 +50,9 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 - The PM confirms every item, the PO the business parts and the technical owner the technical parts. Options are listed; people decide.
 - Read-only in client systems; no personal data, secrets or internal addresses in the documents.
 
-### `project-context` 0.1.0 (new, core)
+### `project-context` 0.1.2 (new, core)
 
+- 0.1.1: CTX-05 content for in-house products (business case, objectives, success metrics).
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
 - Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
 - Every source, from contract to presales notes, is reviewed clause by clause. The PM confirms every clause, the PO also the business parts; new column `Confirmed by`. Documents without headings are split into passages first.
@@ -50,6 +65,19 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 - Modes: init draft (called by `/project-kit init`), load, meeting, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
+
+### `project-kit` 0.14.0
+
+- **Work items and handoffs** (`references/handoffs.md`, command `/project-kit handoff`): every document, epic and story has an item in the tracker, created when missing. A handoff closes the finished item, creates or finds the next one, assigns it, and its owner accepts or returns it there. Before, a handoff was only text at the end of a reply.
+- **Ready rules** (`references/ready-rules.md`): who ends the draft of each source, where it is recorded and how the ticket shows it; for each step, when it may be handed over and what is created then. No epic or story before the PRD and its breakdown are approved; no task, code or test before the story and its AC are approved. Every skill and agent checks the approval in the repository before starting and stops when it is missing or the text has changed. The earlier exception ("continue with `Assumption`") no longer applies to `write-user-story` in a kit project.
+- The tracker's own log is the record of handoffs, and the tracker is the only source for progress. The repository keeps content and approvals. Only `git-only` projects record `handoff` events in the state log.
+- Route shows items waiting for the user first and progress per stage; verify adds check 18; approved breakdowns and plans can be turned into backlog items. The session-start hook counts unanswered handoffs in `git-only` projects.
+- New optional marker keys `work_items.status_names` (draft, ready, in progress, review, done) and ticket types `document` and `epic`. Creating or changing tickets still waits for one confirmation of the list. Taiga added to the management systems and automation options.
+- `project-context`, `system-analysis`, `prd-writer` and `write-user-story` (1.1.1) offer to send the handoff when the next step belongs to someone else.
+
+### `project-kit` 0.13.0
+
+- **Work types** (`references/work-types.md`): what differs between `client` (outsource product) and `internal` (in-house product, R&D) for scope approver, CTX-05, discovery, scope change, delivery plan, acceptance, confidentiality and roles. Marker key and values are unchanged. Init, plan, verify and the context template use it.
 
 ### `project-kit` 0.12.0
 

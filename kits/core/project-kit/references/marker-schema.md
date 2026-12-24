@@ -14,7 +14,7 @@ project:
   name: ""                            # *
   code: ""                            # optional ID prefix
   client: ""                          # client or owner organization
-  work_type: client | internal        # *
+  work_type: client | internal        # * client = outsource product, internal = in-house product; see work-types.md
   team_mode: solo | team              # *
   phase: discovery | delivery | uat | release | maintenance   # *
   timezone: ""                        # IANA name, e.g. Asia/Ho_Chi_Minh
@@ -76,15 +76,16 @@ branching:
   strategy: tbd                       # e.g. trunk-based, gitflow
   tag_format: ""                      # tagging convention, e.g. v{major}.{minor}.{patch}
 management:                           # where the team manages work; asked at init (section 7, step 4)
-  system: tbd                         # jira | github | gitlab | azure-devops | trello | plane | git-only | other | tbd
+  system: tbd                         # jira | github | gitlab | azure-devops | trello | plane | taiga | git-only | other | tbd
   notes: ""                           # e.g. Jira for stories and bugs, GitHub for code review
 work_items:                           # where each kind of work item is the record; "tracker" means tools.tracker
-  stories: repo                       # repo (document is the source; a ticket may mirror it and link back) | tracker
+  stories: repo                       # where the text lives: repo (its ticket carries owner, backlog and progress and links back) | tracker
   tasks: tracker                      # tracker | repo (paths.dev_tasks)
   test_cases: tracker                 # tracker | repo (git-only teams; paths.qa)
   bugs: tracker                       # tracker | repo (git-only teams; paths.qa)
   uat_items: repo                     # repo (client sign-off sheet) | tracker
-  ticket_types: { story: "", task: "", test_case: "", bug: "" }   # type names as the tracker calls them
+  ticket_types: { document: "", epic: "", story: "", task: "", test_case: "", bug: "" }   # type names as the tracker calls them
+  status_names: { draft: "", ready: "", in_progress: "", review: "", done: "" }   # names on the team's board; see handoffs.md
   kit_id_field: ""                    # where a ticket records kit IDs: label | custom field name | description line
 automation:                           # chosen at init from references/automation.md; off until the user picks
   option: none                        # an option ID from references/automation.md, or none
@@ -143,12 +144,13 @@ When someone who is not a config owner asks for a configuration change, `project
 ```
 
 ```yaml
-type: approval | history | config-proposal | phase-change | raid-proposal
+type: approval | history | config-proposal | phase-change | handoff | raid-proposal
 on: YYYY-MM-DD
 by: ""                       # person name from people
 # approval
 section: context#CTX-02      # document key from paths + section or item ID
 checksum: ""                 # optional: first 12 hex chars of sha256 of the approved text
+evidence: ""                 # optional: link to the approval when it was given outside the conversation
 # history
 action: init | update | plan | index | trace | phase-change
 summary: ""
@@ -161,6 +163,7 @@ closes: ""                   # on a closing event: file name of the proposal it 
 from: discovery
 to: delivery
 gate: G1                     # gate ID from references/lifecycle-gates.md
+# handoff: only for git-only projects, fields in references/handoffs.md; with a tracker its own log is the record
 # raid-proposal: a RAID item proposed to the PM, and the PM's answer; fields in the raid-log skill, references/follow-up.md
 ```
 

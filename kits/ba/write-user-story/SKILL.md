@@ -2,7 +2,7 @@
 name: "write-user-story"
 description: "Write, refine or review English user stories and acceptance criteria. Use for a full user story document, only the AC section, client-facing UAT acceptance items, or a US/AC review."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Write User Story
@@ -24,7 +24,7 @@ If the mode is unclear, ask one short question.
 - Derive roles, device scope, permissions and business behavior from the current project's sources. Do not import defaults from other projects.
 - Never invent requirements, permission codes, UI links or references. Mark unresolved requirements `[TBD — confirm with PO]`, flag conflicting sources, and distinguish proposals from confirmed behavior.
 - Assess independence and one-sprint size. Report blockers or propose decomposition without silently changing scope.
-- **In a kit project** (a `.project-kit.yml` marker with `type: software-development` exists in the folder or a parent): read the marker first. Take folders from its `paths` (stories in `paths.requirements`, under `stories/` by default), use `doc_language`, and check the parent epic or PRD approval in the state log (`paths.state_log`). If the parent is not approved, say so and continue only if the user accepts that inherited statements are labeled `Assumption`. Give each story a `US-xx` ID and name its parent `EP-xx` or `REQ-xx`, so that `/project-kit trace` can link it. Write only story files; return risks, decisions, open questions and glossary terms in a handoff block (`Wrote`, `Status`, `For RAID`, `For open questions`, `Next`) instead of editing other kit documents. Without a marker, ignore this rule.
+- **In a kit project** (a `.project-kit.yml` marker with `type: software-development` exists in the folder or a parent): read the marker first. Take folders from its `paths` (stories in `paths.requirements`, under `stories/` by default), use `doc_language`, and check the parent epic or PRD approval in the state log (`paths.state_log`). Write story files only when the PRD and its breakdown are approved, and the epic when there is one, with their text unchanged since. Otherwise say what is missing and who approves it; on request, sketch the story in the conversation, marked `Sketch, not approved`, without a file, a `US` number or a work item. A story is `draft` until the RACI `A` for US/AC approves its text and AC: then record one `approval` event (`section: requirements#US-xx`, checksum: first 12 hex characters of the sha256 of the story without frontmatter, approval line, blank lines and trailing spaces) and only then offer it to development and QA. Give each story a `US-xx` ID and name its parent `EP-xx` or `REQ-xx`, so that `/project-kit trace` can link it. Write only story files; return risks, decisions, open questions and glossary terms in a handoff block (`Wrote`, `Status`, `For RAID`, `For open questions`, `Next`) instead of editing other kit documents. Without a marker, ignore this rule.
 
 ## 3. Writing style
 
@@ -102,4 +102,4 @@ Applies when the user wants the output filled in somewhere instead of returned i
 
 ## 9. Before delivery
 
-Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply.
+Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply. In a kit project, end with the handoff block of the kit contracts. When the next step belongs to another person, offer `/project-kit handoff`: it creates or finds the next work item in the tracker and assigns it; the reply alone does not notify anyone.

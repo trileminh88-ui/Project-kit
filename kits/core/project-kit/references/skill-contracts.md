@@ -7,13 +7,13 @@ Contracts of planned skills are the target interface. A skill confirms or amends
 ## Rules for every kit skill
 
 1. **Find the marker** (`project-kit` section 2). Without it, a standalone skill asks for what it needs; a "needs core" skill stops.
-2. **Check the precondition.** If it is not met, say which input is missing and which skill produces it. Do not produce the output from unapproved inputs unless the user asks; then label every inherited statement `Assumption` (`project-context` and `system-analysis` use `Open` instead: they assume nothing).
+2. **Check the precondition.** If it is not met, say which input is missing and which skill produces it. Do not produce the output from unapproved inputs unless the user asks; then label every inherited statement `Assumption` (`project-context`, `system-analysis` and `prd-writer` use `Open` instead: they assume nothing). This exception is for drafting documents only. Epics, stories, tasks, code, test cases, test runs and releases have none: they start only from an approved source, after the ready check in `references/ready-rules.md`.
 3. **Read inputs from the marker `paths`**, never from hardcoded folders.
 4. **Write only to its `writes` paths.** Anything else (RAID items, open questions, glossary terms found on the way) is returned as a handoff, not written.
 5. **Keep IDs stable** and use the ID prefixes below. Never reuse a deleted ID.
-6. **Tickets, not files, for work items.** Where `work_items` says `tracker`, the skill creates or updates tickets of the configured type through the tracker connector, after the user confirms the list. Each ticket records the kit IDs it covers in `kit_id_field`. Without a reachable connector, write an import file (CSV) in the skill's folder for the user to import, and say so. The ticket key becomes the item's ID.
+6. **Tickets, not files, for work items.** Where `work_items` says `tracker`, the skill creates or updates tickets of the configured type through the tracker connector, after the user confirms the list. Each ticket records the kit IDs it covers in `kit_id_field`. Without a reachable connector, write an import file (CSV) in the skill's folder for the user to import, and say so. The ticket key becomes the item's ID. Documents, epics and stories keep their kit ID and also have an item in the tracker for owner and progress (`references/handoffs.md`).
 7. **Record events** in the state log (marker schema reference): `approval` when someone approves a section, `history` for each write.
-8. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step:
+8. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step. When the next step belongs to another person, offer the handoff (`references/handoffs.md`): the finished item is closed, the next item is created when none exists, and its owner accepts or returns it in the tracker.
 
 ```text
 Handoff
@@ -29,12 +29,12 @@ Handoff
 | Prefix | Item | Owner skill | Notes |
 |---|---|---|---|
 | `CTX-xx`, `Q-xx` | Context section, open question | `project-kit`, `project-context` | Fixed. Items inside a section are `CTX-xx.y`. `project-context` drafts questions; `project-kit update` assigns the `Q` ID |
-| `INS-xx` | Insight in the context or the analysis: research or inference, never evidence | `project-context`, `system-analysis` | Proposed |
+| `INS-xx` | Insight in the context, the analysis or a PRD: research or inference, never evidence | `project-context`, `system-analysis`, `prd-writer` | Proposed |
 | `RSK`, `ASM`, `ISS`, `DEP`, `DEC` | RAID items | `raid-log` | Fixed |
 | `RACI-xx`, `DEL-xx` | RACI row, delivery plan section | `raci`, `project-kit plan` | Fixed |
 | `COM-xx`, `ESC-xx` | Communication matrix row, escalation row | `project-kit` at init, then `raci` | Proposed |
 | `SA-xx` | Analysis item (as-is, gap, permission, data, integration), one sequence across the analysis files; parents `CTX` or `SA` | `system-analysis` | Proposed |
-| `PRD-xx`, `REQ-xx` | PRD, requirement inside a PRD | `prd-writer` | Proposed |
+| `PRD-xx`, `REQ-xx` | PRD, requirement inside a PRD (REQ IDs are scoped to their PRD: `PRD-01/REQ-03`) | `prd-writer` | Proposed |
 | `EP-xx` | Epic | `epic-writer` | Proposed |
 | `US-xx`, `AC-xx.y` | User story, acceptance criterion (AC IDs are scoped to their story: `US-04/AC-02.1`) | `write-user-story` | AC fixed, US proposed |
 | Ticket key (for example `ABC-123`), or `TASK-xx` in the repository | Engineering task | `dev-plan` | Ticket key when `work_items.tasks: tracker` |
@@ -55,9 +55,9 @@ Every item that implements or tests another names its parent IDs (for example a 
 | `project-kit` | Marker, all kit documents, state log | Marker exists (init: none exists) | Marker, `context`, `open_questions`, `raid`, `raci`, `communication` drafts at init, `delivery_plan`, `trace`, `state_log` | Any skill, by next action |
 | `project-context` | Sources (handover, business case, contract or SOW, notes, meeting transcripts), marker, state log | Marker exists, or called by init stage 1 (then it returns a draft with everything pending, and init writes it). PM confirms every clause, PO also the business parts; no `Assumption` items. PM and PO have the same rights and may work in parallel, each in an own review file under `sources`, then merge | `context` CTX-01 to CTX-09 and `INS-xx`, `sources` | `project-kit update` (questions, configuration), `raid-log`, `cr-assessment` (approved scope, dates or terms), `project-kit plan` (client-approved milestones), `system-analysis` or `prd-writer` |
 | `system-analysis` | CTX-01, CTX-02, CTX-06 to CTX-08, existing system documents, interviews, read-only access | CTX-02 approved (before that only the as-is). PM, PO and technical owner confirm; no `Assumption` items | `requirements`/analysis `SA-xx`, `INS-xx` | `prd-writer`, `raid-log`, `project-context` (systems, terms), `cr-assessment` (needs outside scope) |
-| `prd-writer` | CTX-01, CTX-02, CTX-07, analysis | CTX-02 approved | `requirements`/prd `PRD-xx`, `REQ-xx` | `epic-writer` or `write-user-story`, `project-kit plan` |
-| `epic-writer` | Approved PRD | PRD approved | `requirements`/epics `EP-xx` (parents `REQ`) | `write-user-story`, `project-kit plan` |
-| `write-user-story` | Approved epic or PRD, sibling stories, glossary | Parent approved (or the user accepts `Assumption`) | `requirements`/stories `US-xx`, `AC-xx.y` (parents `EP` or `REQ`) | `dev-plan`, `qa-test-design`, `product-ui-spec` |
+| `prd-writer` | CTX-01 to CTX-08, analysis, approved CRs, open questions | CTX-02 approved. The PO decides the content, the PM confirms the fit with scope, contract and dates, the technical owner confirms technical items; no `Assumption` items | `requirements`/prd `PRD-xx`, `REQ-xx` (parents `CTX`, `SA`, `DEC` or `CR`), proposed breakdown, `INS-xx` | `epic-writer` or `write-user-story`, `project-kit plan` |
+| `epic-writer` | Approved PRD | PRD and breakdown approved | `requirements`/epics `EP-xx` (parents `REQ`) | `write-user-story`, `project-kit plan` |
+| `write-user-story` | Approved epic or PRD, sibling stories, glossary | PRD and breakdown approved, and the epic when there is one. Otherwise only a sketch in the conversation | `requirements`/stories `US-xx`, `AC-xx.y` (parents `EP` or `REQ`) | `dev-plan`, `qa-test-design`, `product-ui-spec` |
 | `flow-diagram` | Stories, PRD | None | `design` diagrams | `write-user-story` |
 | `glossary-builder` | All requirements, CTX-08 | None | `design` glossary | `project-kit update` (CTX-08) |
 | `raid-log` | Handoff blocks, discussions and transcripts the user names, contract or SOW, action tickets (read-only), context, open questions, RACI, plan, existing RAID sheets, bugs proposed for acceptance (ticket key, severity, `AC` or test case, effect, workaround, planned fix) | Marker exists. The PM confirms items; a `DEC` is confirmed only by the person who may take it. Items from other roles are `raid-proposal` events until the PM answers. Contract material only for the PM or with the commercial `A`'s permission. An `ASM` needs a source or person behind it and never closes an `Open` item | `raid` (`RSK`, `ASM`, `ISS`, `DEP`, `DEC` with details), events `raid-proposal` and `approval` (`raid#DEC-xx`), action tickets recording their RAID ID | `project-kit` (gates use `DEC`; plan), `qa-strategy` (risks rated High), `qa-report` and `release-note` (accepted bugs), `cr-assessment` |

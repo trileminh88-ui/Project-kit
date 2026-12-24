@@ -2,7 +2,7 @@
 name: "system-analysis"
 description: "Analyze the current process and systems behind an approved scope: as-is, gap analysis, permission matrix, data and migration, integrations. Use before the PRD when a system is replaced, extended or integrated, or for one area only (for example a permission matrix or an integration checklist). Evidence only, confirmed by PM, PO and the technical owner. Needs a .project-kit.yml marker."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # System Analysis
@@ -134,4 +134,4 @@ Handoff
 - Next: <skill> because <gate G1 criterion or reason>
 ```
 
-Leave out empty lines except `Wrote`, `Status` and `Next`. If a receiving skill is not installed, `/project-kit update` takes its items.
+Leave out empty lines except `Wrote`, `Status` and `Next`. If a receiving skill is not installed, `/project-kit update` takes its items. When the next step belongs to another person, offer `/project-kit handoff`: it creates or finds the next work item in the tracker and assigns it; the reply alone does not notify anyone.
