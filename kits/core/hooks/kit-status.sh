@@ -20,5 +20,15 @@ if [ -d "$root/.project-kit/log" ]; then
   done
 fi
 
-echo "This repository is a kit project: ${name:-unnamed}, phase ${phase:-unknown}, ${open_props} open configuration proposal(s)."
+open_handoffs=0
+if [ -d "$root/.project-kit/log" ]; then
+  for f in "$root"/.project-kit/log/*-handoff.yml; do
+    [ -f "$f" ] || continue
+    grep -q '^status:[[:space:]]*sent' "$f" || continue
+    b="$(basename "$f")"
+    grep -lqE "^(answers|replaces):[[:space:]]*\"?$b" "$root"/.project-kit/log/*-handoff.yml 2>/dev/null || open_handoffs=$((open_handoffs + 1))
+  done
+fi
+
+echo "This repository is a kit project: ${name:-unnamed}, phase ${phase:-unknown}, ${open_props} open configuration proposal(s), ${open_handoffs} handoff(s) without an answer."
 echo "Before other work, run the project-kit status (route) step: show the next action from the phase gate and any gate gaps, in at most five lines."

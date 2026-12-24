@@ -76,7 +76,7 @@ branching:
   strategy: tbd                       # e.g. trunk-based, gitflow
   tag_format: ""                      # tagging convention, e.g. v{major}.{minor}.{patch}
 management:                           # where the team manages work; asked at init (section 7, step 4)
-  system: tbd                         # jira | github | gitlab | azure-devops | trello | plane | git-only | other | tbd
+  system: tbd                         # jira | github | gitlab | azure-devops | trello | plane | taiga | git-only | other | tbd
   notes: ""                           # e.g. Jira for stories and bugs, GitHub for code review
 work_items:                           # where each kind of work item is the record; "tracker" means tools.tracker
   stories: repo                       # repo (document is the source; a ticket may mirror it and link back) | tracker
@@ -84,7 +84,7 @@ work_items:                           # where each kind of work item is the reco
   test_cases: tracker                 # tracker | repo (git-only teams; paths.qa)
   bugs: tracker                       # tracker | repo (git-only teams; paths.qa)
   uat_items: repo                     # repo (client sign-off sheet) | tracker
-  ticket_types: { story: "", task: "", test_case: "", bug: "" }   # type names as the tracker calls them
+  ticket_types: { story: "", task: "", test_case: "", bug: "", handoff: "" }   # type names as the tracker calls them
   kit_id_field: ""                    # where a ticket records kit IDs: label | custom field name | description line
 automation:                           # chosen at init from references/automation.md; off until the user picks
   option: none                        # an option ID from references/automation.md, or none
@@ -143,7 +143,7 @@ When someone who is not a config owner asks for a configuration change, `project
 ```
 
 ```yaml
-type: approval | history | config-proposal | phase-change
+type: approval | history | config-proposal | phase-change | handoff
 on: YYYY-MM-DD
 by: ""                       # person name from people
 # approval
@@ -161,6 +161,7 @@ closes: ""                   # on a closing event: file name of the proposal it 
 from: discovery
 to: delivery
 gate: G1                     # gate ID from references/lifecycle-gates.md
+# handoff: fields and states in references/handoffs.md
 ```
 
 - The latest `approval` event per `section` wins. A re-approval is a new event.

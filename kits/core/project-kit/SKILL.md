@@ -1,8 +1,8 @@
 ---
 name: "project-kit"
-description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
+description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), handoff (pass work to another person and get their answer), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
 ---
 
 # Project Kit
@@ -20,6 +20,7 @@ Reference files, read when the step needs them:
 | `references/lifecycle-gates.md` | Phases, gates G1 to G5, next-action rules, knowledge capture K1 to K8 |
 | `references/skill-contracts.md` | Rules for every kit skill, ID prefixes, per-skill contracts and handoff block |
 | `references/templates.md` | Templates for context, RAID, RACI, communication plan, delivery plan, open questions |
+| `references/handoffs.md` | Handing work to another person: event, ticket notification, answer, follow-up |
 | `references/knowledge-index.md` | Optional RAG knowledge index |
 | `references/automation.md` | Triggers by management system (Jira, GitHub, GitLab, Trello, ...) |
 | `references/work-types.md` | What differs between client work (outsource product) and in-house product work (R&D) |
@@ -34,6 +35,7 @@ Reference files, read when the step needs them:
 | `/project-kit plan`, "define the delivery plan / roadmap" | Plan (section 9) | Delivery plan, after approval |
 | `/project-kit trace`, "rebuild the traceability" | Trace (section 11) | The generated trace file only |
 | `/project-kit index`, "rebuild the knowledge index" | Index (section 10) | Local index only, after confirmation |
+| `/project-kit handoff`, "hand this over to...", "accept" or "return" a handoff | Handoff (`references/handoffs.md`) | `handoff` events and the ticket notification, after one confirmation |
 | `/project-kit verify`, "check the kit setup" | Verify (section 12) | Nothing. Report only |
 | `/project-kit`, `/project-kit status`, "what should I run next" | Route (section 13) | Nothing |
 
@@ -46,7 +48,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 - Look for the marker in the working folder, then its parents up to the repository root. In a Claude Project, look in the project files.
 - Nearest marker wins. Report nested markers instead of merging them.
 - No marker, or a marker with another `type`: the kit is inactive. Do not route, do not suggest init, do not create files. A personal folder or a code repository without a marker stays inactive.
-- Only init runs without a marker. Update, plan, trace, index, verify and route stop and report that the kit is not initialized.
+- Only init runs without a marker. Update, plan, trace, index, handoff, verify and route stop and report that the kit is not initialized.
 - A marker with `schema_version: 1` is from kit 0.1.x. Offer the migration in `references/marker-schema.md` through update; until then, read `approvals` and `history` from the marker.
 - Standalone skills (for example `write-user-story`) run without init. When a marker exists they read it for context, paths and approvals and follow their contract. They never require it.
 - When the marker enables a knowledge index (section 10), kit skills may query it before reading files. Without it, or without a shell to run the query script, skills read the repository files directly.
@@ -58,7 +60,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 - **Configuration belongs to its owners.** Only people listed in `config_owners` change configuration keys (`references/marker-schema.md`): enabled sub-kits, people and roles, paths, tools, environments, management and automation. The person who runs init is the first config owner. When anyone else asks for a configuration change, record a `config-proposal` event and name the owners; do not edit the marker. Where the repository host supports it, init offers a `CODEOWNERS` entry so that the host enforces this rule on `.project-kit.yml`.
 - **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset. Anything outside the registry is added only through tailoring (`references/tailoring.md`): analyzed and approved first, then built as an `x-` extension beside the kit. Tailoring never changes marker keys, layout, ID prefixes, gates, contracts or guardrails.
 - **Agents work inside a write scope.** A role agent writes only to the paths of its registry entry and returns everything else as a handoff (section 14).
-- **Work items live in the tracker.** Test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Trello, Plane, GitHub or GitLab Issues, Azure DevOps, ...), as set in the marker `work_items`. The repository keeps the documents that define and govern them (requirements with AC, test strategy, RTM, reports). Tickets carry the kit IDs they implement or test, so trace can link them. Creating or changing tickets waits for confirmation; a batch is shown as a list first and confirmed once.
+- **Work items live in the tracker.** Test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Taiga, Trello, Plane, GitHub or GitLab Issues, Azure DevOps, ...), as set in the marker `work_items`. The repository keeps the documents that define and govern them (requirements with AC, test strategy, RTM, reports). Tickets carry the kit IDs they implement or test, so trace can link them. Creating or changing tickets waits for confirmation; a batch is shown as a list first and confirmed once.
 - No hardcoded project data in this skill. Project name, IDs, tracker keys, people, folders and statuses live in the marker or kit documents.
 - The marker never stores secrets: no tokens, passwords, API keys or URLs with credentials. Connectors and CI secret stores handle authentication.
 - Paths in the marker are relative to the repository root. Never store machine-specific absolute paths.
@@ -166,7 +168,7 @@ In a kit project, do not use companion spec, plan, interview or router skills th
 The kit runs the project as a sequence of phases: `discovery`, `delivery`, `uat`, `release`, `maintenance`. Each phase ends at a gate (G1 to G5 in `references/lifecycle-gates.md`) with criteria that verify can check from the repository and the state log.
 
 - **Gates drive the next action.** Route evaluates the gate of the current phase; the first unmet criterion is the next action, with the skill that produces it.
-- **Contracts drive handoffs.** Every kit skill follows the rules and its row in `references/skill-contracts.md`: what it consumes, its precondition, what it writes and to whom it hands off. Every skill ends with a handoff block, so the user or `kit-lead` can chain the next step without re-collecting context.
+- **Contracts drive handoffs.** Every kit skill follows the rules and its row in `references/skill-contracts.md`: what it consumes, its precondition, what it writes and to whom it hands off. Every skill ends with a handoff block, so the user or `kit-lead` can chain the next step without re-collecting context. When the next step belongs to another person, the handoff is sent through the tracker and answered by the receiver (`references/handoffs.md`).
 - **Knowledge is captured as the project goes.** Items K1 to K8 in `references/lifecycle-gates.md` are written by the owning skills during delivery, so that maintenance (wave 7, often another team) can start from a complete handover pack. G3 and G4 require them.
 - **A phase changes only through its gate**: update checks the gate, the gate approver confirms in the conversation, and a `phase-change` event is written with the new `project.phase`.
 
@@ -218,7 +220,7 @@ Timeframe answers fill CTX-04 and the marker `schedule` as the team's target. A 
 
 **Step 4. Connect tools and choose how work is managed.**
 - Ask where the team manages work items and where code review happens (`references/automation.md`, step 1). Record `management`.
-- Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
+- Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses, including the one for handoffs that have no ticket yet, and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
 - For each tool category (tracker, docs, chat, design, repository, CI, test management, meetings), record the system and the connector that reaches it. Check whether the connector is available in this session and probe it read-only. If unavailable, record `last_checked: null` and tell the user what to connect. Unknown categories stay `system: tbd`; do not guess.
 
 Then ask, in at most five questions, what the sources have not answered:
@@ -358,6 +360,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 15. **Confidentiality**: contract, SOW or pricing files committed to the repository without approval from the commercial `A` (Warning).
 16. **Extensions** (when the marker lists any): checks in `references/tailoring.md` (approved decision, writes only in its folder, own ID prefix, no fixed item changed).
 17. **Knowledge index** (when enabled): checks in `references/knowledge-index.md` (index path in `.gitignore`, no key values, confidential opt-in complete, staleness).
+18. **Handoffs**: `sent` events without an answer, with their age (Info; Warning when past `answer_by` or the agreed response time); `returned` without a new handoff (Warning); no ticket although a tracker is connected (Info); listed items changed since the handed-over commit without a new handoff (Warning); an answer by someone other than the receiver, or `answers` and `replaces` naming a missing file (Warning).
 
 End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, followed by the next action.
 
@@ -365,7 +368,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 
 1. Confirm the kit is active (section 2). Read the marker and the state log.
 2. Identify the user: match the Git user e-mail or the name they give to `people[].git_email`. If no match, ask once. In `solo` mode, skip this. Note whether the user is a config owner.
-3. Show a short status: project, phase, gate progress (criteria met of total), the user's roles and sub-kits, counts of `Proposed` items and open questions, open configuration proposals, tool gaps.
+3. Show the handoffs that wait for the user or came back to them (`references/handoffs.md`, Follow up). Then show a short status: project, phase, gate progress (criteria met of total), the user's roles and sub-kits, counts of `Proposed` items and open questions, open configuration proposals, tool gaps.
 4. **Next action.** Compute it from the gate of the current phase (`references/lifecycle-gates.md`, "Next action"). Name the skill, the document or ID it produces, and who holds `R` for it.
 5. **Map an explicit request** to a skill when the user asks for something specific:
 
@@ -405,6 +408,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | Release status dashboard | `release-dashboard` |
 | Release note | `release-note` |
 | Moving data between trackers | `tracker-migration` |
+| Hand work to another person, accept or return a handoff | `project-kit handoff` |
 | A skill, role or document type the registry does not have | Tailoring analysis (`references/tailoring.md`) |
 | Handover to a support or maintenance team, knowledge transfer | `knowledge-transfer` |
 | Support ticket, incident, hotfix triage after go-live | `support-triage` |
@@ -428,7 +432,7 @@ For teams on Claude Code, the kit ships sub-agents that wrap the skills. The ski
 
 - **Installed per project and committed.** `install.sh --agents` copies the agent files to `.claude/agents/` and the hooks to `.claude/hooks/`. Committing them gives every member the same agents and scopes through Git.
 - **Write scope.** Each writing agent has a `PreToolUse` hook (`kit-write-scope.sh`) that blocks `Edit` and `Write` outside its folders. The hook arguments are the default `paths`; when the marker uses other paths, a config owner updates the arguments. Members must accept Claude Code's workspace trust prompt for the hooks to run. The hook is a guardrail against mistakes, not a security boundary.
-- **Only people approve.** No agent writes `approval` or `phase-change` events, edits the marker, commits, pushes or contacts anyone. `kit-lead` returns those steps to the main conversation.
+- **Only people approve.** No agent writes `approval`, `phase-change` or `handoff` events, edits the marker, commits, pushes or contacts anyone. `kit-lead` returns those steps to the main conversation.
 - **Delegation.** `kit-lead` delegates one task at a time with a brief (skill, inputs, precondition, write scope, handoff block) and checks the returned handoff before reporting.
 
 ## 15. Automation

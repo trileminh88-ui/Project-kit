@@ -2,7 +2,7 @@
 name: "write-user-story"
 description: "Write, refine or review English user stories and acceptance criteria. Use for a full user story document, only the AC section, client-facing UAT acceptance items, or a US/AC review."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Write User Story
@@ -102,4 +102,4 @@ Applies when the user wants the output filled in somewhere instead of returned i
 
 ## 9. Before delivery
 
-Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply.
+Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply. In a kit project, end with the handoff block of the kit contracts. When the next step belongs to another person, offer to send the handoff through `/project-kit handoff`; the reply alone does not notify anyone.

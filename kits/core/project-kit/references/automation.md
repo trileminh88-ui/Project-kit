@@ -16,7 +16,7 @@ Checked against the Claude Code documentation on 2026-12-21 ([GitHub Actions](ht
 
 Ask in one message:
 
-1. Where does the team manage work items (stories, tasks, bugs)? Jira, GitHub Issues or Projects, GitLab Issues, Azure DevOps Boards, Trello, Plane, only Git (documents and pull requests), or something else.
+1. Where does the team manage work items (stories, tasks, bugs)? Jira, GitHub Issues or Projects, GitLab Issues, Azure DevOps Boards, Trello, Plane, Taiga, only Git (documents and pull requests), or something else.
 2. Where does code review happen? GitHub pull requests, GitLab merge requests, or other.
 3. Who may approve automation for this project (must be a config owner)?
 4. Is a bot account or CI secret store available, or should automation stay local to each person's Claude Code?
@@ -35,7 +35,7 @@ Pick the rows that match the answers and present at most three options, recommen
 | `weekly-status` | Any system with a connector Claude can read (Jira, GitHub, GitLab, Trello, Plane, Azure DevOps) | Cloud scheduled task (runs with the computer off) or desktop scheduled task (runs while the app is open) | Weekly status: phase, next action, gate gaps, overdue RAID items, tracker counts read-only | A Claude plan with scheduled tasks; the tracker connector signed in for the account that owns the task |
 | `jira-event` | Jira | Jira Automation rule (for example issue transitioned or created) with a "Send web request" action that calls a cloud scheduled task's API trigger | Route for the changed issue: which kit skill applies next, AC or trace gaps for that story; optional `tracker-comment` | Jira Automation permission; a cloud scheduled task with an API trigger; its token stored in Jira Automation, never in the repository |
 | `gh-issue-event` | GitHub Issues or Projects | GitHub Actions on `issues` events, or a cloud scheduled task started by a GitHub event | Same as `jira-event`, for GitHub issues | As `gh-verify-on-pr` |
-| `tracker-poll` | Trello, Plane, or any tracker without a direct event hook | Scheduled task (cloud or desktop) on a fixed interval | Reads the board or project read-only and reports tickets that record no kit ID, stories missing AC, and cards moved to done without a test case | Tracker connector or API access for the task owner |
+| `tracker-poll` | Trello, Plane, Taiga, or any tracker without a direct event hook | Scheduled task (cloud or desktop) on a fixed interval | Reads the board or project read-only and reports tickets that record no kit ID, stories missing AC, cards moved to done without a test case, and handoffs without an answer (including answers given in a ticket that the state log does not have yet) | Tracker connector or API access for the task owner |
 | `meeting-follow-up` | Teams that use `project-context` for meetings | Scheduled task (cloud or desktop) after the working day or on a fixed interval | Read-only: finds ended meetings whose transcript is available but not reviewed, and overdue meeting actions, and reports them to the task owner so that the internal review can start. Never sends a recap | A connector that can read the calendar or the transcripts, signed in for the task owner; the participants know about it |
 
 Recommendations by system:
@@ -48,6 +48,7 @@ Recommendations by system:
 | `azure-devops` | `local-status` | `weekly-status` (verify in Azure Pipelines is possible with the Claude Code CLI, but no kit template exists yet) |
 | `trello` | `local-status` | `weekly-status`, `tracker-poll` |
 | `plane` | `local-status` | `weekly-status`, `tracker-poll` |
+| `taiga` | `local-status` | `weekly-status`, `tracker-poll` (Taiga can send webhooks for user stories, tasks and issues, but no kit template exists yet; a self-hosted server must enable them) |
 | `git-only` | `local-status` | `gh-verify-on-pr` or `gl-verify-on-mr` if review moves to a hosted service |
 
 ## Step 3. Install (after approval)

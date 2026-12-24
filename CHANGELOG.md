@@ -16,7 +16,7 @@ Wave 1 skills, collected here until the next kit release.
 - Works with or without a kit project. Obsidian properties and links are an option for a PO who works in a local vault.
 - Fictional example in `examples/clinic-booking/`: context, analysis, meeting transcript and the resulting PRD.
 
-### `system-analysis` 0.1.0 (new, ba)
+### `system-analysis` 0.1.1 (new, ba)
 
 - Analyzes the as-is, gaps, permissions, data (with migration and reports) and integrations behind the approved scope, one file per area under `docs/requirements/analysis/`, items `SA-xx`.
 - Every item names its evidence and the kind: documented, told or observed. Conflicts between documents, people and systems stay `Open`; nothing is assumed and insights are kept apart.
@@ -24,7 +24,7 @@ Wave 1 skills, collected here until the next kit release.
 - The PM confirms every item, the PO the business parts and the technical owner the technical parts. Options are listed; people decide.
 - Read-only in client systems; no personal data, secrets or internal addresses in the documents.
 
-### `project-context` 0.1.1 (new, core)
+### `project-context` 0.1.2 (new, core)
 
 - 0.1.1: CTX-05 content for in-house products (business case, objectives, success metrics).
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
@@ -39,6 +39,13 @@ Wave 1 skills, collected here until the next kit release.
 - Modes: init draft (called by `/project-kit init`), load, meeting, discussion, parallel and merge, add a new source, confirm pending items, and a read-only review before scope approval.
 - Keeps commercial figures, private contact details, secrets and machine paths out of the repository. Approved sections change only by re-approval; changes to approved scope, dates or terms go to `cr-assessment`.
 - Defines the approval checksum of a context section.
+
+### `project-kit` 0.14.0
+
+- **Handoffs between people** (`references/handoffs.md`, command `/project-kit handoff`): the receiver is notified through the ticket (assignee and comment) and answers `accepted` or `returned`. New state log event `handoff` records items, documents, commit and the answer. Before, a handoff was only text at the end of a reply.
+- Route shows the user's waiting and returned handoffs first; verify adds check 18; the session-start hook counts handoffs without an answer.
+- New optional marker value `work_items.ticket_types.handoff`. Taiga added to the management systems and automation options.
+- `project-context`, `system-analysis`, `prd-writer` and `write-user-story` (1.1.1) offer to send the handoff when the next step belongs to someone else.
 
 ### `project-kit` 0.13.0
 

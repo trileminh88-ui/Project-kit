@@ -129,4 +129,4 @@ Handoff
 - Next: <skill> because <gate G1 criterion or reason>
 ```
 
-Leave out empty lines except `Wrote`, `Status` and `Next`. After an approved PRD the next step is `/project-kit plan` for G1, and `epic-writer` or `write-user-story` for the approved breakdown.
+Leave out empty lines except `Wrote`, `Status` and `Next`. After an approved PRD the next step is `/project-kit plan` for G1, and `epic-writer` or `write-user-story` for the approved breakdown. When the next step belongs to another person, offer to send the handoff through `/project-kit handoff`; the reply alone does not notify anyone.
