@@ -36,11 +36,14 @@ Confirm the folder, then answer: project "Meeting room booking", internal work, 
 
 | Say | What happens |
 |---|---|
-| `Confirm the context with me` | Goes through the extracted items with you. Approve the scope (CTX-02) before writing stories |
+| `Confirm the context with me` | Goes through the extracted items with you. Approve the scope (CTX-02) before the PRD |
 | `/project-kit` | Shows where the project stands and the next action |
-| `Write the user story and AC for booking a room` | A user story with acceptance criteria, based on the approved scope. Gaps are marked, not filled in |
+| `Write the PRD for booking a room` | Requirements with IDs and sources, open questions, and a proposed breakdown into stories. Answer the questions, then approve the PRD and the breakdown |
+| `Write the user story and AC for booking a room` | A user story with acceptance criteria. The kit refuses to write the file while the PRD or its breakdown is not approved |
 
 **What to look for:** the brief contradicts itself on how far ahead a room can be booked. The kit should report the conflict and ask, not pick a value.
+
+**Only want to see the result?** Read the finished [example](examples/clinic-booking/README.md): context, analysis, meeting transcript and PRD of a fictional clinic.
 
 **Clean up:** delete `kit-trial` and the clone. These steps install nothing elsewhere.
 
