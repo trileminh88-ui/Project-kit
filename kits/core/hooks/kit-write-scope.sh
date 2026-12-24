@@ -18,9 +18,10 @@ set -u
 input="$(cat)"
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 
-# Extract file_path or notebook_path from the hook JSON without jq.
+# Extract file_path or notebook_path from the hook JSON without jq. Uses -E:
+# macOS sed has no \| in basic patterns, and an empty path would allow the write.
 path="$(printf '%s' "$input" | tr -d '\n' \
-  | sed -n 's/.*"\(file_path\|notebook_path\)"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\2/p' | head -n 1)"
+  | sed -nE 's/.*"(file_path|notebook_path)"[[:space:]]*:[[:space:]]*"([^"]*)".*/\2/p' | head -n 1)"
 
 if [ -z "$path" ]; then
   exit 0  # not a file write this hook understands
