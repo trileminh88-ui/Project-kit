@@ -4,6 +4,48 @@ A set of Claude skills for running software delivery in a shared Git repository:
 
 The kit is built in waves. Only the skills marked **Ready** in the catalog below are in this repository today. The rest are planned and will be added to their sub-kit folders as they are finished.
 
+**New here?** Follow [Try it](#try-it), or the [step-by-step guide in Vietnamese](HUONG-DAN-DUNG-THU.md) for people who do not use a terminal every day.
+
+## Try it
+
+Set up a throwaway project on your machine and let the kit work on a fictional brief.
+
+**You need** a paid Claude plan (or a Console account), [Claude Code](https://code.claude.com/docs/en/setup) in the terminal or the [desktop app](https://code.claude.com/docs/en/desktop-quickstart), and Git. On Windows, run the commands in Git Bash, which comes with [Git for Windows](https://git-scm.com/downloads/win).
+
+**1. Install** the kit into a new project folder next to the clone:
+
+```bash
+git clone https://github.com/trileminh88-ui/project-kit.git
+git init kit-trial
+cd kit-trial
+../project-kit/install.sh --agents core ba
+cp ../project-kit/examples/try-it/brief.md .
+```
+
+**2. Open** `kit-trial` in Claude Code: run `claude` there, or choose the folder in the desktop app's Code tab. Accept the trust prompt if one appears. Type `/` and check that `project-kit` is listed.
+
+**3. Initialize**:
+
+```text
+/project-kit init
+```
+
+Confirm the folder, then answer: project "Meeting room booking", internal work, `solo`, phase `discovery`, source `brief.md`. "Not known yet" is a valid answer; it becomes an open question. Nothing is written until you accept the summary.
+
+**4. Continue**, one request at a time:
+
+| Say | What happens |
+|---|---|
+| `Confirm the context with me` | Goes through the extracted items with you. Approve the scope (CTX-02) before writing stories |
+| `/project-kit` | Shows where the project stands and the next action |
+| `Write the user story and AC for booking a room` | A user story with acceptance criteria, based on the approved scope. Gaps are marked, not filled in |
+
+**What to look for:** the brief contradicts itself on how far ahead a room can be booked. The kit should report the conflict and ask, not pick a value.
+
+**Clean up:** delete `kit-trial` and the clone. These steps install nothing elsewhere.
+
+For a real project, use that project's own **private** repository. One person runs init and pushes; the others clone that repository and do not init again. Never put real project documents or client names in this public repository, including its issues.
+
 ## Status
 
 **Kit version 0.2.2** (see [CHANGELOG](CHANGELOG.md)). Pre-1.0: the marker format and skill outputs may still change between minor versions.
@@ -66,6 +108,8 @@ install.sh     copies sub-kits or single skills into a Claude Code skills folder
 VERSION        kit version
 CHANGELOG.md   kit and skill version history
 REFERENCES.md  sources of each skill
+examples/try-it/        fictional brief to try the kit with (not installed)
+HUONG-DAN-DUNG-THU.md   step-by-step trial guide in Vietnamese
 ```
 
 Each skill is a self-contained folder with a `SKILL.md` and, when it needs them, `references/` files that it reads on demand. Install the whole folder.
@@ -74,10 +118,10 @@ Each skill is a self-contained folder with a `SKILL.md` and, when it needs them,
 
 ### Claude Code
 
-Clone the repository, then install what you need:
+Clone the repository, then install what you need. Run `install.sh` from the root of your project, not from the clone. On Windows, use Git Bash.
 
 ```bash
-git clone <this-repo-url> project-kit
+git clone https://github.com/trileminh88-ui/project-kit.git project-kit
 cd /path/to/your/project
 /path/to/project-kit/install.sh core ba          # into ./.claude/skills (this project only)
 /path/to/project-kit/install.sh --global core    # into ~/.claude/skills (all projects)
@@ -92,16 +136,16 @@ Or copy a skill folder by hand, for example `kits/ba/write-user-story/` to `.cla
 Install with `--link` to symlink the skills to your clone instead of copying them. A later `git pull` in the clone then updates every installed skill, with nothing to reinstall:
 
 ```bash
-git clone <this-repo-url> ~/project-kit
+git clone https://github.com/trileminh88-ui/project-kit.git ~/project-kit
 ~/project-kit/install.sh --global --link core ba   # once
 cd ~/project-kit && git pull                       # whenever the kit changes
 ```
 
-New skills added to a sub-kit after you installed it are not linked automatically: run the same `install.sh --link` command again after a pull that adds skills (the CHANGELOG lists them). Without `--link`, skills are copied, and you rerun `install.sh` after each pull.
+New skills added to a sub-kit after you installed it are not linked automatically: run the same `install.sh --link` command again after a pull that adds skills (the CHANGELOG lists them). Without `--link`, skills are copied, and you rerun `install.sh` after each pull. On Windows, use the copy: Git Bash does not create real symlinks by default.
 
 ### Claude apps (claude.ai, desktop)
 
-Zip a skill folder (the folder containing `SKILL.md`, with its `references/` folder) and upload it under Settings > Capabilities > Skills. Agents and hooks are Claude Code only.
+Zip a skill folder (the folder containing `SKILL.md`, with its `references/` folder) and upload it from **Plugins** in the sidebar: **Add > Upload plugin** (in the earlier layout, **Customize > Skills > + > Create skill > Upload a skill**). Code execution must be on. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Skills marked **Standalone** in the catalog suit this best; agents and hooks are Claude Code only.
 
 ### Agents (Claude Code)
 
@@ -114,6 +158,8 @@ Run in the project repository, then commit `.claude/agents` and `.claude/hooks` 
 This installs the skills plus `kit-lead` (read-only coordinator) and `kit-ba` (writes only in `docs/requirements/` and `docs/design/`). Accept Claude Code's workspace trust prompt so the write-scope hooks run. If the project's marker uses other paths, update the hook arguments in `.claude/agents/kit-ba.md`.
 
 ### Install by role
+
+Only `core` and `ba` contain skills today. The other sub-kits are planned: `install.sh` accepts them, prints "has no skills yet" and installs the rest. Rerun it when their wave is released.
 
 | Role | Install |
 |---|---|
