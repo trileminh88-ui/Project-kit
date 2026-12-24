@@ -4,6 +4,6 @@ Skills for this sub-kit are added here as they are built. The root [README](../.
 
 | Skill | Status | Notes |
 |---|---|---|
-| `raid-log` | Planned (wave 2) | Risks, assumptions, issues, decisions. ADR format from Agent Skills is reference |
+| [`raid-log`](raid-log/SKILL.md) | **Ready** 0.1.0 | Risks, assumptions, issues, dependencies, decisions with details (ADR), waivers, bugs accepted for a release, risk review |
 | `raci` | Planned (wave 2) | RACI matrix, flags missing or duplicate A; keeps the communication plan and escalation table |
 | `cr-assessment` | Planned (wave 2) | Change request scope, impact, effort, timeline |

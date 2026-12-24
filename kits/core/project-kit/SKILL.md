@@ -2,7 +2,7 @@
 name: "project-kit"
 description: "Set up, update, verify and route the software-development project kit in a shared Git repository. Use for /project-kit init, update, plan (delivery roadmap), trace (requirement-to-release traceability), index (optional RAG knowledge index), verify or status, or to pick the next kit skill where a .project-kit.yml marker exists."
 metadata:
-  version: "0.12.0"
+  version: "0.12.1"
 ---
 
 # Project Kit
@@ -343,7 +343,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 2. **Layout**: every path in `paths` resolves; kit documents exist. Kit content outside the configured folders is Info.
 3. **Approvals**: rebuild the registry from `approval` events (latest per section wins). Every event points to an existing section or item. Inline status matches the registry. A stored checksum that no longer matches means the approved text was edited after approval (Blocker). An approver who is not the RACI `A` for that section is a Warning.
 4. **RACI**: `team` mode: each activity has exactly one `A` (missing or two is a Blocker) and at least one `R`; every role used has a person; every person's roles are in `roles_in_use`. `solo` mode: only check that client sign-off activities name a `client-approver` when the project is client work.
-5. **RAID and communication**: the communication plan exists when the marker has `paths.communication`; every escalation row has a person or a held role in `To` and a response time (Warning); every client-side decision maker in CTX-03 is in the audience of at least one `COM` row (Info). Every open risk and issue has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider.
+5. **RAID and communication**: the communication plan exists when the marker has `paths.communication`; every escalation row has a person or a held role in `To` and a response time (Warning); every client-side decision maker in CTX-03 is in the audience of at least one `COM` row (Info). Every risk and issue with `State: Active` has an owner, rating and next review or due date. Flag overdue items. Decisions have a date and decider, and each `Confirmed` one has an `approval` event `raid#DEC-xx`. A log without `State` columns is from an earlier kit version (Info): `raid-log` adds them.
 6. **Open questions**: each has an owner and raised date. Flag questions older than 14 days and answered questions not yet reflected in the documents.
 7. **Tools and automation**: connector available in this session; optional read-only probe. Flag `last_checked: null` and `system: tbd` for categories the current phase needs, and `management.system: tbd` from `delivery` on. From `delivery` on, a work item kind set to `tracker` in `work_items` needs a reachable tracker connector (Warning) and ticket type names (Info). Installed triggers match `automation` in the marker; the write-back channel is the approved one.
 8. **Sub-kits, companions and agents**: for the current user, list skills of their sub-kits that are not installed, and optional skills recorded in the marker that are no longer installed (Info). For each agent in `.claude/agents/`: it is in the registry, its write-scope hook arguments match the marker `paths` of its registry `writes` (Warning), and `.claude/hooks/kit-write-scope.sh` exists (Blocker if missing).
@@ -377,7 +377,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | PRD | `prd-writer` |
 | Epic (skip for small features: PRD → US) | `epic-writer` |
 | User story, AC, US/AC review | `write-user-story` |
-| Risk, issue, assumption, dependency, decision | `raid-log` |
+| Risk, issue, assumption, dependency, decision, waiver, ADR, risk review, bug accepted for a release | `raid-log` |
 | Responsibilities, who approves what | `raci` |
 | Communication plan, who informs whom, escalation path | `raci`, or `project-kit update` while it is not installed |
 | Change request, scope change, bug caused by a missing requirement | `cr-assessment` |

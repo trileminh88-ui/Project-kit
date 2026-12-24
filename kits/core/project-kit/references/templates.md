@@ -20,11 +20,13 @@ Every section and item has a stable ID. Never reuse a deleted ID. Each item show
 
 **RAID log** (`docs/governance/raid.md`): one table per type, ID prefixes `RSK`, `ASM`, `ISS`, `DEP`, `DEC`.
 
-- Risks: `ID | Risk | Category | Impact (H/M/L) | Likelihood (H/M/L) | Response (avoid / reduce / transfer / accept) | Mitigation | Trigger | Owner | Next review | Status | Source`
-- Assumptions: `ID | Assumption | Owner | Validate by | Status | Source`
-- Issues: `ID | Issue | Impact | Owner | Due | Status | Source`
-- Dependencies: `ID | Dependency | On whom / what | Needed by | Owner | Status | Source`
-- Decisions: `ID | Decision | Decided by | Date | Rationale | Source`
+- Risks: `ID | Risk | Category | Impact (H/M/L) | Likelihood (H/M/L) | Response (avoid / reduce / transfer / accept) | Mitigation | Trigger | Owner | Next review | Status | Source | State`
+- Assumptions: `ID | Assumption | If wrong | Owner | Validate by | Status | Source | State`
+- Issues: `ID | Issue | Impact | Action | Owner | Due | Status | Source | State`
+- Dependencies: `ID | Dependency | On whom / what | Needed by | Owner | Status | Source | State`
+- Decisions: `ID | Decision | Decided by | Date | Rationale | Status | Source | State`
+
+`Status` says whether the entry is agreed (`Proposed`, `Confirmed`, `Open`); `State` says where it stands (`Active` for a new item, `Pending` for a new decision). The full list of states, the rating and the decision details are in the `raid-log` skill.
 
 First risk list at init: go through the categories scope, schedule, people and capacity, client dependencies, third parties and integrations, data and security, legal and compliance, technology, commercial, handover. Write a risk only when a source or a person gives a reason for it; rating, response and owner are proposed for the PM to confirm. A category with nothing in the sources becomes one question to the PM, not an invented risk. Commercial risks carry no amounts.
 

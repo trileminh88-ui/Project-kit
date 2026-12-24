@@ -4,7 +4,20 @@ All notable changes to the kit. The kit version is in [VERSION](VERSION); each s
 
 ## [Unreleased]
 
-Wave 1 skills, collected here until the next kit release.
+Wave 1 skills and the first wave 2 skill, collected here until the next kit release.
+
+### `raid-log` 0.1.0 (new, governance)
+
+- Keeps risks, assumptions, issues, dependencies and decisions in `paths.raid`: log new items and handoffs, record decisions, review, and a read-only check. Drafts the first list for `/project-kit init`.
+- Sorts what belongs in the log and what goes to the tracker, the open questions or a change request, and links items that turn into something else (a risk that happens becomes an issue).
+- An assumption needs a source or a person who may decide behind it, and never closes an `Open` item of the context, analysis or PRD.
+- Decisions count only when the person with the right took them, with an `approval` event `raid#DEC-xx` and a checksum. Technical decisions get a details block (ADR). Waivers name the rule, the risk and how long they hold.
+- Bugs accepted for a release: one decision per release and one issue per bug with its ticket key, handed over as known issues. The QA side follows in wave 4.
+
+### `project-kit` 0.12.1
+
+- RAID template: new last column `State` (where the item stands) beside `Status` (whether it is agreed), `If wrong` for assumptions, `Action` for issues, `Status` for decisions. Logs from earlier versions stay valid; `raid-log` adds the columns after confirmation.
+- Verify reads `State` and checks the approval event of confirmed decisions. Route sends waivers, ADRs, risk reviews and accepted bugs to `raid-log`.
 
 ### `system-analysis` 0.1.0 (new, ba)
 

@@ -21,7 +21,7 @@ registry_version: 1
 sub_kits:
   core:
     skills:
-      project-kit:       { wave: 1, status: ready, version: 0.12.0 }
+      project-kit:       { wave: 1, status: ready, version: 0.12.1 }
       project-context:   { wave: 1, status: ready, version: 0.1.0 }
   ba:
     skills:
@@ -33,7 +33,7 @@ sub_kits:
       glossary-builder:  { wave: 5, status: planned }
   governance:
     skills:
-      raid-log:          { wave: 2, status: planned }
+      raid-log:          { wave: 2, status: ready, version: 0.1.0 }
       raci:              { wave: 2, status: planned }
       cr-assessment:     { wave: 2, status: planned }
   dev:
