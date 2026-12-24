@@ -22,3 +22,16 @@ fi
 
 echo "This repository is a kit project: ${name:-unnamed}, phase ${phase:-unknown}, ${open_props} open configuration proposal(s)."
 echo "Before other work, run the project-kit status (route) step: show the next action from the phase gate and any gate gaps, in at most five lines."
+
+# RAID items proposed by team members that the PM has not answered yet (raid-log).
+open_raid=0
+for f in "$root"/.project-kit/log/*-raid-proposal.yml; do
+  [ -f "$f" ] || continue
+  grep -q '^status:[[:space:]]*open' "$f" || continue
+  b="$(basename "$f")"
+  grep -lq "^closes:[[:space:]]*\"\{0,1\}$b" "$root"/.project-kit/log/*-raid-proposal.yml 2>/dev/null || open_raid=$((open_raid + 1))
+done
+if [ "$open_raid" -gt 0 ]; then
+  echo "${open_raid} RAID proposal(s) wait for the PM."
+fi
+exit 0

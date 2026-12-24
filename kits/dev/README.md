@@ -68,7 +68,7 @@ Lifecycle phases follow the upstream site: Define, Plan, Build, Verify, Review, 
 | Ship | `git-workflow-and-versioning` | Use | Commits and branches, within the project's `branching` settings in the marker |
 | Ship | `observability-and-instrumentation` | Use | Logging, metrics and tracing as code is built |
 | Ship | `deprecation-and-migration` | Use | Removing or migrating code |
-| Ship | `documentation-and-adrs` | Use, Reference | API and inline docs: Use. ADRs: reference for the planned `raid-log` (governance) |
+| Ship | `documentation-and-adrs` | Use, Reference | API and inline docs: Use. ADRs: reference for `raid-log` (governance), which keeps the decision record |
 | Ship | `ci-cd-and-automation` | Reference | For the planned `cicd-pipeline` (devops, wave 6) |
 | Ship | `shipping-and-launch` | Reference | For the planned release skills (wave 6) |
 

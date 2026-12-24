@@ -143,7 +143,7 @@ When someone who is not a config owner asks for a configuration change, `project
 ```
 
 ```yaml
-type: approval | history | config-proposal | phase-change
+type: approval | history | config-proposal | phase-change | raid-proposal
 on: YYYY-MM-DD
 by: ""                       # person name from people
 # approval
@@ -161,6 +161,7 @@ closes: ""                   # on a closing event: file name of the proposal it 
 from: discovery
 to: delivery
 gate: G1                     # gate ID from references/lifecycle-gates.md
+# raid-proposal: a RAID item proposed to the PM, and the PM's answer; fields in the raid-log skill, references/follow-up.md
 ```
 
 - The latest `approval` event per `section` wins. A re-approval is a new event.

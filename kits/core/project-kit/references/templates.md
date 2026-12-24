@@ -20,17 +20,19 @@ Every section and item has a stable ID. Never reuse a deleted ID. Each item show
 
 **RAID log** (`docs/governance/raid.md`): one table per type, ID prefixes `RSK`, `ASM`, `ISS`, `DEP`, `DEC`.
 
-- Risks: `ID | Risk | Category | Impact (H/M/L) | Likelihood (H/M/L) | Response (avoid / reduce / transfer / accept) | Mitigation | Trigger | Owner | Next review | Status | Source`
-- Assumptions: `ID | Assumption | Owner | Validate by | Status | Source`
-- Issues: `ID | Issue | Impact | Owner | Due | Status | Source`
-- Dependencies: `ID | Dependency | On whom / what | Needed by | Owner | Status | Source`
-- Decisions: `ID | Decision | Decided by | Date | Rationale | Source`
+- Risks: `ID | Risk | Category | Impact (H/M/L) | Likelihood (H/M/L) | Response (avoid / reduce / transfer / accept) | Mitigation | Trigger | Owner | Next review | Status | Source | State`
+- Assumptions: `ID | Assumption | If wrong | Owner | Validate by | Status | Source | State`
+- Issues: `ID | Issue | Impact | Action | Owner | Due | Status | Source | State`
+- Dependencies: `ID | Dependency | On whom / what | Needed by | Owner | Status | Source | State`
+- Decisions: `ID | Decision | Decided by | Date | Rationale | Status | Source | State`
+
+`Status` says whether the entry is agreed (`Proposed`, `Confirmed`, `Open`); `State` says where it stands (`Active` for a new item, `Pending` for a new decision). The full list of states, the rating and the decision details are in the `raid-log` skill.
 
 First risk list at init: go through the categories scope, schedule, people and capacity, client dependencies, third parties and integrations, data and security, legal and compliance, technology, commercial, handover. Write a risk only when a source or a person gives a reason for it; rating, response and owner are proposed for the PM to confirm. A category with nothing in the sources becomes one question to the PM, not an invented risk. Commercial risks carry no amounts.
 
 **Communication plan** (`docs/governance/communication.md`, marker path `communication`). Approver: the `A` of client communication.
 
-- Communication matrix, `COM-xx`: `ID | What | Purpose | Audience (CTX-03 items) | Prepared by | Approved before sending by | Channel | Frequency or trigger | Status | Source`. Start with: internal team sync, client progress meeting, status report, meeting recap, requests for approval, change requests, release and UAT announcements, incident notice.
+- Communication matrix, `COM-xx`: `ID | What | Purpose | Audience (CTX-03 items) | Prepared by | Approved before sending by | Channel | Frequency or trigger | Status | Source`. Start with: internal team sync, RAID review (propose weekly; the PM decides), client progress meeting, status report, meeting recap, requests for approval, change requests, release and UAT announcements, incident notice.
 - Escalation table, `ESC-xx`: `ID | Trigger | Level | From | To | Respond within | Channel | If no answer | Status | Source`. One row per level. Cover at least: PM and PO cannot decide or disagree, a client answer is overdue, scope or contract dispute, a date at risk, Blocker or Critical bug, security or data incident.
 - Rules: who may speak to the client on scope, dates and money; the language used with the client; what stays internal.
 
