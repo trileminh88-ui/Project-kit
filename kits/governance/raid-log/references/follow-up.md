@@ -36,6 +36,10 @@ The PM picks a row, discusses it with the team or the agent, and decides. The re
 6. Tickets to create
 7. Next step
 
+**With a keyword.** A message that starts with `RAID:` (or `Risk:`, `Assumption:`, `Issue:`, `Dependency:`, `Decision:`) marks what the team wants kept. Used on its own, it is one candidate. Used at the end of a discussion ("RAID: collect this thread"), it covers that thread only, up to that message: show the summary above, one line per item with its type. The keyword asks for a proposal; it does not approve anything, and messages without it are not collected.
+
+A thread bot in the team chat uses the same keyword and the same summary. Until the project has one, somebody pastes or links the thread to the agent.
+
 A point nobody agreed on is a candidate item or a question, not a decision. Decisions and dates from minutes are checked against the transcript or recording when there is one.
 
 ## Proposals and the PM's answer

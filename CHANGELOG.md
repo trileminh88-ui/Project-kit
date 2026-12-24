@@ -11,6 +11,7 @@ Wave 1 skills and the first wave 2 skill, collected here until the next kit rele
 - **One RAID table for the team**, shown on request with the action status read from the tracker at that moment; what needs the PM comes first.
 - **Items from discussions and agent chats**: the agent offers to propose what it hears. Items from other roles wait as `raid-proposal` events until the PM accepts, changes or rejects them with a reason, visible to everyone.
 - **Questions the statement first**: is it a risk, an issue, a known event or a question, and what is the cause in this project? Says so and rewrites it; the person or the PM has the last word.
+- **`RAID: <text>`**: nobody has to know the type; the agent sorts it, says why, and checks a named type (`Risk: ...`) the same way. At the end of a discussion the keyword collects that thread only.
 - **Asks for what is missing**: up to five questions per item (impact, likelihood, response, owner, trigger, ...), each with a suggested answer and its reason.
 - **Actions and follow-up**: one to three suggested actions per item; the chosen ones become tickets in the tracker. The review reads them and suggests the next step. A finished ticket does not close a risk.
 - **Contract scan**: where contracts, SOWs and annexes usually hold risks, dependencies and assumptions, by kind of contract; only for the PM or people allowed to see it, no amounts in the log.
