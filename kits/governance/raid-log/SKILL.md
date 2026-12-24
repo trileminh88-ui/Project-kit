@@ -87,14 +87,25 @@ One statement can lead to more than one item. Write them separately and link the
 
 ## 6. Log
 
-View, proposals, answers and items from discussions follow `references/follow-up.md`; contract material follows `references/contract-guide.md`. When the user is not the PM, steps 1 to 5 are the same, and step 6 writes a proposal instead of an item.
+View, proposals, answers and items from discussions follow `references/follow-up.md`; contract material follows `references/contract-guide.md`. When the user is not the PM, steps 1 to 6 are the same, and step 7 writes a proposal instead of an item.
 
 1. **Collect.** From a handoff block, take the lines "For RAID". From notes, a transcript or an existing sheet, extract the candidates with their location. For a statement from the user, the source is the person and the date.
 2. **Compare with the log.** The same cause and effect as an existing item is an update of that item. When it looks alike but is not clearly the same, show both and ask.
 3. **Write each item in one or two sentences.** Risk: cause, event, effect ("Because the API contract is not agreed, the integration may start late, which moves UAT"). Issue: what is happening since when, and its effect. Dependency: what exactly, from whom, needed for what. End with `Affects:` and the kit IDs touched, such as `REQ-03` or `DEL-02`, when they are known.
-4. **Propose the rest**: rating, response, mitigation, trigger, owner, dates. Mitigation is something a person can do and check; "monitor closely" is not. A date a source gives is used as it is; a proposed date says so.
-5. **Show the list** in one table: new, changed, and left out with the reason (belongs to the tracker, the open questions or a change request; confidential). At most ten items at a time, highest rating first. The user confirms, corrects or drops each one, and clear items together.
-6. **Write** (section 9), then suggest actions for the confirmed items and offer the notice to the people concerned. Items the PM saw but did not decide can be written as `Proposed` when the PM agrees, so that nothing is lost.
+4. **Ask for what is missing, with a suggestion for each point.** First take what the kit already knows (calendar, plan, contract dates, RACI) and look up public facts, with their source. Then ask in one message, at most five questions per item, only those that change the entry. Every question comes with a suggested answer and its reason, so that "agree" is enough. The person may skip any question; the point then stays `(proposed)` or `To be set`.
+
+   | Type | Ask about |
+   |---|---|
+   | Risk | What is hit and how badly (impact) · how likely, and why · response and first action · owner · the sign that it is happening (trigger) |
+   | Issue | Effect now · what is already being done · who solves it, by when |
+   | Dependency | Who delivers, to whom · needed by which date · what waits for it |
+   | Assumption | Who said to work on it · what if it is wrong · who validates it, by when |
+   | Decision | Options considered · reason · who decided, and may they |
+
+   A certain event is not the risk. "Tết is in February" is a fact for the calendar; the risk is what the plan does not cover because of it.
+5. **Fill in the rest as proposals**: rating, response, mitigation, trigger, owner, dates. Mitigation is something a person can do and check; "monitor closely" is not. A date a source gives is used as it is; a proposed date says so.
+6. **Show the list** in one table: new, changed, and left out with the reason (belongs to the tracker, the open questions or a change request; confidential). At most ten items at a time, highest rating first. The user confirms, corrects or drops each one, and clear items together.
+7. **Write** (section 9), then suggest actions for the confirmed items and offer the notice to the people concerned. Items the PM saw but did not decide can be written as `Proposed` when the PM agrees, so that nothing is lost.
 
 **Draft for init.** Go through the categories in `references/raid-template.md` once. Write only what the sources support; list the categories without anything as one question to the PM.
 
