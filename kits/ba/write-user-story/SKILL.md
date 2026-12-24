@@ -102,4 +102,4 @@ Applies when the user wants the output filled in somewhere instead of returned i
 
 ## 9. Before delivery
 
-Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply. In a kit project, end with the handoff block of the kit contracts. When the next step belongs to another person, offer to send the handoff through `/project-kit handoff`; the reply alone does not notify anyone.
+Check source coverage, story boundaries, AC IDs and word limits, coverage gaps, duplicated rules, permissions, source links and UI Max Length. List open questions at the end of the reply. In a kit project, end with the handoff block of the kit contracts. When the next step belongs to another person, offer `/project-kit handoff`: it creates or finds the next work item in the tracker and assigns it; the reply alone does not notify anyone.

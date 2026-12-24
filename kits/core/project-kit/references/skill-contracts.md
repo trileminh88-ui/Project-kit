@@ -11,9 +11,9 @@ Contracts of planned skills are the target interface. A skill confirms or amends
 3. **Read inputs from the marker `paths`**, never from hardcoded folders.
 4. **Write only to its `writes` paths.** Anything else (RAID items, open questions, glossary terms found on the way) is returned as a handoff, not written.
 5. **Keep IDs stable** and use the ID prefixes below. Never reuse a deleted ID.
-6. **Tickets, not files, for work items.** Where `work_items` says `tracker`, the skill creates or updates tickets of the configured type through the tracker connector, after the user confirms the list. Each ticket records the kit IDs it covers in `kit_id_field`. Without a reachable connector, write an import file (CSV) in the skill's folder for the user to import, and say so. The ticket key becomes the item's ID.
+6. **Tickets, not files, for work items.** Where `work_items` says `tracker`, the skill creates or updates tickets of the configured type through the tracker connector, after the user confirms the list. Each ticket records the kit IDs it covers in `kit_id_field`. Without a reachable connector, write an import file (CSV) in the skill's folder for the user to import, and say so. The ticket key becomes the item's ID. Documents, epics and stories keep their kit ID and also have an item in the tracker for owner and progress (`references/handoffs.md`).
 7. **Record events** in the state log (marker schema reference): `approval` when someone approves a section, `history` for each write.
-8. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step. When the next step belongs to another person, offer to send it (`references/handoffs.md`): the receiver is notified in the tracker and answers `accepted` or `returned`. A skill that starts on documents handed to the current user asks for that answer first.
+8. **End with a handoff block** in the reply, so the user or `kit-lead` can chain the next step. When the next step belongs to another person, offer the handoff (`references/handoffs.md`): the finished item is closed, the next item is created when none exists, and its owner accepts or returns it in the tracker.
 
 ```text
 Handoff

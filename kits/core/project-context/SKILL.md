@@ -185,4 +185,4 @@ Handoff
 - Next: <skill> because <gate G1 criterion or reason>
 ```
 
-Leave out empty lines except `Wrote`, `Status` and `Next`. If `raid-log` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`. When the next step belongs to another person, offer to send the handoff through `/project-kit handoff`; the reply alone does not notify anyone.
+Leave out empty lines except `Wrote`, `Status` and `Next`. If `raid-log` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`. When the next step belongs to another person, offer `/project-kit handoff`: it creates or finds the next work item in the tracker and assigns it; the reply alone does not notify anyone.

@@ -79,12 +79,13 @@ management:                           # where the team manages work; asked at in
   system: tbd                         # jira | github | gitlab | azure-devops | trello | plane | taiga | git-only | other | tbd
   notes: ""                           # e.g. Jira for stories and bugs, GitHub for code review
 work_items:                           # where each kind of work item is the record; "tracker" means tools.tracker
-  stories: repo                       # repo (document is the source; a ticket may mirror it and link back) | tracker
+  stories: repo                       # where the text lives: repo (its ticket carries owner, backlog and progress and links back) | tracker
   tasks: tracker                      # tracker | repo (paths.dev_tasks)
   test_cases: tracker                 # tracker | repo (git-only teams; paths.qa)
   bugs: tracker                       # tracker | repo (git-only teams; paths.qa)
   uat_items: repo                     # repo (client sign-off sheet) | tracker
-  ticket_types: { story: "", task: "", test_case: "", bug: "", handoff: "" }   # type names as the tracker calls them
+  ticket_types: { document: "", epic: "", story: "", task: "", test_case: "", bug: "" }   # type names as the tracker calls them
+  status_names: { todo: "", in_progress: "", review: "", done: "" }   # names on the team's board; see handoffs.md
   kit_id_field: ""                    # where a ticket records kit IDs: label | custom field name | description line
 automation:                           # chosen at init from references/automation.md; off until the user picks
   option: none                        # an option ID from references/automation.md, or none
@@ -161,7 +162,7 @@ closes: ""                   # on a closing event: file name of the proposal it 
 from: discovery
 to: delivery
 gate: G1                     # gate ID from references/lifecycle-gates.md
-# handoff: fields and states in references/handoffs.md
+# handoff: only for git-only projects, fields in references/handoffs.md; with a tracker its own log is the record
 ```
 
 - The latest `approval` event per `section` wins. A re-approval is a new event.

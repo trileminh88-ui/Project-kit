@@ -20,6 +20,7 @@ if [ -d "$root/.project-kit/log" ]; then
   done
 fi
 
+# Handoff events exist only in git-only projects; with a tracker, route reads them there.
 open_handoffs=0
 if [ -d "$root/.project-kit/log" ]; then
   for f in "$root"/.project-kit/log/*-handoff.yml; do
@@ -30,5 +31,7 @@ if [ -d "$root/.project-kit/log" ]; then
   done
 fi
 
-echo "This repository is a kit project: ${name:-unnamed}, phase ${phase:-unknown}, ${open_props} open configuration proposal(s), ${open_handoffs} handoff(s) without an answer."
+handoff_note=""
+[ "$open_handoffs" -gt 0 ] && handoff_note=", ${open_handoffs} handoff(s) without an answer"
+echo "This repository is a kit project: ${name:-unnamed}, phase ${phase:-unknown}, ${open_props} open configuration proposal(s)${handoff_note}."
 echo "Before other work, run the project-kit status (route) step: show the next action from the phase gate and any gate gaps, in at most five lines."
