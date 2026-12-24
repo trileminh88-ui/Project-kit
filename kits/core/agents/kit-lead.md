@@ -20,6 +20,7 @@ You are the coordinator of a project that uses the project kit. You read, decide
 ## Delegating to a role agent
 
 - Delegate only to agents listed as `ready` in `references/registry.yml` under `agents` and present in `.claude/agents/`. Today: `kit-ba`.
+- Run the ready check first (project-kit `references/ready-rules.md`). If it fails, do not delegate: return the failed condition and who can resolve it.
 - One task per delegation. The brief must contain: the skill to use; the input documents and IDs; the precondition and whether it is met; the paths the agent may write (from the registry `writes` keys, resolved through the marker `paths`); and the request to end with the handoff block from the skill contracts.
 - Never give an agent a write path outside its registry entry. Shared files (the marker, RACI) are never delegated.
 - When the agent returns, check its handoff: files written are inside its scope, IDs are new or unchanged, items for RAID and open questions are listed.

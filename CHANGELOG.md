@@ -43,9 +43,10 @@ Wave 1 skills, collected here until the next kit release.
 ### `project-kit` 0.14.0
 
 - **Work items and handoffs** (`references/handoffs.md`, command `/project-kit handoff`): every document, epic and story has an item in the tracker, created when missing. A handoff closes the finished item, creates or finds the next one, assigns it, and its owner accepts or returns it there. Before, a handoff was only text at the end of a reply.
+- **Ready rules** (`references/ready-rules.md`): for each step, when it may be handed over and what is created then. No epic or story before the PRD and its breakdown are approved; no task, code or test before the story and its AC are approved. Every skill and agent checks the approval in the repository before starting and stops when it is missing or the text has changed. The earlier exception ("continue with `Assumption`") no longer applies to `write-user-story` in a kit project.
 - The tracker's own log is the record of handoffs, and the tracker is the only source for progress. The repository keeps content and approvals. Only `git-only` projects record `handoff` events in the state log.
 - Route shows items waiting for the user first and progress per stage; verify adds check 18; approved breakdowns and plans can be turned into backlog items. The session-start hook counts unanswered handoffs in `git-only` projects.
-- New optional marker keys `work_items.status_names` and ticket types `document` and `epic`. Creating or changing tickets still waits for one confirmation of the list. Taiga added to the management systems and automation options.
+- New optional marker keys `work_items.status_names` (draft, ready, in progress, review, done) and ticket types `document` and `epic`. Creating or changing tickets still waits for one confirmation of the list. Taiga added to the management systems and automation options.
 - `project-context`, `system-analysis`, `prd-writer` and `write-user-story` (1.1.1) offer to send the handoff when the next step belongs to someone else.
 
 ### `project-kit` 0.13.0

@@ -85,7 +85,7 @@ work_items:                           # where each kind of work item is the reco
   bugs: tracker                       # tracker | repo (git-only teams; paths.qa)
   uat_items: repo                     # repo (client sign-off sheet) | tracker
   ticket_types: { document: "", epic: "", story: "", task: "", test_case: "", bug: "" }   # type names as the tracker calls them
-  status_names: { todo: "", in_progress: "", review: "", done: "" }   # names on the team's board; see handoffs.md
+  status_names: { draft: "", ready: "", in_progress: "", review: "", done: "" }   # names on the team's board; see handoffs.md
   kit_id_field: ""                    # where a ticket records kit IDs: label | custom field name | description line
 automation:                           # chosen at init from references/automation.md; off until the user picks
   option: none                        # an option ID from references/automation.md, or none

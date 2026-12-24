@@ -1,6 +1,6 @@
 # Work items and handoffs
 
-Reference for `project-kit`. The team sees its work in the tracker: what is waiting, who works on what, what is done. A handoff is a step on that board: one item is finished, the next one is created or found, and its owner takes it.
+Reference for `project-kit`. The team sees its work in the tracker: what is waiting, who works on what, what is done. A handoff is a step on that board: one item is finished, the next one is created or found, and its owner takes it. **When** a step may be handed over, and the check before anyone starts, are in `ready-rules.md`.
 
 | Where | What it holds |
 |---|---|
@@ -20,29 +20,30 @@ Every piece of work with an owner and a result has one item in the tracker.
 | Engineering task, test case, bug | As set in `work_items` | Kit IDs in `kit_id_field` |
 
 **When items are created**
+- at the moments in `ready-rules.md`, never earlier: no story item before its PRD and breakdown are approved
 - when a kit skill starts a document that has no item
-- when a breakdown or the delivery plan is approved: one item per approved epic or story, in the backlog. A backlog item is planned work, not started work
+- when a breakdown or the delivery plan is approved: one item per approved epic or story, as `draft`. A `draft` item is planned work that nobody executes yet
 - at a handoff, when the next piece of work has no item yet
 
 **How**
 1. Search the tracker first, by kit ID and then by title. An existing item is reused. Several matches: ask.
-2. Draft what is missing: type, title, parent or link, owner, status, kit ID, link to the document. A story that is not written yet has no `US` number: record the parent (`PRD-01`, `EP-02`) and add the number when the story is written.
+2. Draft what is missing: type, title, parent or link, owner, status, kit ID, link to the document, and for approved sources the state log file of the approval. A story that is not written yet has no `US` number: record the parent (`PRD-01`, `EP-02`) and add the number when the story is written.
 3. Show the whole list, new and changed items apart. One yes covers exactly this list. Unknown owners stay empty; never pick one silently.
 4. Create, read back, and report the ticket keys. After a failure, search again before retrying, so that nothing is created twice.
 
-**Status.** The kit uses four stages: `todo`, `in_progress`, `review`, `done`. `work_items.status_names` maps them to the names on the team's board; ask once, never guess. The team's own workflow and required fields win. A document item is `done` only when the document is approved. A story item is `done` when the story is delivered, not when its text is approved.
+**Status.** The kit uses five stages, defined in `ready-rules.md`: `draft`, `ready`, `in_progress`, `review`, `done`. `work_items.status_names` maps them to the names on the team's board; ask once, never guess. The board needs to tell `draft` from `ready`; when it has one column for both, agree on a label for `ready`. The team's own workflow and required fields win. A document item is `done` only when the document is approved. A story item is `done` when the story is delivered, not when its text is approved.
 
 ## Handoff
 
 Send one when the next step belongs to another person. For the same person, or in `solo` mode, move the item and go on.
 
-1. **Check the finished work**: the precondition of the receiving skill in `references/skill-contracts.md`, approvals, open questions that touch it. Something incomplete is handed over only when the sender says so and why.
+1. **Check the finished work** against its row in `ready-rules.md`. When the source is not approved, there is no handoff: say what is missing. Gaps that do not touch the receiver's work are named in the comment.
 2. **Choose the item.**
 
    | Situation | Item |
    |---|---|
-   | The same thing moves on (story `US-04` from BA to development to QA) | Same item: new owner, status `todo` or the column the team uses for the next role |
-   | The result starts other work (PRD to stories, analysis to PRD) | Finished item to `done`. Next item found or **created**, linked to the finished one, status `todo` |
+   | The same thing moves on (story `US-04` from BA to development to QA) | Same item: new owner, status `ready` or the column the team uses for the next role |
+   | The result starts other work (PRD to stories, analysis to PRD) | Finished item to `done`. Next item found or **created**, linked to the finished one, status `ready` or `draft` as the row says |
 
    Several items for one receiver (six stories of one PRD) are one handoff: each item gets its owner, and the comment goes once, on the parent epic or the first item, and lists the others.
 3. **Find the receiver**: the RACI `R` for the next activity, else the person in `people` with that role. None or several: ask.
@@ -58,6 +59,7 @@ Comment on the next item (language of the ticket):
 ```text
 Handoff: <sender> (<role>) → <receiver> (<role>)
 Result: <kit IDs, link to each document at the commit>
+Approved: <state log file, approver, date>
 Please: <what to do>
 Known gaps: <or "none">
 To accept, move this item to <in_progress name>. To return it, comment the reason and assign it back.
@@ -70,12 +72,12 @@ When people outside the team can read the tracker, leave out internal gaps and r
 | Answer | In the tracker |
 |---|---|
 | Accepted | The receiver moves the item to `in_progress`, or comments that they take it. A comment on a handoff of several items accepts all of them; they are started one by one |
-| Returned | The receiver comments the reason and assigns the item back; it returns to `todo`, and the finished item is reopened when its document has to change |
+| Returned | The receiver comments the reason and assigns the item back; it returns to `draft`, and the finished item is reopened when its document has to change |
 | No answer | Still waiting. Silence, or a move made by an automation, is not an acceptance |
 
 - Accepting means "I have what I need to start". It approves nothing.
-- The kit can prepare the check for the receiver: the documents open, the precondition holds, what changed since the handed-over commit. The receiver decides, and the kit updates the item after their yes.
-- A document that changes after the handoff gets a new comment on the open item that names what changed and the new commit.
+- The kit can prepare the check for the receiver: the documents open, the ready check passes, what changed since the handed-over commit. The receiver decides, and the kit updates the item after their yes.
+- A document that changes after the handoff: `ready-rules.md`, "When a source changes".
 - Only a person hands over, accepts or returns. An agent may prepare the list and the comment.
 
 ## Follow up and progress

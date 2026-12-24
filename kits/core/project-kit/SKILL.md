@@ -20,6 +20,7 @@ Reference files, read when the step needs them:
 | `references/lifecycle-gates.md` | Phases, gates G1 to G5, next-action rules, knowledge capture K1 to K8 |
 | `references/skill-contracts.md` | Rules for every kit skill, ID prefixes, per-skill contracts and handoff block |
 | `references/templates.md` | Templates for context, RAID, RACI, communication plan, delivery plan, open questions |
+| `references/ready-rules.md` | When each step may be handed over, what is created then, and the check before anyone starts |
 | `references/handoffs.md` | Work items in the tracker: creating them, handing over to the next person, answers, progress |
 | `references/knowledge-index.md` | Optional RAG knowledge index |
 | `references/automation.md` | Triggers by management system (Jira, GitHub, GitLab, Trello, ...) |
@@ -60,6 +61,7 @@ The kit is active only when a marker file `.project-kit.yml` with `type: softwar
 - **Configuration belongs to its owners.** Only people listed in `config_owners` change configuration keys (`references/marker-schema.md`): enabled sub-kits, people and roles, paths, tools, environments, management and automation. The person who runs init is the first config owner. When anyone else asks for a configuration change, record a `config-proposal` event and name the owners; do not edit the marker. Where the repository host supports it, init offers a `CODEOWNERS` entry so that the host enforces this rule on `.project-kit.yml`.
 - **The organization defines the kit.** Sub-kits, skills, roles and agents come from `references/registry.yml`. A project enables a subset. Anything outside the registry is added only through tailoring (`references/tailoring.md`): analyzed and approved first, then built as an `x-` extension beside the kit. Tailoring never changes marker keys, layout, ID prefixes, gates, contracts or guardrails.
 - **Agents work inside a write scope.** A role agent writes only to the paths of its registry entry and returns everything else as a handoff (section 14).
+- **Nobody executes a draft.** Stories, tasks, code, tests and releases start only from an approved source. Before starting, every skill and agent runs the ready check in `references/ready-rules.md` against the repository; the status in the tracker alone is not enough.
 - **Work items live in the tracker.** The tracker shows the backlog, who works on what and what is done, and is the source for progress reports (`references/handoffs.md`). Documents, epics and stories have an item there too; their text stays in the repository. Test cases, bugs and engineering tasks are tickets in the team's tracker (Jira, Taiga, Trello, Plane, GitHub or GitLab Issues, Azure DevOps, ...), as set in the marker `work_items`. The repository keeps the documents that define and govern them (requirements with AC, test strategy, RTM, reports). Tickets carry the kit IDs they implement or test, so trace can link them. Creating or changing tickets waits for confirmation; a batch is shown as a list first and confirmed once.
 - No hardcoded project data in this skill. Project name, IDs, tracker keys, people, folders and statuses live in the marker or kit documents.
 - The marker never stores secrets: no tokens, passwords, API keys or URLs with credentials. Connectors and CI secret stores handle authentication.
@@ -220,7 +222,7 @@ Timeframe answers fill CTX-04 and the marker `schedule` as the team's target. A 
 
 **Step 4. Connect tools and choose how work is managed.**
 - Ask where the team manages work items and where code review happens (`references/automation.md`, step 1). Record `management`.
-- Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses, including those for documents and epics, the board's names for to do, in progress, review and done, and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
+- Confirm where each kind of work item lives (`work_items` in `references/marker-schema.md`). Default: stories as repository documents mirrored to tickets, and tasks, test cases and bugs as tracker tickets. Ask the ticket type names the tracker uses, including those for documents and epics, the board's names for draft, ready, in progress, review and done, and how a ticket records the kit IDs it covers (label, custom field or a line in the description).
 - For each tool category (tracker, docs, chat, design, repository, CI, test management, meetings), record the system and the connector that reaches it. Check whether the connector is available in this session and probe it read-only. If unavailable, record `last_checked: null` and tell the user what to connect. Unknown categories stay `system: tbd`; do not guess.
 
 Then ask, in at most five questions, what the sources have not answered:
@@ -360,7 +362,7 @@ Read-only. Report findings as `Blocker`, `Warning` or `Info`, each with location
 15. **Confidentiality**: contract, SOW or pricing files committed to the repository without approval from the commercial `A` (Warning).
 16. **Extensions** (when the marker lists any): checks in `references/tailoring.md` (approved decision, writes only in its folder, own ID prefix, no fixed item changed).
 17. **Knowledge index** (when enabled): checks in `references/knowledge-index.md` (index path in `.gitignore`, no key values, confidential opt-in complete, staleness).
-18. **Work items and handoffs** (tracker readable; otherwise say the check was not done): documents in work, approved epics and stories without an item (Warning from `delivery` on, before that Info); items `done` whose document is not approved (Warning); handed-over items nobody accepted, with their age (Info; Warning when overdue); returned items without a reaction (Warning); documents changed after the handed-over commit while the item is open (Warning); `status_names` missing (Info). `git-only`: the same from the `handoff` events.
+18. **Work items and handoffs** (tracker readable; otherwise say the check was not done): items `ready` or `in_progress` that fail the ready check, for example an unapproved or changed source (Blocker); epic or story files and items without an approved PRD and breakdown (Warning); documents in work, approved epics and stories without an item (Warning from `delivery` on, before that Info); items `done` whose document is not approved (Warning); handed-over items nobody accepted, with their age (Info; Warning when overdue); returned items without a reaction (Warning); documents changed after the handed-over commit while the item is open (Warning); `status_names` missing (Info). `git-only`: the same from the `handoff` events.
 
 End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, followed by the next action.
 
@@ -415,7 +417,7 @@ End with a one-line verdict: `Ready`, `Ready with warnings` or `Not ready`, foll
 | Close the project | `project-closure` |
 
 6. Suggest skills from the user's sub-kits first. A skill outside them is still allowed; roles never block a request.
-7. If the skill's precondition (its contract) is not met, say which input is missing and which skill produces it.
+7. If the skill's precondition (its contract) or the ready check (`references/ready-rules.md`) is not met, say which input is missing and which skill produces it.
 8. If the skill is not installed, name its sub-kit and ask whether to proceed without it. Do not pretend to run it.
 9. If kit agents are installed and the user wants the work done, hand it to `kit-lead` or the role agent (section 14). Otherwise run the skill in the current conversation.
 10. Pass the marker path to the next skill so it can read context, paths and approvals.
