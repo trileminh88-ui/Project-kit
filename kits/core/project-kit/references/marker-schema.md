@@ -27,6 +27,7 @@ schedule:                             # * set at init, refined by plan
   roadmap_unit: week | sprint | month # roadmap and Gantt time unit
   sprint_length_days: 14              # only when roadmap_unit is sprint
   working_days: []                    # optional, e.g. [mon, tue, wed, thu, fri]; empty when not confirmed
+  working_hours: ""                   # optional, e.g. "09:00-12:00, 13:00-18:00" in project.timezone; needed to count response times
   holidays:                           # optional; confirmed non-working days within the schedule
     - { date: YYYY-MM-DD, label: "", applies_to: internal | client | both }
 doc_language: en                      # language of kit documents
@@ -149,6 +150,8 @@ by: ""                       # person name from people
 # approval
 section: context#CTX-02      # document key from paths + section or item ID
 checksum: ""                 # optional: first 12 hex chars of sha256 of the approved text
+stands_in_for: ""            # optional: "<name> (<role>)" when by confirmed for an absent A; rules in the raci skill, references/stand-ins.md
+stand_in_basis: ""           # with stands_in_for: said away | period <from> to <to> | no answer: <asked, limit reached>
 # history
 action: init | update | plan | index | trace | phase-change
 summary: ""

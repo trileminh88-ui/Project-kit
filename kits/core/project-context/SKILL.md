@@ -2,7 +2,7 @@
 name: "project-context"
 description: "Load project inputs into the kit's project context: BD handover, business case, contract or SOW, proposal, meeting notes, stakeholder lists. Use when new source documents arrive in a kit project, to fill or refresh CTX-01 to CTX-09, join or recap a project meeting and manage its actions, turn a team discussion into a milestone proposal, confirm contract and brief clauses with the PM and PO, compare what was promised with what was contracted, or check whether the context is ready for scope approval. Needs a .project-kit.yml marker, or a running project-kit init."
 metadata:
-  version: "0.1.0"
+  version: "0.1.3"
 ---
 
 # Project Context
@@ -179,10 +179,11 @@ Handoff
 - Waiting for: <PM, PO, escalation, client: items and since when>
 - For RAID: <risks, issues, dependencies, decisions, assumptions quoted from sources>   (to raid-log)
 - For open questions: <question, why it matters, suggested owner, CTX item>  (to project-kit update)
+- For the RACI: <stakeholders added, changed or removed in CTX-03, by item>  (to raci)
 - For configuration: <people, roles, tools, schedule, environments>          (to project-kit update, config owner)
 - Meeting actions: <ID, action, owner, due, status; overdue first>
 - Change request candidates: <item, current text, new text, sources>         (to cr-assessment)
 - Next: <skill> because <gate G1 criterion or reason>
 ```
 
-Leave out empty lines except `Wrote`, `Status` and `Next`. If `raid-log` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`.
+Leave out empty lines except `Wrote`, `Status` and `Next`. When CTX-03 changed after init, say that `raci` is the next step for these people and offer to run it now. If `raid-log`, `raci` or `cr-assessment` is not installed, `/project-kit update` takes their items. While CTX-01 to CTX-03 are not approved, the next action is to close what blocks their approval. After that it is usually `system-analysis` when an existing system is replaced or integrated, otherwise `prd-writer`.
