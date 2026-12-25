@@ -15,6 +15,11 @@ Reference for `raci`. One file at `paths.raci`.
 Warnings:
 - <Blocker or Warning, row, what is missing>
 
+## Stakeholders
+
+| ID | Name | Part | Rows | Last change | Status | Source |
+|---|---|---|---|---|---|---|
+
 ## Stand-ins
 
 | Role | Away when | Reminder after | Asked instead | Agreed by | Status | Source |
@@ -71,6 +76,7 @@ Everything here is `Proposed` with the source `Kit default` until confirmed. A c
 | Release go/no-go | release-manager | qa | pm, po, dev-lead | client-approver, support | Gates G2 and G3, bugs accepted for a release |
 | Production deployment | release-manager | devops | dev-lead | pm, qa, support | Gate G4 |
 | Client communication | pm | pm | po | dev-lead, ba, qa | Communication plan. On `internal` work: communication with the stakeholders |
+| Stakeholder changes | pm | pm, po | - | dev-lead, ba, qa | Which part a new, changed or leaving stakeholder takes. The text of CTX-03 itself is approved with the scope |
 | Tracker updates | pm | Every role that owns tickets | - | - | How the board is kept |
 
 **Optional**, when the sub-kit is enabled or the user asks:
@@ -103,7 +109,7 @@ Everyone else gets what was confirmed for the shared context: scope, dates, acce
 | `raci#contract-access` | The `A` of commercial terms |
 | `communication#matrix`, `communication#escalation` | The `A` of client communication |
 
-One event covers the rows with `Status: Confirmed` in that section at that moment. Rows that are `Proposed` or `Open` are not covered and may still change. Every later change of a confirmed row needs a new event. Stand-in periods and changes have no event of their own.
+One event covers the rows with `Status: Confirmed` in that section at that moment. Rows that are `Proposed` or `Open` are not covered and may still change. Every later change of a confirmed row needs a new event. Stakeholders, stand-in periods and changes have no event of their own.
 
 The checksum covers the header row and the confirmed rows of the section. Calculate it after the final write:
 

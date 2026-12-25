@@ -22,7 +22,7 @@ New skill, not derived from a legacy skill. It replaces the earlier idea of a `b
 | Design and diagram skills (`design-master-full`, `no-slop-ui`, `unslop`, `design-skills:*`, `sketchy`, `dashboard-design`) | Optional companion | Matched by capability; the kit works without them. Sources and licenses of the design companions are under "Design companions" below. |
 | [Claude Code documentation](https://code.claude.com/docs/en/sub-agents): sub-agents, hooks, GitHub Actions, GitLab CI/CD, scheduled tasks | Product documentation | Format of the `kit-lead` and `kit-ba` agent files (frontmatter `tools`, `skills`, `hooks`), the `PreToolUse` write-scope hook and `SessionStart` status hook, and the automation options in `references/automation.md`. Checked on 2026-12-21. |
 
-### core / `project-context` (0.1.0)
+### core / `project-context` (0.1.3)
 
 New skill, not derived from a legacy skill or an external project. Its sections, evidence statuses and approval rules come from `project-kit`.
 

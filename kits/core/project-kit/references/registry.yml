@@ -22,7 +22,7 @@ sub_kits:
   core:
     skills:
       project-kit:       { wave: 1, status: ready, version: 0.12.2 }
-      project-context:   { wave: 1, status: ready, version: 0.1.0 }
+      project-context:   { wave: 1, status: ready, version: 0.1.3 }
   ba:
     skills:
       system-analysis:   { wave: 1, status: ready, version: 0.1.0 }

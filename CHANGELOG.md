@@ -27,6 +27,7 @@ Wave 1 skills and the first two wave 2 skills, collected here until the next kit
 - Keeps the RACI matrix: one `A` per activity with a named person behind it, a starting proposal per activity for client and in-house work, and a check for a missing or double `A`, roles without a person and contradictions with the context.
 - Answers "who approves this?", "what am I responsible for?" and "whom do I escalate to?", and says when the answer is only a proposal.
 - An `A` moves only with the yes of the person who holds it, or a source. Changes are listed with their date, so earlier approvals are judged by the `A` of that day.
+- **Stakeholder changes**: when somebody joins, changes part or leaves, `raci` is the next step after CTX-03. It asks what the person decides, does, must be asked and receives, and lists what a leaving person still holds. New activity "Stakeholder changes" (`A`: pm) and a table with the part of every stakeholder.
 - **Stand-ins**: when a role is away, the PM confirms or names somebody; the approval names both people. For the PO, 4 working hours without an answer is the proposed limit, with a reminder after 2, once the PO agrees. A passed limit never approves. The PM names a person for their own absence; until then requests wait. Nobody on the team stands in for the client.
 - **Contract access**: the PM only, unless the `A` of commercial terms allows somebody else.
 - Takes over the communication plan and the escalation table that init drafts, including the RAID review row. People, channels and response times are asked, not filled in.
@@ -35,6 +36,7 @@ Wave 1 skills and the first two wave 2 skills, collected here until the next kit
 
 - RACI template: `A/R`, `A (Name)`, `Status`, `Source`, `Note`, and sections for stand-ins, contract access and changes. Existing files stay valid.
 - New optional marker key `schedule.working_hours` and optional approval event fields `stands_in_for` and `stand_in_basis`.
+- A new, changed or leaving stakeholder is routed to `raci`. Status and verify show people in CTX-03 or `people` whose part is not settled, so a change is noticed even when a skill was skipped.
 - Verify judges an approval by the `A` of its date, accepts valid stand-ins, and warns when the PM has none.
 
 ### `project-kit` 0.12.1
@@ -51,8 +53,9 @@ Wave 1 skills and the first two wave 2 skills, collected here until the next kit
 - The PM confirms every item, the PO the business parts and the technical owner the technical parts. Options are listed; people decide.
 - Read-only in client systems; no personal data, secrets or internal addresses in the documents.
 
-### `project-context` 0.1.0 (new, core)
+### `project-context` 0.1.3 (new, core)
 
+- 0.1.3: hands added, changed or removed stakeholders to `raci`.
 - Loads BD handover, business case, contract or SOW, proposal, meeting notes and stakeholder lists into CTX-01 to CTX-09, each item with an ID (`CTX-xx.y`), an evidence status and a source location.
 - Compares the sources: conflicts and promises that are not in the contract become `Open` items with a drafted question, never a silent choice.
 - Every source, from contract to presales notes, is reviewed clause by clause. The PM confirms every clause, the PO also the business parts; new column `Confirmed by`. Documents without headings are split into passages first.

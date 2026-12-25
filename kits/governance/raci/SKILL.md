@@ -1,6 +1,6 @@
 ---
 name: "raci"
-description: "Keep who decides what in a kit project: the RACI matrix, stand-ins for people who are away, who may read contract material, the communication plan and the escalation table. Use to ask who approves or does something, set or change responsibilities, find who confirms while the PO or another role is away or does not answer, plan who informs whom and how often, find whom to escalate to, or check for a missing or double A. Needs a .project-kit.yml marker."
+description: "Keep who decides what in a kit project: the RACI matrix, stand-ins for people who are away, who may read contract material, the communication plan and the escalation table. Use to ask who approves or does something, set or change responsibilities, update them when a stakeholder joins, changes or leaves, find who confirms while the PO or another role is away or does not answer, plan who informs whom and how often, find whom to escalate to, or check for a missing or double A. Needs a .project-kit.yml marker."
 metadata:
   version: "0.1.0"
 ---
@@ -21,6 +21,7 @@ Reference files, read when the step needs them:
 | File | Content |
 |---|---|
 | `references/raci-template.md` | Layout of the RACI file, letters, starting proposal per activity, approval events and checksum |
+| `references/stakeholder-changes.md` | What to do when a stakeholder joins, changes part or leaves, and how such a change is noticed |
 | `references/stand-ins.md` | When a role counts as away, who confirms instead, how it is recorded, what nobody can stand in for |
 | `references/communication-guide.md` | Communication matrix, escalation table, starting rows, questions to ask |
 
@@ -30,7 +31,8 @@ Reference files, read when the step needs them:
 |---|---|---|
 | Called by `/project-kit init` | Draft | Nothing. Returns both documents; init writes them |
 | "Who approves the PRD?", "what am I responsible for?", "whom do I escalate to?" | View | Nothing |
-| New project activity, other `A`, person joined or left, a RACI sheet to import | Change | RACI rows, after confirmation |
+| A stakeholder joined, changed or left: said by the user, or handed over by another skill | Stakeholder | `## Stakeholders` and the rows it touches, after confirmation |
+| New project activity, other `A`, a RACI sheet to import | Change | RACI rows, after confirmation |
 | "The PO is away", "no answer since this morning", "I am off next week" | Stand-in | Stand-in rows. The approval itself is written by the skill that owns the document |
 | Meetings, reports, channels, response times, escalation path | Communicate | `COM` and `ESC` rows, after confirmation |
 | "Is the RACI in order?" | Check | Nothing. Report only |
@@ -91,7 +93,13 @@ If the mode is unclear, ask one short question.
 
 A new person, role or changed role in `people` is configuration: hand it to `/project-kit update` (config owner) and write the RACI row after the marker has changed.
 
-**Draft for init.** Propose the starting activities for the roles that have a person. Leave out optional activities of sub-kits that are not enabled. Then return the questions that decide most, at most five: who approves scope for the client, activities without an `A`, who stands in for the PM, the PO's response time, and the channel to the client.
+**Draft for init.** Propose the starting activities for the roles that have a person. Leave out optional activities of sub-kits that are not enabled. Give every CTX-03 person a row in `## Stakeholders`. Then return the questions that decide most, at most five: who approves scope for the client, activities without an `A`, who stands in for the PM, the PO's response time, and the channel to the client.
+
+**Stakeholder joins, changes or leaves.** Follow `references/stakeholder-changes.md`:
+
+1. The person is in CTX-03 first (`project-context`), and in `people` when they hold a kit role (`project-kit update`). When not, offer that step.
+2. Joining: ask what they decide, do, must be asked, receive, and whether they are part of an escalation. Suggest an answer for each. Leaving: list all rows, open approvals and items that name them, and find a new holder for every `A` before the last day.
+3. Change the rows with steps 3 to 7 above, and write the row in `## Stakeholders`. "No part for now" is also recorded.
 
 ## 6. Stand-in
 
@@ -126,6 +134,7 @@ Report `Blocker`, `Warning` or `Info`, with the row and one suggested fix. Chang
 | The RACI disagrees with CTX-03, with `environments[].approver_role` or with a contract clause | Warning |
 | No stand-in named for the PM in `team` mode | Warning |
 | `ESC` row without person or response time; `COM` row without somebody who prepares it | Warning |
+| A CTX-03 person or an entry in `people` without a row in `## Stakeholders`, or changed after `Last change`; an `A` held by somebody who left | Warning |
 | Contract material: a reader without permission from the `A` of commercial terms | Warning |
 | `To` is somebody who left the project, a stand-in period without an end date, a role in use without any letter, a client decision maker who receives nothing | Info |
 | Private contact data, reasons for an absence, amounts | Warning. Say where, do not repeat them |
@@ -152,8 +161,10 @@ Handoff
 - Status: <Confirmed, Proposed, Open per section; Blockers>
 - Waiting for: <person: row to confirm or question to answer>
 - Now decided by: <activity: old person to new person, from date; open approvals that move>
+- Stakeholder changes: <person: joined, changed or left; settled or still open>
 - To inform: <person, what changed; sent or draft>
 - Account rights to adjust: <repository, tracker, code owners, for the administrator>
+- For the context: <new, changed or leaving stakeholder, source>  (to project-context)
 - For configuration: <people, roles, working hours>               (to project-kit update)
 - For RAID: <risks and decisions>                                  (to raid-log)
 - For open questions: <question, why it matters, suggested owner>  (to project-kit update)
